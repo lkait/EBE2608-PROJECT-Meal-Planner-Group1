@@ -1,0 +1,1512 @@
+<mxfile host="app.diagrams.net">
+    <diagram id="UC1" name="UC1 — Create an account">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC1 — Create an account" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open Sign Up" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Enter first name, last name, email, &amp; password twice, then send" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Fields correct, email new?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="A message under each wrong field, the typed values stay" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Account saved with its holder person (role User), the password stored as a hash" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Logged in with the new account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC2" name="UC2 — Log in &amp; out">
+        <mxGraphModel dx="600" dy="985" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="985" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="985" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC2 — Log in &amp; out" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="951" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open Log In" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Enter email &amp; password" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Email &amp; password correct?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="One message for both cases, so nobody learns which emails exist" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Account active, not blocked?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="449.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="'This account is blocked.'" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="Own pages open. The role is read from the holder person: an Admin also sees the admin links" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-h" value="Later: choose Log Out" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="715.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-i" value="Session ended, back on Log In" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="840.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-h" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-g" target="step-h">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-h-i" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-h" target="step-i">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC3" name="UC3 — Find a recipe">
+        <mxGraphModel dx="600" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="610" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC3 — Find a recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="576" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open the recipes: every user's recipes as cards" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Is the right recipe in view?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Search a word, or tick a diet: every ingredient's food must fit it" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Any recipes found?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="65.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Open its card" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="A note &amp; a way back to every recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The recipe page (UC4)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="14" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC4" name="UC4 — Look at a recipe">
+        <mxGraphModel dx="600" dy="985" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="985" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="985" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC4 — Look at a recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="951" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open a recipe from the list, the planner, or a link" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Does the recipe exist?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="A clear note, not an error page" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="See the image, title, author, servings, &amp; diets worked out from the foods. Should: difficulty, Anonymous" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="See the hands-on time, the waiting time, &amp; the total time, worked out. Should: nutrition per serving" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Read the ingredients (quantity, unit, food) &amp; the instructions in order, each with its minutes &amp; hands-on or waiting" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="Plan to cook it?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="699.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-h" value="Done reading" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="715.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-i" value="Add To Planner (UC7)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="840.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-g" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-f" target="step-g">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-h" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-g" target="step-h">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-i" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-g" target="step-i">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC5" name="UC5 — Add or change own recipe">
+        <mxGraphModel dx="600" dy="1235" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="1235" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="1235" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC5 — Add or change own recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="1201" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Choose New Recipe, or Edit on a recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="New, own, or admin?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Refused on the server, nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Fill in title, description, &amp; servings. Should: the author as name or Anonymous" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Add an ingredient row: quantity, unit, &amp; a food picked from the list (always a food, never a typed name)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Is the food in the list?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="574.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="Add the food by name only, with no diets, after close names are shown. It hides its recipes from every diet filter until an admin sets its diets (UC17)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-h" value="Add the instructions: text, minutes, hands-on or waiting. Should: technique, difficulty, ingredients used. Choose an image" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="715.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-i" value="Every field &amp; the image correct?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="824.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-j" value="A message under each wrong field, the typed values stay to fix" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="840.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-k" value="Recipe saved with its ingredients &amp; instructions" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="965.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-l" value="The recipe page shows it" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="1090.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-g" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-f" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-h" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-f" target="step-h">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-h" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-g" target="step-h">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-h-i" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-h" target="step-i">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-i-j" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-i" target="step-j">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-i-k" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-i" target="step-k">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-k-l" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-k" target="step-l">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC6" name="UC6 — Delete own recipe">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC6 — Delete own recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="On their own recipe, choose Delete: the site's own popup opens" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Sure to delete?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Own recipe, or an admin?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Refused on the server, nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Recipe &amp; image deleted. A dish keeps the copied title with 'Recipe no longer exists.'" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="'Recipe deleted.' The list no longer shows it" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-f" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-g" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-f" target="step-g">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC7" name="UC7 — Plan a meal">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC7 — Plan a meal" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="On a recipe, choose Add To Planner" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Choose the date, the meal time, &amp; the servings" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Date &amp; meal time chosen?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="A message under the missing field" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Saved together as a new meal of 1 dish with this recipe. Should: join a meal in that slot" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="The meal shows in the week (UC8). Should: add a dish, add a recipe to a dish, or name the meal" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC8" name="UC8 — See the week's plan">
+        <mxGraphModel dx="600" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="610" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC8 — See the week's plan" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="576" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open the Weekly Planner: the current week" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="See each meal's recipes &amp; servings, or empty slots with a hint. Should: titles &amp; dishes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Done with this week?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Move to the next or the previous week" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="They know the week's meals" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC9" name="UC9 — Change or remove a planned meal">
+        <mxGraphModel dx="880" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC9 — Change or remove a planned meal" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="In the planner, choose a meal. Should: a dish or a recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Change or remove?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Change: move the meal, change its servings, or swap its recipe, then Save. Should: a dish of several" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Remove the meal &amp; confirm in the popup. Should: a dish or a recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Their own meal?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="449.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Refused on the server, nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The planner shows the change. Should: an emptied dish or meal goes too" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="change" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="remove" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC10" name="UC10 — Update profile">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC10 — Update profile" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open Profile" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Change first name, last name, or email, then Save. Should: password" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Fields correct, email free?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="A message under each wrong field" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Names saved on the holder person, email on the account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="The profile shows the new details" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC11" name="UC11 — Look after every recipe">
+        <mxGraphModel dx="880" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="610" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC11 — Look after every recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="576" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Admin opens any recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Edit, add, or delete?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Edit with the recipe form (UC5)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Add a new recipe (UC5)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Delete with the popup (UC6)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Recipe corrected, added, or gone. The owner stays the same" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-e" value="delete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC12" name="UC12 — Manage users">
+        <mxGraphModel dx="880" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="860" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="860" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC12 — Manage users" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="826" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-p" value="Admin Panel: every admin page, &amp; how many foods have no diets" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open Users: every user's name, email, role, &amp; status" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Create or edit?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Create: Sign Up's fields plus the role. An account &amp; its holder person are saved" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Edit a user's details. The last active admin keeps the role" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Fields correct, email free?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="574.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="A message under each wrong field" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The Users list shows the account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="715.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-p-a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-p" target="step-a">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="create" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC13" name="UC13 — Block or unblock a user">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC13 — Block or unblock a user" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="In Users, choose Block or Unblock: the site's own popup opens" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Another person's account?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Refused: an admin can't block their own account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Sure?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Status changed. A blocked user is logged out on the next page" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The Users list shows the new status" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-f" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-g" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-f" target="step-g">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC14" name="UC14 — Look at every meal plan">
+        <mxGraphModel dx="600" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="610" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC14 — Look at every meal plan" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="576" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open Meal Plans" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Choose a user &amp; a week" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Any meals planned?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="A note: nothing planned" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Each meal: user, date, meal time, &amp; recipes. Read only. Should: titles &amp; dishes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC17" name="UC17 — Set a food's diets">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC17 — Set a food's diets" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Admin opens Foods: every food with its diets, foods with none first" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Change this food's diets?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Nothing changes" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Set the food's diets. Should: content labels, correct the name, merge foods, or put a food inside a wider food" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Diets saved. Should: who checked it &amp; when" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="The food's recipes show under its diets" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC15" name="UC15 — Rate a recipe">
+        <mxGraphModel dx="600" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="610" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC15 — Rate a recipe" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="576" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="On a recipe's page, choose 1 to 5 stars" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="First rating of this recipe?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="The old rating is replaced, never counted twice" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Rating saved" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="The average &amp; the number of ratings update" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC16" name="UC16 — Filter by calories or cooking time">
+        <mxGraphModel dx="600" dy="485" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="485" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="485" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC16 — Filter by calories or cooking time" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="451" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="In the recipe list, choose a maximum time or calories" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Any recipes match?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="A note &amp; a way back to every recipe" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Only the matching recipes, together with search &amp; the diet filter" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC18" name="UC18 — Plan for family &amp; guests">
+        <mxGraphModel dx="600" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="600" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC18 — Plan for family &amp; guests" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="560" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="560" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Open the account's people" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Choose Add Person: first name, last name, &amp; role Family or Guest" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="215.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Fields correct?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="324.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="A message under each wrong field, the typed values stay" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Person saved on the account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="The person shows in the account's people" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-d" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-c" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-d" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC19" name="UC19 — Set a person's dietary rules">
+        <mxGraphModel dx="880" dy="1110" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="1110" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="1110" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC19 — Set a person's dietary rules" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="1076" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Choose a person of the account" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Public or private rule?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Hold a public rule, like Vegan or Kosher" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Write a private rule: name, reason, logic, scope, &amp; clauses" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Fields correct?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="449.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="A message under each wrong field" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="Saved on the person. A private rule is stored encrypted by the server" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-h" value="Ask to make it public?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="699.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-i" value="Request sent to the admins (UC20)" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="715.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-j" value="The person's rules show" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="965.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="public" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="private" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-h" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-g" target="step-h">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-h-i" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-h" target="step-i">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-h-j" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-h" target="step-j">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="14" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-i-j" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-i" target="step-j">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC20" name="UC20 — Look after public rules">
+        <mxGraphModel dx="880" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="735" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="735" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC20 — Look after public rules" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="701" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="Admin opens Public Rules: the rules &amp; the requests" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Add or edit a rule, or answer a request?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Add or edit a public rule: name, reason, logic, scope, &amp; clauses" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Accept or decline a request" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Everything needed filled in?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="449.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="A message under each wrong field" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The rule is saved, or the request answered" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="rule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="17" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="UC21" name="UC21 — Say who eats each dish">
+        <mxGraphModel dx="880" dy="985" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="880" pageHeight="985" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sheet" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="0" y="0" width="880" height="985" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" value="UC21 — Say who eats each dish" style="text;html=1;fontSize=15;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="12" width="840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Yellow diamond: a person chooses · Purple diamond: the computer checks" style="text;html=1;fontSize=11;align=left;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="20" y="951" width="840" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-a" value="In the planner, choose a dish" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="90.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-b" value="Does everyone eat everything?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="199.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-c" value="Choose the diners one by one" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="60.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-d" value="Mark all the account's people as diners in one step" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="340.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-e" value="Diners saved for the dish" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="465.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-f" value="Breaks a diner's rule?" style="fontColor=#000000;fontSize=12;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="345.0" y="574.5" width="190" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-g" value="The planner marks the dish, meal, day, or week" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="620.0" y="590.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="step-h" value="The planner shows who eats each dish" style="fontColor=#000000;fontSize=12;rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="340.0" y="840.5" width="200" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="link-a-b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-a" target="step-b">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-c" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-c">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-b-d" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-b" target="step-d">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-c-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-c" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-d-e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-d" target="step-e">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-e-f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-e" target="step-f">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-g" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="step-f" target="step-g">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="0" y="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-f-h" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-f" target="step-h">
+                    <mxGeometry x="-0.6" relative="1" as="geometry">
+                        <mxPoint x="14" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link-g-h" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="step-g" target="step-h">
+                    <mxGeometry x="0" relative="1" as="geometry">
+                        <mxPoint x="8" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
