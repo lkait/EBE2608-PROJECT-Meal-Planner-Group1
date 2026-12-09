@@ -1,2 +1,31 @@
 -- Makes the database with utf8mb4 and utf8mb4_general_ci, so its export imports on XAMPP's MariaDB 10.4.
 CREATE DATABASE meal_planner DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+-- Selects the database, so the tables below are made inside it.
+USE meal_planner;
+
+-- Makes the roles table: the list of roles a person can have, like User and Admin.
+CREATE TABLE roles (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the role, set by the database.
+    name VARCHAR(20) NOT NULL UNIQUE                               -- The role's name, once only.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the accounts table: the login of each user, and whether the account is blocked.
+CREATE TABLE accounts (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the account, set by the database.
+    email VARCHAR(254) NOT NULL UNIQUE,                            -- The login email, once only.
+    password_hash VARCHAR(255) NOT NULL,                           -- The hash of the password, never the password as typed.
+    status ENUM('active', 'blocked') NOT NULL DEFAULT 'active',    -- A new account starts active, and an Admin can block it.
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP         -- The time of Sign Up, set by the database.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the people table: the name and role of each person an account keeps.
+CREATE TABLE people (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the person, set by the database.
+    account_id INT UNSIGNED NOT NULL,                              -- The account that keeps the person.
+    role_id INT UNSIGNED NOT NULL,                                 -- The person's role.
+    first_name VARCHAR(50) NOT NULL,                               -- The first name, typed by hand.
+    last_name VARCHAR(50) NOT NULL,                                -- The last name, typed by hand.
+    FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE CASCADE,    -- Deleting an account deletes its people.
+    FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE RESTRICT          -- A role still given to a person can't be deleted.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
