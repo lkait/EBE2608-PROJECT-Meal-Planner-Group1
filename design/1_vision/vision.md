@@ -85,54 +85,43 @@ The brief stays the scope. The vision decides **how** the brief's parts are desi
 
 ## 6. What the database must allow now (the decisions)
 
-Each decision is a choice for the class ERD.
+Each decision below is a choice for the class ERD.
 
-### A. Ingredients from a shared food list
+### A. Ingredients come from a shared food list
 
-- **Options:**
-  - **Typed names**: a simpler form.
-  - **A shared `food` table**: each ingredient row points to a food.
-- **For the food table:** price, nutrition, allergens, dislikes, the pantry, & "what can I make" all need it (section 3). Adding it later means merging typed names like "onion", "Onion", & "onions" by hand.
-- **Against:** the recipe form needs "pick a food, or add a new one". That is the heaviest part of the form, & one more table to explain.
-- **Recommendation: the food table now.**
+**Decision:** a shared `foods` table, & each ingredient row points to one food, with a quantity & a unit. Price, nutrition, allergens, dislikes, the pantry, & "what can I make" all need the food list (section 3), & adding it later would mean merging typed names like "onion", "Onion", & "onions" by hand. A missing food can be added from the recipe form.
+- Typed ingredient names were considered & rejected, because the recipe's diets could not be worked out from them & the names would need merging later.
 
-### B. Steps as rows with hands-on & waiting minutes
+### B. Instructions are rows with hands-on & waiting minutes
 
-- **Options:** one text box, or step rows each with `active_minutes` & `waiting_minutes`.
-- **For rows:** the walkthrough (V11) & effort (V7) need them, & the brief's "cooking time" becomes the sum.
-- **Against:** a repeating form & 2 numbers per step.
-- **Recommendation: rows now.**
+**Decision:** one row per instruction, each with its minutes & a choice of hands-on or waiting. The brief's "cooking time" becomes the sum, & a later cooking guide & the effort of a recipe need the rows.
+- One text box for all instructions was considered & rejected, because it cannot hold minutes per step.
 
-### C. Private or public recipes
+### C. Every recipe is public in the class project
 
-- **Options:** a `visibility` column now (default public), or later.
-- **The brief's catch:** it says "browse all recipes (view recipes from all users)". Hidden private recipes could read as not meeting that. This is the institute's main concern.
-- **Recommendation:** the column now, always public in the class version, & the private choice in the future version. Or leave the column out entirely. Adding one column later is a small change.
+**Decision:** the brief says "browse all recipes (view recipes from all users)", so every recipe is public. A status column for drafts & private recipes is drawn in the ERD as a later feature, so adding it later changes no built table. A recipe's author or an admin can delete it.
+- Hiding private recipes in the class project was considered & rejected, because it could read as missing the brief's "all recipes" point.
+- Leaving the status column out of the ERD was considered & rejected, because drawing it now means a later feature needs no new approval.
 
-### D. Login accounts & people profiles
+### D. Login accounts & people are separate tables
 
-- **The vision:** a login (`user`) isn't the same as a person who eats. A family account has several people, & guests have no login.
-- **Later:** a `household` (the shared account), a `person` (each eater, with or without a login), & planned meals linked to the people they are for.
-- **Now:** the brief's `user` table only. Adding these later only adds tables & links, & changes no existing column.
-- **Recommendation: nothing now.**
+**Decision:** a login (`accounts`) is not the same as a person who eats (`people`). The brief's "user" is an account & its person together, & the role sits on the person. This is built now, so that family members & guests, who have no login, can be added later as new people with no change to a built table. Several people sharing one login is a later feature.
+- One `users` table with the role on it was considered & rejected, because family members & guests could not be told apart without a new column.
 
-### E. Diets now, & every kind of need later
+### E. Diets now, & every other kind of need later
 
-- **Now:** the brief's dietary type, as a `diet` table with a link table.
-- **Later:**
-  - A general `need` (diet, allergy, condition, dislike, or the user's own) with its rules. For example: "avoid food X", "limit nutrient Y", or "prefer high protein".
-  - Linked to people, & checked against foods.
-  - Tandoor's property types are the research model for this.
-- **Recommendation:** keep the brief's `diet` now, & name it as the brief does. The later need model sits beside it, & a diet becomes one kind of need then.
+**Decision:** the brief's dietary type is a `diets` table with a link table to foods, so a recipe is listed under a diet when all its foods fit it. Other needs come later as content labels (Nuts, Dairy) & food rules (Kosher, low salt), which sit beside the diets & change no built table.
+- A single general `need` table for diets, allergies, conditions, & dislikes was considered & rejected, because it grew into a system of its own, beyond the brief's dietary filter.
+- A dietary type ticked on the recipe by its author was considered & rejected, because nothing checks the tick.
 
-### F. Pots & tools
+### F. Pots & tools come later
 
-- **Options:** an `equipment` table with a recipe link (V8), now or later.
-- **Recommendation: later.** Nothing in the brief uses it, & adding it later is only new tables.
+**Decision:** an equipment table with a link to techniques is drawn in the ERD but not built now. Nothing in the brief uses it, & adding it later only adds tables.
+- Building the equipment table in the class project was considered & rejected, because no brief feature needs it.
 
-### G. The planner as a food diary
+### G. The planner as a food diary comes later
 
-- **Later:** an "eaten" mark, the servings eaten, & for whom (V2 & V16). The planned meal already has date, meal time, & servings, so these are extra columns & a link table.
-- **Recommendation: nothing now.**
+**Decision:** a status on each dish (cooked, eaten, skipped, or thrown away) is drawn in the ERD but not built now. The planner already holds the date, the meal time, & the servings of each recipe, so the diary only adds a status list & a column.
+- Building the diary in the class project was considered & rejected, because no brief feature needs it.
 
-**Outcome:** these decisions were settled in the ERD drafts that followed. The current tables are in the ERD (`../5_database/erd.md`).
+**Outcome:** the current tables are in the ERD (`../5_database/erd.md`).
