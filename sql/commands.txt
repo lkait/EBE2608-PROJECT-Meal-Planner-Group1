@@ -29,3 +29,41 @@ CREATE TABLE people (
     FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE CASCADE,    -- Deleting an account deletes its people.
     FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE RESTRICT          -- A role still given to a person can't be deleted.
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the units table: the units an ingredient's quantity can be in, like gram and cup.
+CREATE TABLE units (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the unit, set by the database.
+    name VARCHAR(30) NOT NULL UNIQUE,                              -- The unit's name, once only.
+    symbol VARCHAR(10) NOT NULL,                                   -- The short form shown beside a quantity, like g.
+    dimension ENUM('mass', 'volume', 'count') NOT NULL,            -- What the unit measures: a weight, a volume, or a number of pieces.
+    base_amount DECIMAL(10,3) NOT NULL                             -- The grams, milliliters, or pieces in 1 of the unit.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the diets table: the dietary types a recipe can be filtered by, like Vegan.
+CREATE TABLE diets (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the dietary type, set by the database.
+    name VARCHAR(50) NOT NULL UNIQUE                               -- The dietary type's name, once only.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the foods table: the foods an ingredient can be.
+CREATE TABLE foods (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the food, set by the database.
+    name VARCHAR(100) NOT NULL UNIQUE,                             -- The food's name, once only.
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP         -- The time the food was added, set by the database.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the food_diets table: which dietary types each food fits.
+CREATE TABLE food_diets (
+    food_id INT UNSIGNED NOT NULL,                                 -- The food.
+    diet_id INT UNSIGNED NOT NULL,                                 -- A dietary type the food fits.
+    PRIMARY KEY (food_id, diet_id),                                -- Each food and dietary type pair is saved once only.
+    FOREIGN KEY (food_id) REFERENCES foods (id) ON DELETE CASCADE,     -- Deleting a food deletes its dietary types.
+    FOREIGN KEY (diet_id) REFERENCES diets (id) ON DELETE RESTRICT     -- A dietary type still given to a food can't be deleted.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the meal_times table: the times of day a meal can be planned for, like Lunch.
+CREATE TABLE meal_times (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the meal time, set by the database.
+    name VARCHAR(20) NOT NULL UNIQUE,                              -- The meal time's name, once only.
+    sort_order TINYINT UNSIGNED NOT NULL                           -- The meal time's place in the day, 1 first.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
