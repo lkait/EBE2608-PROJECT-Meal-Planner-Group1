@@ -14,3 +14,35 @@ CREATE TABLE users (
     role ENUM('user','admin') NOT NULL DEFAULT 'user',           -- A new account is a user, and an admin can make it an admin.
     status ENUM('active','blocked') NOT NULL DEFAULT 'active'    -- A new account starts active, and an admin can block it.
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the units table: the units a quantity can be in, like gram and cup.
+CREATE TABLE units (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the unit, set by the database.
+    name VARCHAR(30) NOT NULL UNIQUE                       -- The unit's name, once only.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the foods table: the foods an ingredient can be.
+CREATE TABLE foods (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the food, set by the database.
+    name VARCHAR(100) NOT NULL UNIQUE                      -- The food's name, once only.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the diets table: the diets a user can filter recipes by, like Vegan.
+CREATE TABLE diets (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the diet, set by the database.
+    name VARCHAR(50) NOT NULL UNIQUE,                      -- The diet's name, once only.
+    description VARCHAR(500) NULL                          -- What the diet excludes, in words, empty when left out.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the restrictions table: the foods each diet excludes.
+CREATE TABLE restrictions (
+    diet_id INT UNSIGNED NOT NULL,         -- The diet.
+    food_id INT UNSIGNED NOT NULL,         -- A food the diet excludes.
+    PRIMARY KEY (diet_id, food_id),        -- A food can be excluded by a diet once only.
+
+    -- Deleting a diet deletes its restriction rows, and the foods stay.
+    FOREIGN KEY (diet_id) REFERENCES diets (id) ON DELETE CASCADE,
+
+    -- Deleting a food deletes its restriction rows, and the diets stay.
+    FOREIGN KEY (food_id) REFERENCES foods (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
