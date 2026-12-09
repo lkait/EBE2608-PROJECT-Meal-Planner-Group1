@@ -62,14 +62,35 @@ function getRangeText(rules) {
   return "";
 }
 
+// On call with a number as text, returns how many digits it has after the decimal point: 2 for "0.01", 0 for "5".
+function countDecimals(text) {
+  const point = text.indexOf(".");
+  return point === -1 ? 0 : text.length - point - 1;
+}
+
+// On call with the field's rules, returns the number as words: "whole number", "number with up to 2 decimals", or "number" for step "any".
+function getNumberKind(rules, isWhole) {
+  if (isWhole) {
+    return "whole number";
+  }
+  if (rules.step === "any") {
+    return "number";
+  }
+  const places = countDecimals(rules.step);
+  return `number with up to ${places} decimal${places === 1 ? "" : "s"}`;
+}
+
 // On call with a typed text & the field's rules, checks the number: Returns a message for a wrong number, or an empty text.
 function getNumberMessage(text, rules) {
-  // No step (empty text) counts as 0, a whole number, like the browser's own default step of 1; step "any" allows decimals.
+  // No step (empty text) counts as 0, a whole number, like the browser's own default step of 1; step "any" allows any decimals.
   const isWhole = Number.isInteger(Number(rules.step));
   const pattern = isWhole ? WHOLE_NUMBER_PATTERN : DECIMAL_NUMBER_PATTERN;
-  const kind = isWhole ? "whole number" : "number";
-  const message = `Please enter a ${kind}${getRangeText(rules)}.`;
+  const message = `Please enter a ${getNumberKind(rules, isWhole)}${getRangeText(rules)}.`;
   if (!pattern.test(text)) {
+    return message;
+  }
+  // A decimal step like "0.01" allows as many decimals as it has, so 0.125 is stopped & not saved as 0.13.
+  if (!isWhole && rules.step !== "any" && countDecimals(text) > countDecimals(rules.step)) {
     return message;
   }
   if (rules.min !== "" && Number(text) < Number(rules.min)) {
