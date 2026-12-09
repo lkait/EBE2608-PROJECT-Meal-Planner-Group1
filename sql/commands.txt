@@ -115,3 +115,15 @@ CREATE TABLE menus (
     -- Deleting a recipe deletes its menu rows, and the meals stay.
     FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Adds the units a quantity can be in, like gram and cup, with their ids written out so the ids stay the same on every server.
+INSERT INTO units (id, name) VALUES
+(1, 'gram'),
+(2, 'kilogram'),
+(3, 'milliliter'),
+(4, 'liter'),
+(5, 'teaspoon'),
+(6, 'tablespoon'),
+(7, 'cup'),
+(8, 'piece'),
+(9, 'pinch');
