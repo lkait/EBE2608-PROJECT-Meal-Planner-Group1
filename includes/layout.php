@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes the page title and the message safe to print.
+
 /* ========== Top of every page ========== */
 
 // On every page load, prints the head, the Navbar, and the message after an action: Visitors get Log In and Sign Up, Users the user links, Admins also Admin Panel.
@@ -23,7 +25,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($pageTitle) ?> | Meal Planner</title>
+    <title><?= esc_html($pageTitle) ?> | Meal Planner</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="<?= $root ?>css/style.css" rel="stylesheet">
 </head>
@@ -86,7 +88,7 @@ function show_message()
 
     $color = ($message["type"] ?? "") === "success" ? "success" : "danger";   // Bootstrap's alert color for the message type.
     ?>
-    <div class="alert alert-<?= $color ?>" role="alert"><?= htmlspecialchars($message["text"]) ?></div>
+    <div class="alert alert-<?= $color ?>" role="alert"><?= esc_html($message["text"]) ?></div>
     <?php
 }
 
