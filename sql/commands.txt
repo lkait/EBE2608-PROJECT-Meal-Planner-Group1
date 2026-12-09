@@ -104,3 +104,36 @@ CREATE TABLE instructions (
     hands_on TINYINT(1) NOT NULL,                                  -- 1 when the cook works the whole step, 0 when the cook only waits.
     FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE    -- Deleting a recipe deletes its steps.
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the meals table: each meal an account plans, with its date and meal time.
+CREATE TABLE meals (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the meal, set by the database.
+    account_id INT UNSIGNED NOT NULL,                              -- The account that plans the meal.
+    title VARCHAR(100) NULL,                                       -- The meal's title, typed by hand: empty when left out.
+    meal_date DATE NOT NULL,                                       -- The day of the meal.
+    meal_time_id INT UNSIGNED NOT NULL,                            -- The meal time, like Lunch.
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,        -- The time the meal was planned, set by the database.
+    FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE CASCADE,       -- Deleting an account deletes its meals.
+    FOREIGN KEY (meal_time_id) REFERENCES meal_times (id) ON DELETE RESTRICT   -- A meal time still used by a meal can't be deleted.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the dishes table: the dishes of each meal, like a starter and a main.
+CREATE TABLE dishes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the dish, set by the database.
+    meal_id INT UNSIGNED NOT NULL,                                 -- The meal the dish belongs to.
+    title VARCHAR(100) NULL,                                       -- The dish's title, typed by hand: empty when left out.
+    sort_order TINYINT UNSIGNED NOT NULL,                          -- The dish's place in the meal, 1 first.
+    FOREIGN KEY (meal_id) REFERENCES meals (id) ON DELETE CASCADE    -- Deleting a meal deletes its dishes.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the dish_recipes table: the recipes in each dish, with the servings planned.
+CREATE TABLE dish_recipes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the row, set by the database.
+    dish_id INT UNSIGNED NOT NULL,                                 -- The dish the recipe is in.
+    recipe_id INT UNSIGNED NULL,                                   -- The recipe: empty once that recipe is deleted.
+    recipe_title VARCHAR(100) NOT NULL,                            -- A copy of the recipe's title, still shown once the recipe is deleted.
+    servings TINYINT UNSIGNED NOT NULL,                            -- The number of servings planned.
+    sort_order TINYINT UNSIGNED NOT NULL,                          -- The recipe's place in the dish, 1 first.
+    FOREIGN KEY (dish_id) REFERENCES dishes (id) ON DELETE CASCADE,         -- Deleting a dish deletes its recipe rows.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE SET NULL      -- Deleting a recipe keeps its planned rows, with the copied title.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
