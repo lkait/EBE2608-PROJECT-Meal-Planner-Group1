@@ -3,3 +3,14 @@ CREATE DATABASE meal_planner DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_gener
 
 -- Selects the database, so the tables are made inside it.
 USE meal_planner;
+
+-- Makes the users table: each person who signs up, with the login and the role.
+CREATE TABLE users (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,         -- The number of the user, set by the database.
+    first_name VARCHAR(50) NOT NULL,                             -- The first name, typed by hand.
+    last_name VARCHAR(50) NOT NULL,                              -- The last name, typed by hand.
+    email VARCHAR(254) NOT NULL UNIQUE,                          -- The login email, once only.
+    password VARCHAR(255) NOT NULL,                              -- The hash of the password, never the password as typed.
+    role ENUM('user','admin') NOT NULL DEFAULT 'user',           -- A new account is a user, and an admin can make it an admin.
+    status ENUM('active','blocked') NOT NULL DEFAULT 'active'    -- A new account starts active, and an admin can block it.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
