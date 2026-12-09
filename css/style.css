@@ -41,3 +41,12 @@
 .recipe-card .card-title a:hover {
     font-weight: 700;
 }
+
+/* ========== Action buttons ========== */
+
+/* Puts a row's buttons on one line: the normal actions at the start, a destructive action like Delete apart at the end. */
+.action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
