@@ -35,6 +35,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `description` | Must | VARCHAR(500), NULL | Crispy potatoes for a quick dinner. | typed by hand |
 | `servings` | Must | TINYINT UNSIGNED | 2 | typed as a whole number, at least 1 |
 | `image` | Must | VARCHAR(255), NULL | r12_8c1e.jpg | upload, saved under a new name |
+| `show_author` | Should | TINYINT(1), DEFAULT 1 | 1 | ticked by the author (Should) |
 | `created_at` | Must | DATETIME, DEFAULT CURRENT_TIMESTAMP | 2026-12-07 18:35:00 | set by the database |
 | `updated_at` | Must | DATETIME, DEFAULT CURRENT_TIMESTAMP, ON UPDATE CURRENT_TIMESTAMP | 2026-12-08 09:10:00 | set by the database |
 
@@ -55,10 +56,30 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 |---|---|---|---|---|
 | `id` | Must | INT UNSIGNED, AUTO_INCREMENT | 51 | set by the database |
 | `recipe_id` | Must | INT UNSIGNED, FK → recipes.id, ON DELETE CASCADE | 12 | the recipe being saved |
+| `technique_id` | Should | INT UNSIGNED, NULL, FK → techniques.id, ON DELETE RESTRICT | 7 | picked from the list in techniques (Should) |
 | `sort_order` | Must | TINYINT UNSIGNED | 1 | set by the system from the step's place |
 | `instruction` | Must | TEXT | Peel & slice the potatoes, then fry them. | typed by hand |
 | `minutes` | Must | SMALLINT UNSIGNED | 30 | typed as a number of minutes |
 | `hands_on` | Must | TINYINT(1) | 1 | picked: hands-on (1) or waiting (0) |
+| `difficulty` | Should | TINYINT UNSIGNED, NULL | 2 | picked on a scale (Should) |
+
+### `ingredient_instructions` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `instruction_id` | Should | INT UNSIGNED, FK → instructions.id, ON DELETE CASCADE | 51 | the step being saved (Should) |
+| `ingredient_id` | Should | INT UNSIGNED, FK → ingredients.id, ON DELETE CASCADE | 31 | ticked from the list in ingredients of the same recipe (Should) |
+
+### `techniques` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 7 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Bake | seed SQL, the list in section C |
+| `hands_on` | Should | TINYINT(1) | 0 | seed SQL: hands-on (1) or waiting (0) |
+| `default_difficulty` | Should | TINYINT UNSIGNED | 1 | seed SQL: 1 to 3 |
+| `default_minutes` | Should | SMALLINT UNSIGNED | 25 | seed SQL |
+| `reference_grams` | Should | DECIMAL(8,2), NULL | 500 | seed SQL: the weight the minutes are for |
 
 ### `units` (Must)
 
@@ -76,7 +97,126 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 |---|---|---|---|---|
 | `id` | Must | INT UNSIGNED, AUTO_INCREMENT | 1 | set by the database |
 | `name` | Must | VARCHAR(100), UNIQUE | Potatoes | seed SQL, or typed by hand for a missing food |
+| `normalized_name` | Should | VARCHAR(100) | potato | set by the system from the name (Should) |
+| `grams_per_piece` | Should | DECIMAL(8,2), NULL | 150 | seed SQL (Should) |
+| `source_id` | Should | INT UNSIGNED, NULL, FK → sources.id, ON DELETE RESTRICT | 3 | picked by an admin (Should) |
+| `source_food_code` | Should | VARCHAR(50), NULL | 11-123 | typed by hand (Should) |
+| `added_by_id` | Should | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE SET NULL | 7 | from the session, never from the form (Should) |
+| `checked_by_id` | Should | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE SET NULL | 2 | from the session, never from the form (Should) |
+| `checked_at` | Should | DATETIME, NULL | 2026-12-08 10:00:00 | set by the database (Should) |
 | `created_at` | Must | DATETIME, DEFAULT CURRENT_TIMESTAMP | 2026-12-01 08:00:00 | set by the database |
+| `merged_into_id` | Should | INT UNSIGNED, NULL, FK → foods.id, ON DELETE RESTRICT | 1 | picked by an admin (Should) |
+| `parent_id` | Should | INT UNSIGNED, NULL, FK → foods.id, ON DELETE RESTRICT | 4 | picked by an admin (Should) |
+
+### `nutrients` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 1 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Protein | seed SQL |
+| `symbol` | Should | VARCHAR(10) | g | seed SQL |
+| `sort_order` | Should | TINYINT UNSIGNED | 2 | seed SQL |
+
+### `food_nutrients` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `food_id` | Should | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 1 | the food being checked (Should) |
+| `nutrient_id` | Should | INT UNSIGNED, FK → nutrients.id, ON DELETE RESTRICT | 2 | picked from the list in nutrients (Should) |
+| `amount_per_100g` | Should | DECIMAL(8,2) | 2.00 | typed as a number, or seed SQL (Should) |
+
+### `labels` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 1 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Nuts | seed SQL, the list in section C |
+| `source_id` | Should | INT UNSIGNED, NULL, FK → sources.id, ON DELETE RESTRICT | 3 | picked from the list in sources (Should) |
+
+### `parent_labels` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `label_id` | Should | INT UNSIGNED, FK → labels.id, ON DELETE CASCADE | 5 | picked from the list in labels: the narrower label (Should) |
+| `parent_id` | Should | INT UNSIGNED, FK → labels.id, ON DELETE RESTRICT | 1 | picked from the list in labels: the wider label (Should) |
+
+### `food_labels` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `food_id` | Should | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 6 | the food being checked (Should) |
+| `label_id` | Should | INT UNSIGNED, FK → labels.id, ON DELETE RESTRICT | 1 | ticked from the list in labels (Should) |
+
+### `rules` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 4 | set by the database |
+| `name` | Should | VARCHAR(100) | Low salt | typed by hand |
+| `reason_id` | Should | INT UNSIGNED, FK → reasons.id, ON DELETE RESTRICT | 2 | picked from the list in reasons (Should) |
+| `logic_id` | Should | INT UNSIGNED, FK → logics.id, ON DELETE RESTRICT | 1 | picked from the list in logics (Should) |
+| `scope_id` | Should | INT UNSIGNED, FK → scopes.id, ON DELETE RESTRICT | 4 | picked from the list in scopes (Should) |
+| `account_id` | Should | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE CASCADE | 7 | from the session, never from the form, empty for a public rule (Could, private rules) |
+| `rule_status_id` | Should | INT UNSIGNED, FK → rule_statuses.id, ON DELETE RESTRICT | 3 | set by the system: Public for an admin's rule (Should) |
+
+### `rule_clauses` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 9 | set by the database |
+| `rule_id` | Should | INT UNSIGNED, FK → rules.id, ON DELETE CASCADE | 4 | the rule being saved (Should) |
+| `label_id` | Should | INT UNSIGNED, NULL, FK → labels.id, ON DELETE RESTRICT | 1 | picked from the list in labels (Should) |
+| `diet_id` | Should | INT UNSIGNED, NULL, FK → diets.id, ON DELETE RESTRICT | 1 | picked from the list in diets (Should) |
+| `nutrient_id` | Should | INT UNSIGNED, NULL, FK → nutrients.id, ON DELETE RESTRICT | 7 | picked from the list in nutrients (Should) |
+| `food_id` | Should | INT UNSIGNED, NULL, FK → foods.id, ON DELETE RESTRICT | 6 | picked from the list in foods (Should) |
+| `comparison_id` | Should | INT UNSIGNED, FK → comparisons.id, ON DELETE RESTRICT | 4 | picked from the list in comparisons (Should) |
+| `quantity` | Should | DECIMAL(8,2), NULL | 5.00 | typed as a number (Should) |
+| `unit_id` | Should | INT UNSIGNED, NULL, FK → units.id, ON DELETE RESTRICT | 1 | picked from the list in units (Should) |
+
+### `logics` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 1 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Limit | seed SQL, the list in section C |
+
+### `comparisons` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 4 | set by the database |
+| `symbol` | Should | VARCHAR(10) | ≤ | seed SQL, the list in section C |
+| `name` | Should | VARCHAR(50), UNIQUE | at most | seed SQL |
+
+### `scopes` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 4 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Day | seed SQL, the list in section C |
+| `sort_order` | Should | TINYINT UNSIGNED | 4 | seed SQL |
+
+### `reasons` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 2 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Medical | seed SQL, the list in section C |
+| `sort_order` | Should | TINYINT UNSIGNED | 2 | seed SQL |
+
+### `rule_statuses` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 3 | set by the database |
+| `name` | Should | VARCHAR(50), UNIQUE | Public | seed SQL, the list in section C |
+
+### `profiles` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `person_id` | Should | INT UNSIGNED, FK → people.id, ON DELETE CASCADE | 11 | the person being edited (Should) |
+| `rule_id` | Should | INT UNSIGNED, FK → rules.id, ON DELETE RESTRICT | 4 | picked from the list in rules (Should) |
 
 ### `meal_times` (Must)
 
@@ -85,6 +225,42 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `id` | Must | INT UNSIGNED, AUTO_INCREMENT | 3 | set by the database |
 | `name` | Must | VARCHAR(20), UNIQUE | Dinner | seed SQL, the list in section C |
 | `sort_order` | Must | TINYINT UNSIGNED | 3 | seed SQL |
+
+### `diners` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `dish_id` | Should | INT UNSIGNED, FK → dishes.id, ON DELETE CASCADE | 61 | the dish being edited (Should) |
+| `person_id` | Should | INT UNSIGNED, FK → people.id, ON DELETE CASCADE | 11 | ticked from the list in people of the same account (Should) |
+
+### `sources` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 3 | set by the database |
+| `name` | Should | VARCHAR(100), UNIQUE | USDA FoodData Central | typed by an admin (Should) |
+| `url` | Should | VARCHAR(255) | https://fdc.nal.usda.gov | typed by an admin (Should) |
+| `license` | Should | VARCHAR(100) | Public domain | typed by an admin (Should) |
+| `checked_on` | Should | DATE | 2026-12-08 | picked in a date field (Should) |
+
+### `ratings` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 20 | set by the database |
+| `account_id` | Should | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE SET NULL | 7 | from the session, never from the form (Should) |
+| `recipe_id` | Should | INT UNSIGNED, FK → recipes.id, ON DELETE CASCADE | 12 | the recipe being rated (Should) |
+| `stars` | Should | TINYINT UNSIGNED | 4 | picked: 1 to 5 stars (Should) |
+| `created_at` | Should | DATETIME, DEFAULT CURRENT_TIMESTAMP | 2026-12-08 19:00:00 | set by the database (Should) |
+
+### `synonyms` (Should)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Should | INT UNSIGNED, AUTO_INCREMENT | 5 | set by the database |
+| `food_id` | Should | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 8 | the food being edited (Should) |
+| `name` | Should | VARCHAR(100) | Aubergine | typed by an admin (Should) |
+| `normalized_name` | Should | VARCHAR(100) | aubergine | set by the system from the name (Should) |
 
 ### `diets` (Must)
 
@@ -149,6 +325,8 @@ Seed SQL, never deleted, since the code reads it: every person points to one, & 
 |---|---|
 | 1 | User |
 | 2 | Admin |
+| 3 | Family (Should) |
+| 4 | Guest (Should) |
 
 ### `meal_times` (Must)
 
@@ -159,6 +337,7 @@ Seed SQL. Deleted only when nothing uses it (US74, Could), & never Breakfast, Lu
 | 1 | Breakfast | 1 |
 | 2 | Lunch | 2 |
 | 3 | Dinner | 3 |
+| 4 | Other (Should) | 4 |
 
 ### `units` (Must)
 
@@ -213,3 +392,104 @@ Seed SQL for the seeded foods, then an admin's ticks. A food with no row here hi
 | 6 Peanuts | 1 Vegan |
 | 6 Peanuts | 2 Vegetarian |
 | 6 Peanuts | 3 Gluten-free |
+
+### `labels` (Should)
+
+Seed SQL (Should). What a food can contain, set apart from the diets. Deleted only when nothing uses it (US49).
+
+| id | name |
+|---|---|
+| 1 | Nuts |
+| 2 | Dairy |
+| 3 | Meat |
+| 4 | Gluten |
+
+### `techniques` (Should)
+
+Seed SQL (Should). Deleted only when nothing uses it (US74, Could).
+
+| id | name | hands_on |
+|---|---|---|
+| 1 | Wash | 1 |
+| 3 | Slice | 1 |
+| 7 | Bake | 0 |
+
+### `logics` (Should)
+
+Seed SQL (Should), never deleted, since the code reads it. How a rule's clauses are read.
+
+| id | name |
+|---|---|
+| 1 | Limit |
+| 2 | Preference |
+| 3 | Aversion |
+| 4 | Exclusive |
+
+### `comparisons` (Should)
+
+Seed SQL (Should), never deleted, since the code reads it. A clause's sign.
+
+| id | symbol | name |
+|---|---|---|
+| 1 | = | equal to |
+| 2 | < | less than |
+| 3 | > | more than |
+| 4 | ≤ | at most |
+| 5 | ≥ | at least |
+
+### `scopes` (Should)
+
+Seed SQL (Should), never deleted, since the code reads it. Where a rule applies.
+
+| id | name | sort_order |
+|---|---|---|
+| 1 | Serving | 1 |
+| 2 | Dish | 2 |
+| 3 | Meal | 3 |
+| 4 | Day | 4 |
+| 5 | Week | 5 |
+
+### `reasons` (Should)
+
+Seed SQL (Should), never deleted, since the code reads it. Why a rule exists.
+
+| id | name | sort_order |
+|---|---|---|
+| 1 | Allergy | 1 |
+| 2 | Medical | 2 |
+| 3 | Ethical | 3 |
+| 4 | Taste | 4 |
+
+### `rule_statuses` (Should)
+
+Seed SQL (Should), never deleted, since the code reads it. Whether a rule is the user's own, asked for, or the system's.
+
+| id | name |
+|---|---|
+| 1 | Private |
+| 2 | Requested |
+| 3 | Public |
+
+## D. One worked example
+
+The tab "Example: one recipe" in the feature map follows one recipe from the form into a meal of 2 dishes: Sam writes "Fried potatoes" (500 g potatoes, one instruction of 30 hands-on minutes), the food Potatoes is set to the diet Vegan, & Sam plans the recipe as the Main dish of a dinner on Monday 07.12.2026, beside a Dessert of another recipe. Each arrow is a link from a row's field to the row it points to.
+
+| Row | Values |
+|---|---|
+| `accounts` 7 | email = sam@example.test, status = active |
+| `people` 11 | account_id = 7, role_id = 1, first_name = Sam, last_name = Example |
+| `roles` 1 | name = User |
+| `recipes` 12 | account_id = 7, title = Fried potatoes, description = Crispy potatoes for a quick dinner., servings = 2, image = r12_8c1e.jpg |
+| `ingredients` 31 | recipe_id = 12, food_id = 1, quantity = 500, unit_id = 1, sort_order = 1 |
+| `foods` 1 | name = Potatoes |
+| `units` 1 | name = gram, symbol = g, dimension = mass, base_amount = 1 |
+| `instructions` 51 | recipe_id = 12, sort_order = 1, instruction = Peel, slice, & fry the potatoes., minutes = 30, hands_on = 1 |
+| `diets` 1 | name = Vegan |
+| `food_diets` 1 + 1 | food_id = 1, diet_id = 1 |
+| `meal_times` 3 | name = Dinner, sort_order = 3 |
+| `meals` 40 | account_id = 7, meal_date = 2026-12-07, meal_time_id = 3 |
+| `dishes` 62 | meal_id = 40, title = Dessert, sort_order = 2 |
+| `dishes` 61 | meal_id = 40, title = Main, sort_order = 1 |
+| `dish_recipes` 72 | dish_id = 62, recipe_id = 13, recipe_title = Apple compote, servings = 2, sort_order = 1 |
+| `dish_recipes` 71 | dish_id = 61, recipe_id = 12, recipe_title = Fried potatoes, servings = 2, sort_order = 1 |
+| `recipes` 13 | title = Apple compote |
