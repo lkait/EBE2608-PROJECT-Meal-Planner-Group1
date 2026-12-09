@@ -1,0 +1,30 @@
+/* ========== Navbar ========== */
+
+/* Internal links have no underline. */
+.navbar .nav-link {
+    text-decoration: none;
+}
+
+/* Turns a Navbar link bold under the mouse. */
+.navbar .nav-link:hover {
+    font-weight: 600;
+}
+
+/* Marks the open page's link: bold, with a bar below it. */
+.navbar .nav-link.active {
+    font-weight: 600;
+    border-bottom: 3px solid currentColor;
+}
+
+/* On a phone, puts each menu link on its own row, with a line between rows. */
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-item {
+        border-bottom: 1px solid var(--bs-border-color);
+        padding: 0.25rem 0;
+    }
+
+    /* On a phone, the open page's bar spans only its text. */
+    .navbar .nav-link.active {
+        display: inline-block;
+    }
+}
