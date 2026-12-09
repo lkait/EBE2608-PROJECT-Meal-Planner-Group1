@@ -50,3 +50,10 @@
     justify-content: space-between;
     align-items: center;
 }
+
+/* ========== Tables ========== */
+
+/* Keeps every action button of a table row in the last column, right-aligned, so the buttons line up from row to row. */
+.table .action-cell {
+    text-align: right;
+}
