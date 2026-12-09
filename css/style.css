@@ -28,3 +28,16 @@
         display: inline-block;
     }
 }
+
+/* ========== Recipe card ========== */
+
+/* The card's title links to the recipe page with no underline, like every internal link. */
+.recipe-card .card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Turns the card's title bold under the mouse, like the Navbar links. */
+.recipe-card .card-title a:hover {
+    font-weight: 700;
+}
