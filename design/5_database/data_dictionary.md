@@ -24,6 +24,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `role_id` | Must | INT UNSIGNED, FK → roles.id, ON DELETE RESTRICT | 1 | set by the system at sign up (User), chosen by an admin later |
 | `first_name` | Must | VARCHAR(50) | Sam | typed by hand |
 | `last_name` | Must | VARCHAR(50) | Example | typed by hand |
+| `image` | Could | VARCHAR(255), NULL | p11_5d2a.jpg | upload, saved under a new name (Could) |
 
 ### `recipes` (Must)
 
@@ -36,8 +37,10 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `servings` | Must | TINYINT UNSIGNED | 2 | typed as a whole number, at least 1 |
 | `image` | Must | VARCHAR(255), NULL | r12_8c1e.jpg | upload, saved under a new name |
 | `show_author` | Should | TINYINT(1), DEFAULT 1 | 1 | ticked by the author (Should) |
+| `status` | Could | ENUM('draft','published'), DEFAULT 'published' | published | set by the system (Could, drafts) |
 | `created_at` | Must | DATETIME, DEFAULT CURRENT_TIMESTAMP | 2026-12-07 18:35:00 | set by the database |
 | `updated_at` | Must | DATETIME, DEFAULT CURRENT_TIMESTAMP, ON UPDATE CURRENT_TIMESTAMP | 2026-12-08 09:10:00 | set by the database |
+| `notes` | Could | TEXT, NULL | Try with rosemary? | typed by hand (Could) |
 
 ### `ingredients` (Must)
 
@@ -146,6 +149,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 |---|---|---|---|---|
 | `food_id` | Should | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 6 | the food being checked (Should) |
 | `label_id` | Should | INT UNSIGNED, FK → labels.id, ON DELETE RESTRICT | 1 | ticked from the list in labels (Should) |
+| `containment_id` | Could | INT UNSIGNED, FK → containments.id, ON DELETE RESTRICT | 1 | picked from the list in containments, starts at Contains (Could) |
 
 ### `rules` (Should)
 
@@ -158,6 +162,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `scope_id` | Should | INT UNSIGNED, FK → scopes.id, ON DELETE RESTRICT | 4 | picked from the list in scopes (Should) |
 | `account_id` | Should | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE CASCADE | 7 | from the session, never from the form, empty for a public rule (Could, private rules) |
 | `rule_status_id` | Should | INT UNSIGNED, FK → rule_statuses.id, ON DELETE RESTRICT | 3 | set by the system: Public for an admin's rule (Should) |
+| `hours` | Could | TINYINT UNSIGNED, NULL | 6 | typed as a number of hours (Could) |
 
 ### `rule_clauses` (Should)
 
@@ -196,6 +201,13 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `name` | Should | VARCHAR(50), UNIQUE | Day | seed SQL, the list in section C |
 | `sort_order` | Should | TINYINT UNSIGNED | 4 | seed SQL |
 
+### `containments` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 1 | set by the database |
+| `name` | Could | VARCHAR(50), UNIQUE | Contains | seed SQL, the list in section C |
+
 ### `reasons` (Should)
 
 | Column | Group | MySQL type | Example | Where the value comes from |
@@ -217,6 +229,8 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 |---|---|---|---|---|
 | `person_id` | Should | INT UNSIGNED, FK → people.id, ON DELETE CASCADE | 11 | the person being edited (Should) |
 | `rule_id` | Should | INT UNSIGNED, FK → rules.id, ON DELETE RESTRICT | 4 | picked from the list in rules (Should) |
+| `starts_on` | Could | DATE, NULL | 2026-12-14 | picked in a date field (Could) |
+| `ends_on` | Could | DATE, NULL | 2027-01-10 | picked in a date field (Could) |
 
 ### `meal_times` (Must)
 
@@ -225,6 +239,8 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `id` | Must | INT UNSIGNED, AUTO_INCREMENT | 3 | set by the database |
 | `name` | Must | VARCHAR(20), UNIQUE | Dinner | seed SQL, the list in section C |
 | `sort_order` | Must | TINYINT UNSIGNED | 3 | seed SQL |
+| `account_id` | Could | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE CASCADE | 7 | from the session, never from the form (Could) |
+| `default_time` | Could | TIME, NULL | 18:30:00 | typed by hand (Could) |
 
 ### `diners` (Should)
 
@@ -232,6 +248,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 |---|---|---|---|---|
 | `dish_id` | Should | INT UNSIGNED, FK → dishes.id, ON DELETE CASCADE | 61 | the dish being edited (Should) |
 | `person_id` | Should | INT UNSIGNED, FK → people.id, ON DELETE CASCADE | 11 | ticked from the list in people of the same account (Should) |
+| `stars` | Could | TINYINT UNSIGNED, NULL | 4 | picked: 1 to 5 stars (Could) |
 
 ### `sources` (Should)
 
@@ -261,6 +278,60 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `food_id` | Should | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 8 | the food being edited (Should) |
 | `name` | Should | VARCHAR(100) | Aubergine | typed by an admin (Should) |
 | `normalized_name` | Should | VARCHAR(100) | aubergine | set by the system from the name (Should) |
+
+### `tools` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 2 | set by the database |
+| `name` | Could | VARCHAR(50), UNIQUE | Blender | seed SQL (Could) |
+
+### `technique_tools` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `technique_id` | Could | INT UNSIGNED, FK → techniques.id, ON DELETE CASCADE | 7 | the technique being edited (Could) |
+| `tool_id` | Could | INT UNSIGNED, FK → tools.id, ON DELETE RESTRICT | 2 | ticked from the list in tools (Could) |
+
+### `prices` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 30 | set by the database |
+| `food_id` | Could | INT UNSIGNED, FK → foods.id, ON DELETE CASCADE | 1 | picked from the list in foods (Could) |
+| `min_price` | Could | DECIMAL(8,2) | 1.29 | typed as a number (Could) |
+| `max_price` | Could | DECIMAL(8,2) | 1.99 | typed as a number (Could) |
+| `per_quantity` | Could | DECIMAL(8,2) | 1.00 | typed as a number (Could) |
+| `unit_id` | Could | INT UNSIGNED, FK → units.id, ON DELETE RESTRICT | 2 | picked from the list in units (Could) |
+| `source_id` | Could | INT UNSIGNED, NULL, FK → sources.id, ON DELETE RESTRICT | 3 | picked from the list in sources (Could) |
+| `observed_on` | Could | DATE | 2026-12-08 | picked in a date field (Could) |
+
+### `pantries` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 3 | set by the database |
+| `account_id` | Could | INT UNSIGNED, UNIQUE, FK → accounts.id, ON DELETE CASCADE | 7 | from the session, never from the form (Could) |
+
+### `pantry_items` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `pantry_id` | Could | INT UNSIGNED, FK → pantries.id, ON DELETE CASCADE | 3 | the user's own pantry (Could) |
+| `food_id` | Could | INT UNSIGNED, FK → foods.id, ON DELETE RESTRICT | 1 | picked from the list in foods (Could) |
+| `quantity` | Could | DECIMAL(8,2) | 2000 | typed as a number (Could) |
+| `unit_id` | Could | INT UNSIGNED, FK → units.id, ON DELETE RESTRICT | 1 | picked from the list in units (Could) |
+| `updated_at` | Could | DATETIME, DEFAULT CURRENT_TIMESTAMP, ON UPDATE CURRENT_TIMESTAMP | 2026-12-08 18:00:00 | set by the database (Could) |
+
+### `consents` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 2 | set by the database |
+| `account_id` | Could | INT UNSIGNED, NULL, FK → accounts.id, ON DELETE SET NULL | 7 | from the session, never from the form, emptied when the account is deleted (Could) |
+| `policy_version` | Could | VARCHAR(20) | 1.0 | set by the system: the policy shown (Could) |
+| `granted_at` | Could | DATETIME, DEFAULT CURRENT_TIMESTAMP | 2026-12-08 18:05:00 | set by the database (Could) |
+| `revoked_at` | Could | DATETIME, NULL | 2026-12-20 09:00:00 | set by the system when the consent is taken back (Could) |
 
 ### `diets` (Must)
 
@@ -295,6 +366,7 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `meal_id` | Must | INT UNSIGNED, FK → meals.id, ON DELETE CASCADE | 40 | the meal being saved |
 | `title` | Must | VARCHAR(100), NULL | Main | typed by hand |
 | `sort_order` | Must | TINYINT UNSIGNED | 1 | set by the system, the dish goes last |
+| `dish_status_id` | Could | INT UNSIGNED, NULL, FK → dish_statuses.id, ON DELETE RESTRICT | 2 | picked from the list in dish_statuses (Could), empty while the dish is still planned |
 
 ### `dish_recipes` (Must)
 
@@ -306,6 +378,14 @@ Each table's group follows its name, & a column of a later group is marked. "Typ
 | `recipe_title` | Must | VARCHAR(100) | Fried potatoes | copied from recipes.title |
 | `servings` | Must | TINYINT UNSIGNED | 2 | typed, starts at the recipe's servings |
 | `sort_order` | Must | TINYINT UNSIGNED | 1 | set by the system, the recipe goes last |
+
+### `dish_statuses` (Could)
+
+| Column | Group | MySQL type | Example | Where the value comes from |
+|---|---|---|---|---|
+| `id` | Could | INT UNSIGNED, AUTO_INCREMENT | 2 | set by the database |
+| `name` | Could | VARCHAR(50), UNIQUE | Eaten | seed SQL, the list in section C |
+| `sort_order` | Could | TINYINT UNSIGNED | 2 | seed SQL |
 
 ### `roles` (Must)
 
@@ -469,6 +549,26 @@ Seed SQL (Should), never deleted, since the code reads it. Whether a rule is the
 | 1 | Private |
 | 2 | Requested |
 | 3 | Public |
+
+### `dish_statuses` (Could)
+
+Seed SQL (Could), never deleted, since the code reads it. A dish with no status is still planned.
+
+| id | name | sort_order |
+|---|---|---|
+| 1 | Cooked | 1 |
+| 2 | Eaten | 2 |
+| 3 | Skipped | 3 |
+| 4 | Thrown away | 4 |
+
+### `containments` (Could)
+
+Seed SQL (Could), never deleted, since the code reads it. How sure a food's label is.
+
+| id | name |
+|---|---|
+| 1 | Contains |
+| 2 | May contain |
 
 ## D. One worked example
 
