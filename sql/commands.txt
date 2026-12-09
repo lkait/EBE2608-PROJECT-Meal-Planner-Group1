@@ -89,3 +89,29 @@ CREATE TABLE ingredients (
     -- A unit that an ingredient row uses can't be deleted.
     FOREIGN KEY (unit_id) REFERENCES units (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the meals table: each meal a user plans on a day.
+CREATE TABLE meals (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the meal, set by the database.
+    user_id INT UNSIGNED NOT NULL,                         -- The user who plans the meal.
+    meal_date DATE NOT NULL,                               -- The day of the meal.
+    meal_time ENUM('Breakfast','Lunch','Dinner') NOT NULL, -- The time of day of the meal.
+    UNIQUE (user_id, meal_date, meal_time),                -- A user can plan one meal per day and meal time.
+
+    -- Deleting a user deletes their meals, and the menu rows of those meals.
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the menus table: the recipes of each meal, with the servings planned.
+CREATE TABLE menus (
+    meal_id INT UNSIGNED NOT NULL,         -- The meal.
+    recipe_id INT UNSIGNED NOT NULL,       -- A recipe of the meal.
+    servings TINYINT UNSIGNED NOT NULL,    -- The number of servings planned.
+    PRIMARY KEY (meal_id, recipe_id),      -- A recipe can be in a meal once only.
+
+    -- Deleting a meal deletes its menu rows, and the recipes stay.
+    FOREIGN KEY (meal_id) REFERENCES meals (id) ON DELETE CASCADE,
+
+    -- Deleting a recipe deletes its menu rows, and the meals stay.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
