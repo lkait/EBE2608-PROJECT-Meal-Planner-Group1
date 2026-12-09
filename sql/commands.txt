@@ -127,3 +127,14 @@ INSERT INTO units (id, name) VALUES
 (7, 'cup'),
 (8, 'piece'),
 (9, 'pinch');
+
+-- Adds the test users, with admins, a blocked user, and users. Each password is a bcrypt hash of the one test password.
+INSERT INTO users (id, first_name, last_name, email, password, role, status) VALUES
+(1, 'Petra', 'Weiss', 'petra.weiss@example.com', '$2y$12$RGbIiUv7QYuHVk/.Vqz6VetCjt.b86.T0n6vEF.tWhXMPIENFnIe6', 'admin', 'active'),
+(2, 'Leon', 'Bauer', 'leon.bauer@example.com', '$2y$12$ZGE4lyxhrNYn5VH9RMlrm.qBRJSSas9Zy48iu9tpwMsPGEr1PD4rm', 'admin', 'active'),
+(3, 'Daniel', 'Huber', 'daniel.huber@example.com', '$2y$12$ZkZbKiH66YlXEKEwK0AAc.WBe6.biAaI2h3mv/HKUBJ0XE4rhRqOa', 'user', 'active'),
+(4, 'Aylin', 'Demir', 'aylin.demir@example.com', '$2y$12$slkSomP4S2mK.3Y16Hh85.DLvB1V6qY//DVIZko.1rAO/RYUdWPHW', 'user', 'active'),
+(5, 'Jana', 'Novak', 'Jana.Novak@Example.com', '$2y$12$YKHCQTdhGNECM1uigpMsGuCLdrgxsS9V8HkPHvSVDeAEavb7qh4tG', 'user', 'active'),
+(6, 'Siobhan', 'O''Brien', 'siobhan.obrien@example.com', '$2y$12$2HiIuHi1iHz2FHlkCFTjOeRPQmaLfa3//zcpvdWwunOs1ctUY7E1G', 'user', 'active'),
+(7, 'Gerald', 'Fuchs', 'gerald.fuchs@example.com', '$2y$12$nz2Z.OUqlfuZUlzPOOvouuVixdFlf7gz/KYkdGZ1y.dTjJsxjCMTy', 'user', 'blocked'),
+(8, 'Renée', 'Lehner', 'renee.lehner@example.com', '$2y$12$szm9EtdZ8x1ZBoBOE6WzLuebO/d3PNhoz76ZWQyMJbf6wBXzpcwzW', 'user', 'active');
