@@ -46,3 +46,46 @@ CREATE TABLE restrictions (
     -- Deleting a food deletes its restriction rows, and the diets stay.
     FOREIGN KEY (food_id) REFERENCES foods (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the recipes table: each recipe, with its author.
+CREATE TABLE recipes (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,              -- The number of the recipe, set by the database.
+    user_id INT UNSIGNED NULL,                                        -- The author of the recipe, empty once that user is deleted.
+    title VARCHAR(100) NOT NULL,                                      -- The recipe's title, typed by hand.
+    servings TINYINT UNSIGNED NOT NULL,                               -- The number of servings the quantities make.
+    minutes SMALLINT UNSIGNED NOT NULL,                               -- The estimated cooking time in minutes.
+    image VARCHAR(255) NULL,                                          -- The file name of the picture, empty when none was uploaded.
+
+    -- Deleting a user keeps their recipes, with no author.
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the instructions table: each step of a recipe.
+CREATE TABLE instructions (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the step, set by the database.
+    recipe_id INT UNSIGNED NOT NULL,                       -- The recipe the step belongs to.
+    sort_order TINYINT UNSIGNED NOT NULL,                  -- The step's place in the recipe, with 1 first.
+    description TEXT NOT NULL,                             -- What to do in the step, typed by hand.
+
+    -- Deleting a recipe deletes its steps.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the ingredients table: each ingredient row of a recipe, with its food, unit, and quantity.
+CREATE TABLE ingredients (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,   -- The number of the ingredient row, set by the database.
+    recipe_id INT UNSIGNED NOT NULL,                       -- The recipe the ingredient row belongs to.
+    food_id INT UNSIGNED NOT NULL,                         -- The food of the ingredient row.
+    unit_id INT UNSIGNED NOT NULL,                         -- The unit of the quantity.
+    quantity DECIMAL(8,2) NOT NULL,                        -- How much of the food, in the row's unit.
+    state VARCHAR(50) NULL,                                -- How the food is used, like chopped, empty when left out.
+
+    -- Deleting a recipe deletes its ingredient rows, and the foods and units stay.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE,
+
+    -- A food that an ingredient row uses can't be deleted.
+    FOREIGN KEY (food_id) REFERENCES foods (id) ON DELETE RESTRICT,
+
+    -- A unit that an ingredient row uses can't be deleted.
+    FOREIGN KEY (unit_id) REFERENCES units (id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
