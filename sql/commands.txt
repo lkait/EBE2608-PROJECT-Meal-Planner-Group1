@@ -67,3 +67,40 @@ CREATE TABLE meal_times (
     name VARCHAR(20) NOT NULL UNIQUE,                              -- The meal time's name, once only.
     sort_order TINYINT UNSIGNED NOT NULL                           -- The meal time's place in the day, 1 first.
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the recipes table: each recipe's title, description, servings, and picture, and who added it.
+CREATE TABLE recipes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the recipe, set by the database.
+    account_id INT UNSIGNED NULL,                                  -- The account that added the recipe: empty once that account is deleted.
+    title VARCHAR(100) NOT NULL,                                   -- The recipe's title, typed by hand.
+    description VARCHAR(500) NULL,                                 -- A short description, typed by hand: empty when left out.
+    servings TINYINT UNSIGNED NOT NULL,                            -- The number of servings the quantities make.
+    image VARCHAR(255) NULL,                                       -- The file name of the recipe's picture: empty when none was uploaded.
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,        -- The time the recipe was added, set by the database.
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,    -- The time of the last change, set by the database.
+    FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE SET NULL    -- Deleting an account keeps its recipes, with no author.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the ingredients table: each ingredient row of a recipe, with its food, quantity, and unit.
+CREATE TABLE ingredients (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the ingredient row, set by the database.
+    recipe_id INT UNSIGNED NOT NULL,                               -- The recipe the row belongs to.
+    food_id INT UNSIGNED NOT NULL,                                 -- The food of the row.
+    quantity DECIMAL(8,2) NOT NULL,                                -- How much of the food, in the row's unit.
+    unit_id INT UNSIGNED NOT NULL,                                 -- The unit of the quantity.
+    sort_order TINYINT UNSIGNED NOT NULL,                          -- The row's place in the recipe's list, 1 first.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE,    -- Deleting a recipe deletes its ingredient rows.
+    FOREIGN KEY (food_id) REFERENCES foods (id) ON DELETE RESTRICT,       -- A food still used in a recipe can't be deleted.
+    FOREIGN KEY (unit_id) REFERENCES units (id) ON DELETE RESTRICT        -- A unit still used in a recipe can't be deleted.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Makes the instructions table: each step of a recipe, with its time and whether it needs the cook's hands.
+CREATE TABLE instructions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                    -- The number of the step, set by the database.
+    recipe_id INT UNSIGNED NOT NULL,                               -- The recipe the step belongs to.
+    sort_order TINYINT UNSIGNED NOT NULL,                          -- The step's place in the recipe, 1 first.
+    instruction TEXT NOT NULL,                                     -- What to do in the step, typed by hand.
+    minutes SMALLINT UNSIGNED NOT NULL,                            -- How many minutes the step takes.
+    hands_on TINYINT(1) NOT NULL,                                  -- 1 when the cook works the whole step, 0 when the cook only waits.
+    FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE    -- Deleting a recipe deletes its steps.
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
