@@ -27,13 +27,14 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin)
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc_html($pageTitle) ?> | Meal Planner</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">   <!-- Loads the site's font, Nunito, in its 3 weights. -->
     <link href="<?= $root ?>css/style.css" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <header>
-    <!-- The Navbar: the links sit in one row on a wide screen, and behind the menu button on a phone. -->
-    <nav class="navbar navbar-expand-lg bg-body-secondary" aria-label="Main menu">
+    <!-- The Navbar: green with white links, the links in one row on a wide screen, and behind the menu button on a phone. -->
+    <nav class="navbar navbar-expand-lg site-header" data-bs-theme="dark" aria-label="Main menu">
         <div class="container">
             <a class="navbar-brand fw-bold" href="<?= $root ?>index.php">Meal Planner</a>
 
@@ -47,7 +48,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin)
                     <?php if ($isLoggedIn): ?>
                         <?php foreach ($navLinks as $key => $link): ?>
                             <?php
-                            $linkClass = $key === "recipe_form" ? "btn btn-outline-dark" : "nav-link";   // "+ New Recipe" looks like a button, the other links like text.
+                            $linkClass = $key === "recipe_form" ? "btn btn-outline-light" : "nav-link";  // "+ New Recipe" looks like a button, the other links like text.
                             $isOpenPage = $key === $activePage;                                          // True for the link of the page that is open.
                             ?>
                             <li class="nav-item">
@@ -62,7 +63,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin)
                             <a class="nav-link<?= $activePage === "login" ? " active" : "" ?>" href="<?= $root ?>php/login.php">Log In</a>
                         </li>
                         <li class="nav-item">
-                            <a class="btn btn-outline-dark<?= $activePage === "register" ? " active" : "" ?>" href="<?= $root ?>php/register.php">Sign Up</a>
+                            <a class="btn btn-outline-light<?= $activePage === "register" ? " active" : "" ?>" href="<?= $root ?>php/register.php">Sign Up</a>
                         </li>
                     <?php endif; ?>
                 </ul>
