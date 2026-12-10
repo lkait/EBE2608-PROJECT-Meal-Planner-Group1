@@ -307,3 +307,6 @@ ALTER TABLE ingredients ADD CONSTRAINT ingredients_quantity_above_0 CHECK (quant
 
 -- Adds a category to each food, one of 14 fixed names, like Vegetables or Drinks.
 ALTER TABLE foods ADD category ENUM('Vegetables','Fruits','Herbs & spices','Grains & pasta','Fish & seafood','Meat','Dairy & eggs','Fats & oils','Bread & baked goods','Legumes','Nuts & seeds','Sauces & soups','Sweets','Drinks') NOT NULL AFTER name;
+
+-- Refuses a step number of 0, so the steps of a recipe start at 1.
+ALTER TABLE instructions ADD CONSTRAINT instructions_sort_order_above_0 CHECK (sort_order > 0);
