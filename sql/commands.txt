@@ -285,3 +285,6 @@ INSERT INTO meals (id, user_id, meal_date, meal_time) VALUES
 
 -- Renames the menus table to meals_recipes, so the table reads as the link between meals and recipes.
 RENAME TABLE menus TO meals_recipes;
+
+-- Renames the restrictions table to foods_diets, so the table reads as the link between foods and diets, where a row is a food the diet excludes.
+RENAME TABLE restrictions TO foods_diets;
