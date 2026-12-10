@@ -1,5 +1,5 @@
 <?php
-// On page load, verifies logged-in & status against the database: Sends Visitors to Log In, & Blocked accounts to Log In with a message.
+// On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In, Blocked accounts to Log In with a message, & Users on Admin pages to Recipes.
 function check_access(mysqli $connect, string $root, string $access): ?array
 {
     // Opens the session, unless the page has opened the session already.
@@ -11,6 +11,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
     $accountId = is_int($accountId) ? $accountId : null;          // Only a whole number counts as an account id, so a wrong value logs nobody in.
     $account = null;                                              // The logged-in account's details, or null for a Visitor.
     $isLoggedIn = false;                                          // True only after the database confirms an active account.
+    $isAdmin = false;                                             // True only when the database holds the role value admin now.
 
     if ($accountId !== null) {
         // Reads the account's status, name, & role: the account's row in users, with the role user or admin.
@@ -34,14 +35,22 @@ function check_access(mysqli $connect, string $root, string $access): ?array
         // Active account: the database confirms the login.
         if ($row !== null) {
             $isLoggedIn = true;                                  // The database confirms an active account.
-            // The details the page needs: the account's id & the account's name.
-            $account = ["id" => $row["id"], "first_name" => $row["first_name"], "last_name" => $row["last_name"]];
+            $isAdmin = $row["role"] === "admin";                 // True when the role value is admin now.
+
+            // The details the page needs: the account's id, the account's name, & whether the role value is admin.
+            $account = ["id" => $row["id"], "first_name" => $row["first_name"], "last_name" => $row["last_name"], "is_admin" => $isAdmin];
         }
     }
 
     // Visitor, or deleted account, on a page that needs a login: sends the person to Log In.
     if (!$isLoggedIn && $access !== "visitor") {
         header("Location: " . $root . "php/login.php");
+        exit;
+    }
+
+    // User on an Admin page, or on a page whose need is neither "visitor" nor "user": sends the User to Recipes.
+    if ($isLoggedIn && !$isAdmin && $access !== "visitor" && $access !== "user") {
+        header("Location: " . $root . "php/recipes.php");
         exit;
     }
 
