@@ -282,3 +282,6 @@ INSERT INTO meals (id, user_id, meal_date, meal_time) VALUES
 (139, 4, '2027-01-29', 'Breakfast'),
 (140, 5, '2027-01-29', 'Breakfast'),
 (141, 3, '2027-01-31', 'Dinner');
+
+-- Renames the menus table to meals_recipes, so the table reads as the link between meals and recipes.
+RENAME TABLE menus TO meals_recipes;
