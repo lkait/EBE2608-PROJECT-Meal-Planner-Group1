@@ -6,6 +6,12 @@ function check_access(mysqli $connect, string $root, string $access): ?array
 {
     // Opens the session, unless the page has opened the session already.
     if (session_status() === PHP_SESSION_NONE) {
+        $sessionCookie = $_COOKIE[session_name()] ?? "";   // The session id the browser sent, or empty text when none.
+
+        // Ignores a session cookie that no PHP session id could be (wrong characters or too long), so PHP starts a clean session with no warning.
+        if (!is_string($sessionCookie) || preg_match('/^[a-zA-Z0-9,-]{0,128}$/', $sessionCookie) !== 1) {
+            unset($_COOKIE[session_name()]);   // Drops the sent id, so PHP makes a new one.
+        }
 
         // Hides the session cookie from page scripts & from forms other sites send.
         session_set_cookie_params(["httponly" => true, "samesite" => "Lax"]);
