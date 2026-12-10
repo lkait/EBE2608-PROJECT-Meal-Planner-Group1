@@ -295,3 +295,6 @@ ALTER TABLE meals_recipes ADD CONSTRAINT meals_recipes_servings_above_0 CHECK (s
 
 -- Refuses a cooking time of 0 minutes for recipes.
 ALTER TABLE recipes ADD CONSTRAINT recipes_minutes_above_0 CHECK (minutes > 0);
+
+-- Keeps ingredient quantities to 3 decimals, so an amount like 0.125 is not rounded.
+ALTER TABLE ingredients MODIFY quantity DECIMAL(8,3) NOT NULL;
