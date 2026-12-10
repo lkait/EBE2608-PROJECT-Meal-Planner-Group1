@@ -8,6 +8,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
     }
 
     $accountId = $_SESSION["user"] ?? $_SESSION["adm"] ?? null;   // The account id saved at Log In, or null for a Visitor.
+    $accountId = is_int($accountId) ? $accountId : null;          // Only a whole number counts as an account id, so a wrong value logs nobody in.
     $account = null;                                              // The logged-in account's details, or null for a Visitor.
     $isLoggedIn = false;                                          // True only after the database confirms an account.
 
