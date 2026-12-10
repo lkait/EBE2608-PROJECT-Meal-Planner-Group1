@@ -1047,3 +1047,9 @@ SELECT 22, id FROM foods WHERE name IN ('Beer', 'Liqueur', 'Red wine', 'Sake', '
 
 -- Renames diet 5 to "Celiac gluten-free (no oats)", so a list of diet names does not read the name as 2 diets.
 UPDATE diets SET name = 'Celiac gluten-free (no oats)' WHERE id = 5;
+
+-- Adds Tortilla to the foods Wheat-free, Gluten-free, and Celiac gluten-free (no oats) exclude, since this tortilla is made from wheat flour.
+INSERT INTO foods_diets (diet_id, food_id) VALUES (3, 436), (4, 436), (5, 436);
+
+-- Adds Corn flakes to the foods Gluten-free and Celiac gluten-free (no oats) exclude, since most corn flakes contain barley malt.
+INSERT INTO foods_diets (diet_id, food_id) VALUES (4, 214), (5, 214);
