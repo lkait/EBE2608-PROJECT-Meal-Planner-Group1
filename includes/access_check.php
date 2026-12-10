@@ -1,5 +1,7 @@
 <?php
-// On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In, Blocked accounts to Log In with a message, & Users on Admin pages to Recipes.
+// On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In, Blocked accounts to Log In with a message, Users on Admin pages to Recipes, & logged-in people on Log In or Sign Up to their first page.
+// Note for the type checker: a Visitors-only page gets nothing back, & every other page gets the account's details.
+/** @return ($access is "visitor" ? null : array<string, mixed>) */
 function check_access(mysqli $connect, string $root, string $access): ?array
 {
     // Opens the session, unless the page has opened the session already.
@@ -52,8 +54,17 @@ function check_access(mysqli $connect, string $root, string $access): ?array
         exit;
     }
 
+    // Logged-in person on Log In or Sign Up: sends Users to Recipes & Admins to the Admin Panel.
+    if ($isLoggedIn && $access === "visitor") {
+
+        // The first page after Log In for the role the database holds.
+        $firstPage = $isAdmin ? "dashboard.php" : "recipes.php";
+        header("Location: " . $root . "php/" . $firstPage);
+        exit;
+    }
+
     // User on an Admin page, or on a page whose need is neither "visitor" nor "user": sends the User to Recipes.
-    if ($isLoggedIn && !$isAdmin && $access !== "visitor" && $access !== "user") {
+    if ($isLoggedIn && !$isAdmin && $access !== "user") {
         header("Location: " . $root . "php/recipes.php");
         exit;
     }
