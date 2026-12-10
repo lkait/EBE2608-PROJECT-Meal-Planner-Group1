@@ -313,3 +313,6 @@ ALTER TABLE instructions ADD CONSTRAINT instructions_sort_order_above_0 CHECK (s
 
 -- Refuses 2 steps with the same number in one recipe, so the order of the steps is always clear.
 ALTER TABLE instructions ADD CONSTRAINT instructions_recipe_step_unique UNIQUE (recipe_id, sort_order);
+
+-- On every page load, reads the logged-in account's status, name, and role (3 is an example id).
+SELECT id, status, first_name, last_name, role FROM users WHERE id = 3;
