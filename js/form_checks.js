@@ -301,10 +301,11 @@ document.addEventListener("change", function (event) {
   }
 });
 
-// On typing in a field that shows a message, checks it again: Clears the message as soon as the value is right.
+// On typing in a field that shows a message, checks it again: Clears the message once right, never shows a new one.
 document.addEventListener("input", function (event) {
-  if (isInCheckedForm(event.target) && event.target.classList.contains("is-invalid")) {
-    checkField(event.target);
+  const field = event.target;
+  if (isInCheckedForm(field) && field.classList.contains("is-invalid") && getFieldMessage(field) === "") {
+    checkField(field);
   }
 });
 
