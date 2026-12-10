@@ -1,5 +1,5 @@
 <?php
-// On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In, Blocked accounts to Log In with a message, Users on Admin pages to Recipes, & logged-in people on Log In or Sign Up to their first page.
+// On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In with a message, Blocked accounts to Log In with a message, Users on Admin pages to Recipes, & logged-in people on Log In or Sign Up to their first page.
 // Note for the type checker: a Visitors-only page gets nothing back, & every other page gets the account's details.
 /** @return ($access is "visitor" ? null : array<string, mixed>) */
 function check_access(mysqli $connect, string $root, string $access): ?array
@@ -57,8 +57,11 @@ function check_access(mysqli $connect, string $root, string $access): ?array
         }
     }
 
-    // Visitor, or deleted account, on a page that needs a login: sends the person to Log In.
+    // Visitor, or deleted account, on a page that needs a login: sends the person to Log In with a message.
     if (!$isLoggedIn && $access !== "visitor") {
+
+        // The message Log In shows once.
+        $_SESSION["message"] = ["type" => "error", "text" => "Please log in to see this page."];
         header("Location: " . $root . "php/login.php");
         exit;
     }
