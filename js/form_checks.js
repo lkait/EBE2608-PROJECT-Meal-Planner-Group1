@@ -45,8 +45,11 @@ function getRequiredMessage(rules) {
   if (rules.type === "file") {
     verb = "choose";
   }
-  if (rules.type === "select") {
+  if (rules.type === "select" || rules.type === "radio") {
     verb = "select";
+  }
+  if (rules.type === "checkbox") {
+    verb = "tick";
   }
   return `Please ${verb} the ${rules.name}.`;
 }
@@ -158,6 +161,19 @@ function getFileMessage(file, rules) {
 
 /* ========== Reading a field ========== */
 
+// On call with a radio button, returns every radio button of its form with the same name.
+function getRadioGroup(field) {
+  return Array.from(field.form.elements).filter((element) => element.type === "radio" && element.name === field.name);
+}
+
+// On call with a checkbox or radio button & its rules, checks the choice: Returns a message when a required one is not ticked.
+function getChoiceMessage(field, rules) {
+  const choices = rules.type === "radio" ? getRadioGroup(field) : [field];
+  const isRequired = choices.some((choice) => choice.required);
+  const isChosen = choices.some((choice) => choice.checked);
+  return isRequired && !isChosen ? getRequiredMessage(rules) : "";
+}
+
 // On call with a field & an attribute name, returns the attribute's text, or an empty text when the field has no such attribute.
 function readAttribute(field, attributeName) {
   const text = field.getAttribute(attributeName);
@@ -193,6 +209,9 @@ function readRules(field) {
 // On call with a field, reads its rules & its value: Returns the message for the field, or an empty text when the field is fine.
 function getFieldMessage(field) {
   const rules = readRules(field);
+  if (rules.type === "checkbox" || rules.type === "radio") {
+    return getChoiceMessage(field, rules);
+  }
   if (rules.type === "file") {
     return getFileMessage(field.files[0], rules);
   }
@@ -203,26 +222,44 @@ function getFieldMessage(field) {
 
 /* ========== Showing a message ========== */
 
-// On call with a field & a message, shows or clears the message under the field: Marks the field "is-invalid" for a message, & removes the mark for an empty text.
+// On call with a field, returns true for a checkbox or radio button, whose label follows it.
+function isChoice(field) {
+  return field.type === "checkbox" || field.type === "radio";
+}
+
+// On call with a field & a message, shows or clears the message box: After the label of a choice, else after the field.
 function showMessage(field, message) {
-  const next = field.nextElementSibling;
-  const hasBox = next !== null && next.classList.contains("invalid-feedback");
+  const last = isChoice(field) ? field.parentElement.lastElementChild : field.nextElementSibling;
+  const hasBox = last !== null && last.classList.contains("invalid-feedback");
   if (message === "") {
     field.classList.remove("is-invalid");
     if (hasBox) {
-      next.textContent = "";
+      last.textContent = "";
     }
     return;
   }
   field.classList.add("is-invalid");
   if (hasBox) {
-    next.textContent = message;
+    last.textContent = message;
     return;
   }
   const box = document.createElement("div");
   box.className = "invalid-feedback";
   box.textContent = message;
+  if (isChoice(field)) {
+    field.parentElement.append(box);
+    return;
+  }
   field.after(box);
+}
+
+// On call with a radio button & a message, marks or clears every button of its group: The message shows under the last one.
+function showGroupMessage(field, message) {
+  const group = getRadioGroup(field);
+  for (const radio of group) {
+    radio.classList.toggle("is-invalid", message !== "");
+  }
+  showMessage(group[group.length - 1], message);
 }
 
 // On call with a field, checks it & shows the result: Returns the message, or an empty text for a field that is fine or is not checked (hidden, disabled, or a button).
@@ -231,6 +268,10 @@ function checkField(field) {
     return "";
   }
   const message = getFieldMessage(field);
+  if (field.type === "radio") {
+    showGroupMessage(field, message);
+    return message;
+  }
   showMessage(field, message);
   return message;
 }
