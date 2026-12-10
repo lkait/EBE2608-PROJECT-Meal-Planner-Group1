@@ -124,6 +124,21 @@ h1, h2, h3, h4, h5, h6,
     box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
 }
 
+/* A tick box, like a diet in the recipe list: the field's edge when unticked, & the site's green when ticked. Bootstrap builds its blue into the tick box, so the variables above don't reach it. */
+.form-check-input {
+    border-color: var(--color-field-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-main);
+    border-color: var(--color-main);
+}
+
+.form-check-input:focus {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
 /* A wrong field gets a thicker red edge, so the error does not rely on color alone. */
 .form-control.is-invalid,
 .form-select.is-invalid {
