@@ -1,0 +1,574 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uml" name="Meal Planner UML">
+    <mxGraphModel dx="2830" dy="1712" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2830" pageHeight="1712" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="uml-root" />
+        <mxCell id="uml-layer" parent="uml-root" />
+        <mxCell id="uml-sheet" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;fontColor=#000000;" vertex="1" parent="uml-layer">
+          <mxGeometry x="0" y="0" width="2830" height="1712" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-title" value="Meal Planner UML (10 tables)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=24;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="24" width="2710" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-panel" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;fontColor=#000000;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="72" width="1554" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-title" value="Legend" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=14;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="78" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-box" value="" style="rounded=0;html=1;fillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="106" width="250" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-boxname" value="table_name" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=14;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="106" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-boxcol" value="column: INT UNSIGNED NOT NULL, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="136" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-boxsep" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#1D5D9B;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="156" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-boxop" value="+ operation()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="164" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-boxlabel" value="table: columns with type &amp; NULL rule, then operations (+)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="80" y="190" width="313" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-line" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="uml-layer">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="453" y="128" as="sourcePoint" /><mxPoint x="633" y="128" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="uml-legend-count1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="451" y="131" width="40" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-count2" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="593" y="131" width="40" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-verb" value="write ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="508" y="108" width="70" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-verbnote1" value="Read the verb from the &quot;1&quot; end," style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="453" y="164" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-verbnote2" value="in the triangle&#x27;s direction" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="453" y="184" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-should-swatch" value="" style="rounded=0;html=1;fillColor=#FFF0C2;strokeColor=#8A6100;strokeWidth=1;fontColor=#000000;" vertex="1" parent="uml-layer">
+          <mxGeometry x="453" y="210" width="40" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-should-label" value="Should" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="501" y="208" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1" value="Inside a column line" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="102" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1-1" value="PK = primary key" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="126" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1-2" value="FK → table.id = foreign key, pointing to the id of that table" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="146" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1-3" value="UNIQUE = no 2 rows can share the value" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="166" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1-4" value="DEFAULT = the value a new row gets" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="186" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g1-5" value="NULL = can be empty  ·  NOT NULL = must be filled" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="713" y="206" width="314" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g2" value="Rows at a line&#x27;s end" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1087" y="102" width="143" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g2-1" value="1 = exactly 1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1087" y="126" width="143" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g2-2" value="0..1 = none or 1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1087" y="146" width="143" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g2-3" value="1..* = 1 or more" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1087" y="166" width="143" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g2-4" value="0..* = none or more" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1087" y="186" width="143" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g3" value="ON DELETE, at the foreign key&#x27;s end" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1290" y="102" width="304" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g3-1" value="CASCADE = the row is deleted with the row it points to" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1290" y="126" width="304" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g3-2" value="RESTRICT = the delete of the row it points to is refused" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1290" y="146" width="304" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-legend-g3-3" value="SET NULL = the link is emptied, the row stays" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1290" y="166" width="304" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-note1" value="Note on meals &amp; meals_recipes: a meal contains at least 1 meals_recipes row, so the app deletes a meal when its last meals_recipes row is removed." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="246" width="2710" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-note2" value="Note on foods_diets: each row is a food that the diet EXCLUDES (forbids). A recipe fits a diet when none of the foods in its ingredients has a foods_diets row for that diet." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="270" width="2710" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-note3" value="Note on foods.category, one of: Vegetables, Fruits, Herbs &amp; spices, Grains &amp; pasta, Fish &amp; seafood, Meat, Dairy &amp; eggs, Fats &amp; oils, Bread &amp; baked goods, Legumes, Nuts &amp; seeds, Sauces &amp; soups, Sweets, Drinks." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fontSize=12;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="294" width="2710" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1190" y="360" width="380" height="258" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="30" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col2" value="first_name: VARCHAR(50) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="50" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col3" value="last_name: VARCHAR(50) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="70" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col4" value="email: VARCHAR(254) NOT NULL, UNIQUE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="90" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col5" value="password: VARCHAR(255) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="110" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col6" value="role: ENUM(&#x27;user&#x27;,&#x27;admin&#x27;) NOT NULL, DEFAULT &#x27;user&#x27;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="130" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-col7" value="status: ENUM(&#x27;active&#x27;,&#x27;blocked&#x27;) NOT NULL, DEFAULT &#x27;active&#x27;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="150" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="170" width="380" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="178" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="198" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="218" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-users-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-users">
+          <mxGeometry x="0" y="238" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-recipes" value="recipes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1160" y="738" width="440" height="258" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="30" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col2" value="user_id: INT UNSIGNED NULL, FK → users.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="50" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col3" value="title: VARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="70" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col4" value="servings: TINYINT UNSIGNED NOT NULL, CHECK (servings &gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="90" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col5" value="minutes: SMALLINT UNSIGNED NOT NULL, CHECK (minutes &gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="110" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col6" value="image: VARCHAR(255) NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="130" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-col7" value="created_at: DATETIME NOT NULL, DEFAULT CURRENT_TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="150" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="170" width="440" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="178" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="198" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="218" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-recipes-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-recipes">
+          <mxGeometry x="0" y="238" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-meals_recipes" value="meals_recipes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1800" y="738" width="410" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-col1" value="meal_id: INT UNSIGNED NOT NULL, PK, FK → meals.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="30" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-col2" value="recipe_id: INT UNSIGNED NOT NULL, PK, FK → recipes.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="50" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-col3" value="servings: TINYINT UNSIGNED NOT NULL, CHECK (servings &gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="70" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="90" width="410" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="98" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="118" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="138" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals_recipes-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals_recipes">
+          <mxGeometry x="0" y="158" width="410" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-meals" value="meals" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2410" y="738" width="360" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="30" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-col2" value="user_id: INT UNSIGNED NOT NULL, FK → users.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-col3" value="meal_date: DATE NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="70" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-col4" value="meal_time: ENUM(&#x27;Breakfast&#x27;,&#x27;Lunch&#x27;,&#x27;Dinner&#x27;) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="90" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-col5" value="UNIQUE (user_id, meal_date, meal_time)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="110" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="130" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="138" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="158" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="178" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-meals-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-meals">
+          <mxGeometry x="0" y="198" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-ingredients" value="ingredients" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="610" y="1106" width="360" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="30" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col2" value="recipe_id: INT UNSIGNED NOT NULL, FK → recipes.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col3" value="food_id: INT UNSIGNED NOT NULL, FK → foods.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="70" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col4" value="unit_id: INT UNSIGNED NOT NULL, FK → units.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="90" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col5" value="quantity: DECIMAL(8,3) NOT NULL, CHECK (quantity &gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="110" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-col6" value="state: VARCHAR(50) NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="130" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="150" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="158" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="178" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="198" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-ingredients-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-ingredients">
+          <mxGeometry x="0" y="218" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-instructions" value="instructions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1790" y="1106" width="430" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="30" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-col2" value="recipe_id: INT UNSIGNED NOT NULL, FK → recipes.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="50" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-col3" value="sort_order: TINYINT UNSIGNED NOT NULL, CHECK (sort_order &gt; 0)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="70" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-col4" value="description: TEXT NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="90" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-col5" value="UNIQUE (recipe_id, sort_order)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="110" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="130" width="430" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="138" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="158" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="178" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-instructions-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-instructions">
+          <mxGeometry x="0" y="198" width="430" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-units" value="units" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="60" y="1106" width="360" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="30" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-col2" value="name: VARCHAR(30) NOT NULL, UNIQUE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="70" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="78" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="98" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="118" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-units-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-units">
+          <mxGeometry x="0" y="138" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-foods" value="foods" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="610" y="1474" width="360" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="30" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-col2" value="name: VARCHAR(100) NOT NULL, UNIQUE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-col3" value="category: ENUM(14 values, see the note) NOT NULL" style="text;strokeColor=none;fillColor=#FFF0C2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="70" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="90" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="98" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="118" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="138" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods">
+          <mxGeometry x="0" y="158" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-foods_diets" value="foods_diets" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1205" y="1474" width="350" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-col1" value="diet_id: INT UNSIGNED NOT NULL, PK, FK → diets.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="30" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-col2" value="food_id: INT UNSIGNED NOT NULL, PK, FK → foods.id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="50" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="70" width="350" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="78" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="98" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-foods_diets-op3" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-foods_diets">
+          <mxGeometry x="0" y="118" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-class-diets" value="diets" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#DCEBFF;swimlaneFillColor=#DCEBFF;strokeColor=#1D5D9B;strokeWidth=2;fontColor=#000000;fontSize=14;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1825" y="1474" width="360" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-col1" value="id: INT UNSIGNED NOT NULL, AUTO_INCREMENT, PK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="30" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-col2" value="name: VARCHAR(50) NOT NULL, UNIQUE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="50" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-col3" value="description: VARCHAR(500) NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="70" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D5D9B;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="90" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-op1" value="+ create()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="98" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-op2" value="+ find()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="118" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-op3" value="+ update()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="138" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-diets-op4" value="+ delete()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=nowrap;html=1;fontColor=#000000;fontSize=12;" vertex="1" parent="uml-class-diets">
+          <mxGeometry x="0" y="158" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-users-recipes" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-users" target="uml-class-recipes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-users-meals" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=1.0000;exitY=0.2713;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-users" target="uml-class-meals">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2590" y="430" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="uml-link-recipes-meals_recipes" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=1.0000;exitY=0.3450;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-recipes" target="uml-class-meals_recipes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-meals-meals_recipes" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.0000;exitY=0.4083;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-meals" target="uml-class-meals_recipes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-recipes-ingredients" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.3333;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.4580;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-recipes" target="uml-class-ingredients">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1307" y="1215" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="uml-link-recipes-instructions" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.6667;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-recipes" target="uml-class-instructions">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1453" y="1215" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="uml-link-units-ingredients" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.3319;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-units" target="uml-class-ingredients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-foods-ingredients" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-foods" target="uml-class-ingredients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-foods-foods_diets" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=1.0000;exitY=0.3876;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-foods" target="uml-class-foods_diets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-link-diets-foods_diets" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeColor=#333333;strokeWidth=1.5;exitX=0.0000;exitY=0.3876;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="uml-layer" source="uml-class-diets" target="uml-class-foods_diets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-users-recipes-0" value="0..1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1384" y="621" width="24" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-users-recipes-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1384" y="719" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-users-meals-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1576" y="411" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-users-meals-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2594" y="719" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-meals_recipes-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1606" y="808" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-meals_recipes-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1772" y="808" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-meals-meals_recipes-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2392" y="808" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-meals-meals_recipes-1" value="1..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2216" y="808" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-ingredients-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1311" y="999" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-ingredients-1" value="1..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="976" y="1196" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-instructions-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1457" y="999" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-recipes-instructions-1" value="1..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1762" y="1196" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-units-ingredients-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="426" y="1166" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-units-ingredients-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="582" y="1166" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-foods-ingredients-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="794" y="1455" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-foods-ingredients-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="794" y="1347" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-foods-foods_diets-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="976" y="1524" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-foods-foods_diets-1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1177" y="1524" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-diets-foods_diets-0" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1807" y="1524" width="12" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-count-diets-foods_diets-1" value="1..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1561" y="1524" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-users-recipes" value="ON DELETE SET NULL" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1251" y="712" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-users-meals" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2461" y="712" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-recipes-meals_recipes" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1668" y="830" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-meals-meals_recipes" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2218" y="830" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-recipes-ingredients" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="978" y="1218" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-recipes-instructions" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1657" y="1218" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-units-ingredients" value="ON DELETE RESTRICT" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="476" y="1188" width="124" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-foods-ingredients" value="ON DELETE RESTRICT" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="660" y="1354" width="124" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-foods-foods_diets" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1074" y="1546" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-rule-diets-foods_diets" value="ON DELETE CASCADE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1563" y="1546" width="123" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-users-recipes" value="write ▼" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1386" y="668" width="45" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-users-meals" value="plan ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2058" y="411" width="43" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-recipes-meals_recipes" value="make up ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1668" y="808" width="64" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-meals-meals_recipes" value="◀ contain" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="2282" y="808" width="58" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-recipes-ingredients" value="◀ list" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1122" y="1196" width="35" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-recipes-instructions" value="have ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1597" y="1196" width="45" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-units-ingredients" value="measure ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="484" y="1166" width="65" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-foods-ingredients" value="▲ become" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="796" y="1402" width="61" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-foods-foods_diets" value="have ▶" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1066" y="1524" width="45" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="uml-verb-diets-foods_diets" value="◀ define" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontStyle=0;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="uml-layer">
+          <mxGeometry x="1663" y="1524" width="52" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
