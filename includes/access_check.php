@@ -15,7 +15,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
 
         // Hides the session cookie from page scripts & from forms other sites send.
         session_set_cookie_params(["httponly" => true, "samesite" => "Lax"]);
-        session_start();
+        session_start();   // Opens the session the browser's cookie names, or a new session.
     }
 
     $accountId = $_SESSION["user"] ?? $_SESSION["adm"] ?? null;   // The account id saved at Log In, or null for a Visitor.
@@ -62,8 +62,8 @@ function check_access(mysqli $connect, string $root, string $access): ?array
 
         // The message Log In shows once.
         $_SESSION["message"] = ["type" => "error", "text" => "Please log in to see this page."];
-        header("Location: " . $root . "php/login.php");
-        exit;
+        header("Location: " . $root . "php/login.php");   // Sends the browser to Log In.
+        exit;                                             // Stops the page, so nothing below runs.
     }
 
     // Logged-in person on Log In or Sign Up: sends Users to Recipes & Admins to the Admin Panel.
@@ -71,14 +71,14 @@ function check_access(mysqli $connect, string $root, string $access): ?array
 
         // The first page after Log In for the role the database holds.
         $firstPage = $isAdmin ? "dashboard.php" : "recipes.php";
-        header("Location: " . $root . "php/" . $firstPage);
-        exit;
+        header("Location: " . $root . "php/" . $firstPage);   // Sends the browser to the role's first page.
+        exit;                                                 // Stops the page, so nothing below runs.
     }
 
     // User on an Admin page, or on a page whose need is neither "visitor" nor "user": sends the User to Recipes.
     if ($isLoggedIn && !$isAdmin && $access !== "user") {
-        header("Location: " . $root . "php/recipes.php");
-        exit;
+        header("Location: " . $root . "php/recipes.php");   // Sends the browser to Recipes.
+        exit;                                               // Stops the page, so nothing below runs.
     }
 
     return $account;
