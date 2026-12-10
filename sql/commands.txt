@@ -292,3 +292,6 @@ RENAME TABLE restrictions TO foods_diets;
 -- Refuses 0 servings for recipes and planned meals, so a quantity is never divided by 0 when the servings change.
 ALTER TABLE recipes ADD CONSTRAINT recipes_servings_above_0 CHECK (servings > 0);
 ALTER TABLE meals_recipes ADD CONSTRAINT meals_recipes_servings_above_0 CHECK (servings > 0);
+
+-- Refuses a cooking time of 0 minutes for recipes.
+ALTER TABLE recipes ADD CONSTRAINT recipes_minutes_above_0 CHECK (minutes > 0);
