@@ -1,16 +1,16 @@
 /* ========== Form checks ========== */
 
-// A form uses this file when it has the class "needs-validation" & the attribute "novalidate": every field in it is then checked.
+// A form with the class "needs-validation" & the attribute "novalidate" gets every field checked.
 
-// Each field sits with its message in its own wrapper (a "mb-3" or "col" div), because Bootstrap shows every message that follows a wrong field in the same wrapper.
+// Each field & its message sit in their own "mb-3" or "col" div, so Bootstrap shows only that message.
 
 /* ========== Settings ========== */
 
-const BYTES_PER_MB = 1024 * 1024;                                // One megabyte, counted as PHP counts its upload limit.
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;              // Some text, one @, some text, a dot, & some text, with no spaces.
-const WHOLE_NUMBER_PATTERN = /^-?\d+$/;                          // Digits only, with an optional minus sign.
-const DECIMAL_NUMBER_PATTERN = /^-?\d+(\.\d+)?$/;                // Digits with an optional decimal point & more digits.
-const FILE_TYPE_NAMES = {                                        // The name shown in a message for each allowed file type.
+const BYTES_PER_MB = 1024 * 1024;                     // One megabyte, as PHP counts its upload limit.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // Text, one @, text, a dot, & text, with no spaces.
+const WHOLE_NUMBER_PATTERN = /^-?\d+$/;               // Digits only, with an optional minus sign.
+const DECIMAL_NUMBER_PATTERN = /^-?\d+(\.\d+)?$/;     // Digits, with an optional point & more digits.
+const FILE_TYPE_NAMES = {                             // The name of each allowed file type in messages.
   "image/jpeg": "JPG",
   "image/png": "PNG",
   "image/webp": "WebP"
@@ -54,7 +54,7 @@ function getRequiredMessage(rules) {
   return `Please ${verb} the ${rules.name}.`;
 }
 
-// On call with the field's rules, returns the range of a number as words: " of at least 1", " of at most 9", " from 1 to 9", or nothing.
+// On call with the field's rules, returns the range as words: " from 1 to 9", " of at least 1", or nothing.
 function getRangeText(rules) {
   const hasMin = rules.min !== "";
   const hasMax = rules.max !== "";
@@ -79,7 +79,7 @@ function countDecimals(text) {
   return text.slice(point + 1).replace(/0+$/, "").length;
 }
 
-// On call with the field's rules, returns the number as words: "whole number", "number with up to 2 decimals", or "number" for step "any".
+// On call with the field's rules, returns the kind of number as words: "whole number" or "number".
 function getNumberKind(rules, isWhole) {
   if (isWhole) {
     return "whole number";
@@ -91,9 +91,9 @@ function getNumberKind(rules, isWhole) {
   return `number with up to ${places} decimal${places === 1 ? "" : "s"}`;
 }
 
-// On call with a typed text & the field's rules, checks the number: Returns a message for a wrong number, or an empty text.
+// On call with a typed text & the field's rules, checks the number: Returns a message, or an empty text.
 function getNumberMessage(text, rules) {
-  // No step (empty text) counts as 0, a whole number, like the browser's own default step of 1; step "any" allows any decimals.
+  // No step counts as a whole number, like the browser's default step of 1.
   const isWhole = Number.isInteger(Number(rules.step));
   const pattern = isWhole ? WHOLE_NUMBER_PATTERN : DECIMAL_NUMBER_PATTERN;
   const message = `Please enter a ${getNumberKind(rules, isWhole)}${getRangeText(rules)}.`;
@@ -113,7 +113,7 @@ function getNumberMessage(text, rules) {
   return "";
 }
 
-// On call with a typed value & the field's rules, checks the value in order: Returns the first message that applies, or an empty text when the value is fine.
+// On call with a typed value & the field's rules, checks it: Returns the first message, or an empty text.
 function getTextMessage(value, rules) {
   // A password keeps its spaces, any other text is checked without the spaces around it.
   const text = rules.type === "password" ? value : value.trim();
@@ -143,7 +143,7 @@ function getTextMessage(value, rules) {
   return "";
 }
 
-// On call with a chosen file (or nothing) & the field's rules, checks the file: Returns the first message that applies, or an empty text.
+// On call with a chosen file & the field's rules, checks it: Returns the first message, or an empty text.
 function getFileMessage(file, rules) {
   if (!file) {
     return rules.required ? getRequiredMessage(rules) : "";
@@ -166,7 +166,7 @@ function getRadioGroup(field) {
   return Array.from(field.form.elements).filter((element) => element.type === "radio" && element.name === field.name);
 }
 
-// On call with a checkbox or radio button & its rules, checks the choice: Returns a message when a required one is not ticked.
+// On call with a checkbox or radio button & its rules, checks it: Returns a message if none is ticked.
 function getChoiceMessage(field, rules) {
   const choices = rules.type === "radio" ? getRadioGroup(field) : [field];
   const isRequired = choices.some((choice) => choice.required);
@@ -174,19 +174,19 @@ function getChoiceMessage(field, rules) {
   return isRequired && !isChosen ? getRequiredMessage(rules) : "";
 }
 
-// On call with a field & an attribute name, returns the attribute's text, or an empty text when the field has no such attribute.
+// On call with a field & an attribute name, returns the attribute's text, or an empty text if it is missing.
 function readAttribute(field, attributeName) {
   const text = field.getAttribute(attributeName);
   return text === null ? "" : text;
 }
 
-// On call with a field, returns the name used in its messages: the "data-name" text, or the field's name with spaces in place of underscores.
+// On call with a field, returns its name for messages: "data-name", or its name with spaces for underscores.
 function getFieldName(field) {
   const name = readAttribute(field, "data-name");
   return name !== "" ? name : field.name.replace(/_/g, " ");
 }
 
-// On call with a field, returns its rules: the HTML5 attributes plus "data-name", "data-match" (the id of the field it must equal), & "data-max-mb" (a file's size limit).
+// On call with a field, returns its rules: the HTML5 attributes, "data-name", "data-match", & "data-max-mb".
 function readRules(field) {
   const matchId = readAttribute(field, "data-match");
   const matchField = matchId === "" ? null : document.getElementById(matchId);
@@ -206,7 +206,7 @@ function readRules(field) {
   };
 }
 
-// On call with a field, reads its rules & its value: Returns the message for the field, or an empty text when the field is fine.
+// On call with a field, reads its rules & value: Returns the field's message, or an empty text.
 function getFieldMessage(field) {
   const rules = readRules(field);
   if (rules.type === "checkbox" || rules.type === "radio") {
@@ -227,7 +227,7 @@ function isChoice(field) {
   return field.type === "checkbox" || field.type === "radio";
 }
 
-// On call with a field & a message, shows or clears the message box: After the label of a choice, else after the field.
+// On call with a field & a message, shows or clears it: After a choice's label, else after the field.
 function showMessage(field, message) {
   const last = isChoice(field) ? field.parentElement.lastElementChild : field.nextElementSibling;
   const hasBox = last !== null && last.classList.contains("invalid-feedback");
@@ -253,7 +253,7 @@ function showMessage(field, message) {
   field.after(box);
 }
 
-// On call with a radio button & a message, marks or clears every button of its group: The message shows under the last one.
+// On call with a radio button & a message, marks or clears its group: The message goes under the last one.
 function showGroupMessage(field, message) {
   const group = getRadioGroup(field);
   for (const radio of group) {
@@ -262,7 +262,7 @@ function showGroupMessage(field, message) {
   showMessage(group[group.length - 1], message);
 }
 
-// On call with a field, checks it & shows the result: Returns the message, or an empty text for a field that is fine or is not checked (hidden, disabled, or a button).
+// On call with a field, checks it & shows the result: Returns the message, or an empty text.
 function checkField(field) {
   if (!field.willValidate) {
     return "";
@@ -301,7 +301,7 @@ document.addEventListener("change", function (event) {
   }
 });
 
-// On typing in a field that shows a message, checks it again: Clears the message once right, never shows a new one.
+// On typing in a field with a message, checks it again: Clears the message once right, never shows a new one.
 document.addEventListener("input", function (event) {
   const field = event.target;
   if (isInCheckedForm(field) && field.classList.contains("is-invalid") && getFieldMessage(field) === "") {
@@ -309,7 +309,7 @@ document.addEventListener("input", function (event) {
   }
 });
 
-// On submit of a form that uses these checks, checks every field: Stops the submit & puts the cursor in the first wrong field when any is wrong, otherwise lets the form go.
+// On submit of a checked form, checks every field: Stops it & focuses the first wrong field, else sends it.
 document.addEventListener("submit", function (event) {
   const form = event.target;
   if (!form.classList.contains("needs-validation")) {
