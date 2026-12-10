@@ -34,6 +34,11 @@ function joinWithOr(names) {
   return names.slice(0, -1).join(", ") + ", or " + names[names.length - 1];
 }
 
+// On call with a number as text, returns it with thousands commas for a message: "2000" becomes "2,000".
+function formatNumber(text) {
+  return Number(text).toLocaleString("en-US", { maximumFractionDigits: 20 });
+}
+
 // On call with the field's rules, returns the message for an empty required field.
 function getRequiredMessage(rules) {
   let verb = "enter";
@@ -51,13 +56,13 @@ function getRangeText(rules) {
   const hasMin = rules.min !== "";
   const hasMax = rules.max !== "";
   if (hasMin && hasMax) {
-    return ` from ${Number(rules.min)} to ${Number(rules.max)}`;
+    return ` from ${formatNumber(rules.min)} to ${formatNumber(rules.max)}`;
   }
   if (hasMin) {
-    return ` of at least ${Number(rules.min)}`;
+    return ` of at least ${formatNumber(rules.min)}`;
   }
   if (hasMax) {
-    return ` of at most ${Number(rules.max)}`;
+    return ` of at most ${formatNumber(rules.max)}`;
   }
   return "";
 }
@@ -120,10 +125,10 @@ function getTextMessage(value, rules) {
       }
     }
     if (rules.maxlength !== "" && value.length > Number(rules.maxlength)) {
-      return `${capitalize(rules.name)} can have up to ${rules.maxlength} characters.`;
+      return `${capitalize(rules.name)} can have up to ${formatNumber(rules.maxlength)} characters.`;
     }
     if (rules.minlength !== "" && value.length < Number(rules.minlength)) {
-      return `Please enter at least ${rules.minlength} characters.`;
+      return `Please enter at least ${formatNumber(rules.minlength)} characters.`;
     }
   }
   if (rules.matchValue !== null && value !== rules.matchValue) {
@@ -143,7 +148,7 @@ function getFileMessage(file, rules) {
     return `Please choose a ${joinWithOr(names)} ${rules.name}.`;
   }
   if (rules.maxMb !== "" && file.size > Number(rules.maxMb) * BYTES_PER_MB) {
-    return `${capitalize(rules.name)} can be up to ${rules.maxMb} MB.`;
+    return `${capitalize(rules.name)} can be up to ${formatNumber(rules.maxMb)} MB.`;
   }
   return "";
 }
