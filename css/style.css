@@ -1,4 +1,148 @@
+/* ========== Styleguide: the site's colors, font, & sizes ========== */
+
+/* Each variable is named by its job. Bootstrap 5.3 reads its own "--bs-" variables, so the second part points them at the site's own. */
+
+/* ========== The site's variables ========== */
+
+:root {
+    /* Colors. Contrast with white text, or on the page, is at least 4.5:1 for every text color. */
+    --color-main: #2E7D32;           /* Buttons, links, the header: fresh green. White text 5.1:1. */
+    --color-main-hover: #1B5E20;     /* A main button or link under the mouse. White text 7.9:1. */
+    --color-main-press: #14532D;     /* A main button while pressed. White text 9.1:1. */
+    --color-accent: #C2410C;         /* Diet chips: burnt orange. White text 5.2:1. */
+    --color-page: #FAF7F2;           /* The page background: warm cream. */
+    --color-surface: #FFFFFF;        /* Cards, form fields, & popups. */
+    --color-text: #1F2937;           /* All normal text. 13.7:1 on the page. */
+    --color-text-muted: #4B5563;     /* Hints under fields, the card's time & author. 7.1:1 on the page. */
+    --color-field-border: #8A8378;   /* The edge of a form field. 3.8:1 on white (fields need 3:1). */
+    --color-line: #E5E0D8;           /* Lines between parts & card edges (decoration only). */
+    --color-error: #B91C1C;          /* Error messages, wrong fields, & Delete. 6.5:1 on white. */
+    --color-error-hover: #991B1B;    /* Delete under the mouse. White text 8.3:1. */
+
+    /* The font: Nunito, with the device's own font while Nunito loads. */
+    --font-main: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+
+    /* Sizes */
+    --radius: 0.5rem;                /* Corners of buttons, fields, cards, & popups. */
+    --field-border-width-error: 2px; /* A wrong field gets a thicker edge. */
+    --card-image-ratio: 4 / 3;       /* Every recipe image has the same shape. */
+}
+
+/* ========== Bootstrap reads the site's variables ========== */
+
+:root {
+    --bs-body-font-family: var(--font-main);
+    --bs-body-bg: var(--color-page);
+    --bs-body-color: var(--color-text);
+    --bs-secondary-color: var(--color-text-muted);
+    --bs-border-color: var(--color-line);
+    --bs-border-radius: var(--radius);
+    --bs-primary: var(--color-main);
+    --bs-primary-rgb: 46, 125, 50;
+    --bs-danger: var(--color-error);
+    --bs-danger-rgb: 185, 28, 28;
+    --bs-link-color: var(--color-main);
+    --bs-link-color-rgb: 46, 125, 50;
+    --bs-link-hover-color: var(--color-main-hover);
+    --bs-link-hover-color-rgb: 27, 94, 32;
+    --bs-form-invalid-color: var(--color-error);
+    --bs-form-invalid-border-color: var(--color-error);
+    --bs-focus-ring-color: rgba(46, 125, 50, 0.35);
+}
+
+/* ========== Headings ========== */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: var(--font-weight-bold);
+}
+
+/* ========== Buttons ========== */
+
+/* Save & every main action. */
+.btn-primary {
+    --bs-btn-bg: var(--color-main);
+    --bs-btn-border-color: var(--color-main);
+    --bs-btn-hover-bg: var(--color-main-hover);
+    --bs-btn-hover-border-color: var(--color-main-hover);
+    --bs-btn-active-bg: var(--color-main-press);
+    --bs-btn-active-border-color: var(--color-main-press);
+    --bs-btn-disabled-bg: var(--color-main);
+    --bs-btn-disabled-border-color: var(--color-main);
+    --bs-btn-focus-shadow-rgb: 46, 125, 50;
+}
+
+/* + Add Ingredient & other side actions. */
+.btn-outline-primary {
+    --bs-btn-color: var(--color-main);
+    --bs-btn-border-color: var(--color-main);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--color-main);
+    --bs-btn-hover-border-color: var(--color-main);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--color-main-press);
+    --bs-btn-active-border-color: var(--color-main-press);
+    --bs-btn-focus-shadow-rgb: 46, 125, 50;
+}
+
+/* Cancel: Bootstrap's grey is too light on the cream page, so it uses the muted text color (7.1:1). */
+.btn-outline-secondary {
+    --bs-btn-color: var(--color-text-muted);
+    --bs-btn-border-color: var(--color-text-muted);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--color-text-muted);
+    --bs-btn-hover-border-color: var(--color-text-muted);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--color-text);
+    --bs-btn-active-border-color: var(--color-text);
+}
+
+/* Delete & Remove. */
+.btn-danger {
+    --bs-btn-bg: var(--color-error);
+    --bs-btn-border-color: var(--color-error);
+    --bs-btn-hover-bg: var(--color-error-hover);
+    --bs-btn-hover-border-color: var(--color-error-hover);
+    --bs-btn-active-bg: var(--color-error-hover);
+    --bs-btn-active-border-color: var(--color-error-hover);
+    --bs-btn-focus-shadow-rgb: 185, 28, 28;
+}
+
+/* ========== Form fields ========== */
+
+.form-control,
+.form-select {
+    background-color: var(--color-surface);
+    border-color: var(--color-field-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
+/* A wrong field gets a thicker red edge, so the error does not rely on color alone. */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-width: var(--field-border-width-error);
+}
+
 /* ========== Navbar ========== */
+
+/* The Navbar is green with white links: the page loads it as <nav class="navbar navbar-expand-lg site-header" data-bs-theme="dark">. */
+/* ".navbar" twice in the selector: as specific as Bootstrap's own dark-header rule, which it then overrides by coming later. */
+.navbar.site-header {
+    background-color: var(--color-main);
+    /* Every link is full white (5.1:1): Bootstrap's dim white is too light on green. The open page is marked by bold & its bar. */
+    --bs-navbar-color: #FFFFFF;
+    --bs-navbar-hover-color: #FFFFFF;
+    --bs-navbar-active-color: #FFFFFF;
+    --bs-navbar-brand-color: #FFFFFF;
+    --bs-navbar-brand-hover-color: #FFFFFF;
+}
 
 /* Internal links have no underline. */
 .navbar .nav-link {
@@ -29,7 +173,34 @@
     }
 }
 
+/* ========== Diet chips ========== */
+
+/* One chip per diet that every ingredient fits, like "Vegan". */
+.diet-chip {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+}
+
 /* ========== Recipe card ========== */
+
+.recipe-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* Every recipe image is cut to the same shape, so the cards line up. */
+.recipe-card img {
+    width: 100%;
+    aspect-ratio: var(--card-image-ratio);
+    object-fit: cover;
+}
 
 /* The card's title links to the recipe page with no underline, like every internal link. */
 .recipe-card .card-title a {
@@ -40,6 +211,12 @@
 /* Turns the card's title bold under the mouse, like the Navbar links. */
 .recipe-card .card-title a:hover {
     font-weight: 700;
+}
+
+/* The card's time & author line. */
+.recipe-card .card-meta {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
 }
 
 /* ========== Action buttons ========== */
