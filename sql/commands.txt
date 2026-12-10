@@ -301,3 +301,6 @@ ALTER TABLE ingredients MODIFY quantity DECIMAL(8,3) NOT NULL;
 
 -- Adds the date and time each recipe is saved, filled in by the database, so the newest recipes can come first.
 ALTER TABLE recipes ADD created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER image;
+
+-- Refuses an ingredient quantity of 0 or less.
+ALTER TABLE ingredients ADD CONSTRAINT ingredients_quantity_above_0 CHECK (quantity > 0);
