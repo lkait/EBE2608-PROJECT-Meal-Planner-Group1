@@ -1044,3 +1044,6 @@ SELECT 21, id FROM foods WHERE name IN ('Pork', 'Lard', 'Boar');
 -- Adds the foods the Alcohol-free diet excludes: beer, wine, sake, spirits, and liqueur.
 INSERT INTO foods_diets (diet_id, food_id)
 SELECT 22, id FROM foods WHERE name IN ('Beer', 'Liqueur', 'Red wine', 'Sake', 'Spirits', 'White wine', 'Wine');
+
+-- Renames diet 5 to "Celiac gluten-free (no oats)", so a list of diet names does not read the name as 2 diets.
+UPDATE diets SET name = 'Celiac gluten-free (no oats)' WHERE id = 5;
