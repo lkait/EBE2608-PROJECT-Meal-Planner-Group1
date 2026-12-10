@@ -6,6 +6,9 @@ function check_access(mysqli $connect, string $root, string $access): ?array
 {
     // Opens the session, unless the page has opened the session already.
     if (session_status() === PHP_SESSION_NONE) {
+
+        // Hides the session cookie from page scripts & from forms other sites send.
+        session_set_cookie_params(["httponly" => true, "samesite" => "Lax"]);
         session_start();
     }
 
