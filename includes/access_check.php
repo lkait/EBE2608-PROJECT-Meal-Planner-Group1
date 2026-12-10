@@ -22,6 +22,9 @@ function check_access(mysqli $connect, string $root, string $access): ?array
         $result = mysqli_stmt_get_result($stmt);           // The rows the query found.
         $row = mysqli_fetch_assoc($result);                // The account's row, or null when the account no longer exists.
 
+        unset($_SESSION["user"]);   // Removes the User id saved at Log In, so the database's role decides below.
+        unset($_SESSION["adm"]);    // Removes the Admin id saved at Log In, so the database's role decides below.
+
         // Blocked, or any status but active: ends the login & sends the person to Log In with a message.
         if ($row !== null && $row["status"] !== "active") {
             session_unset();                                                                     // Empties the session, so nobody stays logged in.
@@ -32,10 +35,11 @@ function check_access(mysqli $connect, string $root, string $access): ?array
             exit;                                                                                // Stops the page, so nothing below runs.
         }
 
-        // Active account: the database confirms the login.
+        // Active account: saves the id again under the role the database holds now.
         if ($row !== null) {
             $isLoggedIn = true;                                  // The database confirms an active account.
             $isAdmin = $row["role"] === "admin";                 // True when the role value is admin now.
+            $_SESSION[$isAdmin ? "adm" : "user"] = $row["id"];   // Saves the id as "adm" for an Admin, or "user" for a User.
 
             // The details the page needs: the account's id, the account's name, & whether the role value is admin.
             $account = ["id" => $row["id"], "first_name" => $row["first_name"], "last_name" => $row["last_name"], "is_admin" => $isAdmin];
