@@ -67,10 +67,13 @@ function getRangeText(rules) {
   return "";
 }
 
-// On call with a number as text, returns how many digits it has after the decimal point: 2 for "0.01", 0 for "5".
+// On call with a number as text, counts its decimals without trailing zeros: 2 for "0.01", 3 for "0.0010".
 function countDecimals(text) {
   const point = text.indexOf(".");
-  return point === -1 ? 0 : text.length - point - 1;
+  if (point === -1) {
+    return 0;
+  }
+  return text.slice(point + 1).replace(/0+$/, "").length;
 }
 
 // On call with the field's rules, returns the number as words: "whole number", "number with up to 2 decimals", or "number" for step "any".
