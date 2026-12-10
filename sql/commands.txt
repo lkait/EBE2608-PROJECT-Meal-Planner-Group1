@@ -304,3 +304,6 @@ ALTER TABLE recipes ADD created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP A
 
 -- Refuses an ingredient quantity of 0 or less.
 ALTER TABLE ingredients ADD CONSTRAINT ingredients_quantity_above_0 CHECK (quantity > 0);
+
+-- Adds a category to each food, one of 14 fixed names, like Vegetables or Drinks.
+ALTER TABLE foods ADD category ENUM('Vegetables','Fruits','Herbs & spices','Grains & pasta','Fish & seafood','Meat','Dairy & eggs','Fats & oils','Bread & baked goods','Legumes','Nuts & seeds','Sauces & soups','Sweets','Drinks') NOT NULL AFTER name;
