@@ -1166,3 +1166,6 @@ INSERT INTO foods_diets (diet_id, food_id) VALUES
 (4, 629),
 (5, 629),
 (18, 629);
+
+-- Renames the food Tortilla to Flour tortilla, so it is told apart from Corn tortilla.
+UPDATE foods SET name = 'Flour tortilla' WHERE id = 436;
