@@ -1053,3 +1053,6 @@ INSERT INTO foods_diets (diet_id, food_id) VALUES (3, 436), (4, 436), (5, 436);
 
 -- Adds Corn flakes to the foods Gluten-free and Celiac gluten-free (no oats) exclude, since most corn flakes contain barley malt.
 INSERT INTO foods_diets (diet_id, food_id) VALUES (4, 214), (5, 214);
+
+-- Puts the new name of diet 5 into the description of diet 4, so the description names a diet that exists.
+UPDATE diets SET description = REPLACE(description, 'please choose Celiac gluten-free, no oats.', 'please choose Celiac gluten-free (no oats).') WHERE id = 4;
