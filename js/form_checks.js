@@ -6,17 +6,24 @@
 
 /* ========== Settings ========== */
 
-const BYTES_PER_MB = 1024 * 1024;                     // One megabyte, as PHP counts its upload limit.
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // Text, one @, text, a dot, & text, with no spaces.
-const WHOLE_NUMBER_PATTERN = /^-?\d+$/;               // Digits only, with an optional minus sign.
-const DECIMAL_NUMBER_PATTERN = /^-?\d+(\.\d+)?$/;     // Digits, with an optional point & more digits.
-const FILE_TYPE_NAMES = {                             // The name of each allowed file type in messages.
+const BYTES_PER_MB = 1024 * 1024;                         // One megabyte, as PHP counts its upload limit.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;       // Text, one @, text, a dot, & text, with no spaces.
+const WHOLE_NUMBER_PATTERN = /^-?\d+$/;                   // Digits only, with an optional minus sign.
+const DECIMAL_NUMBER_PATTERN = /^-?\d+(\.\d+)?$/;         // Digits, with an optional point & more digits.
+const THOUSANDS_PATTERN = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/; // Digits with a comma before each group of 3.
+const NUMBER_KEYBOARDS = ["numeric", "decimal"];          // The inputmode of a number in a text field.
+const FILE_TYPE_NAMES = {                                 // The name of each allowed file type in messages.
   "image/jpeg": "JPG",
   "image/png": "PNG",
   "image/webp": "WebP"
 };
 
 /* ========== Checks on values ========== */
+
+// On call with a typed number, removes its thousands commas: "1,000.5" becomes "1000.5", "1,5" stays.
+function removeThousandsCommas(text) {
+  return THOUSANDS_PATTERN.test(text) ? text.replace(/,/g, "") : text;
+}
 
 // On call with a text, returns it with the first letter in capitals: "title" becomes "Title".
 function capitalize(text) {
@@ -92,7 +99,8 @@ function getNumberKind(rules, isWhole) {
 }
 
 // On call with a typed text & the field's rules, checks the number: Returns a message, or an empty text.
-function getNumberMessage(text, rules) {
+function getNumberMessage(typed, rules) {
+  const text = removeThousandsCommas(typed);
   // No step counts as a whole number, like the browser's default step of 1.
   const isWhole = Number.isInteger(Number(rules.step));
   const pattern = isWhole ? WHOLE_NUMBER_PATTERN : DECIMAL_NUMBER_PATTERN;
@@ -186,19 +194,36 @@ function getFieldName(field) {
   return name !== "" ? name : field.name.replace(/_/g, " ");
 }
 
-// On call with a field, returns its rules: the HTML5 attributes, "data-name", "data-match", & "data-max-mb".
+// On call with a field & a rule name, returns the rule: "min" on a number field, "data-min" on a text field.
+function readNumberRule(field, ruleName) {
+  const text = readAttribute(field, ruleName);
+  return text !== "" ? text : readAttribute(field, "data-" + ruleName);
+}
+
+// On call with a field, returns its type: "select", "number" for text with a number keyboard, or its own.
+function getFieldType(field) {
+  if (field.tagName === "SELECT") {
+    return "select";
+  }
+  if (field.type === "text" && NUMBER_KEYBOARDS.includes(readAttribute(field, "inputmode"))) {
+    return "number";
+  }
+  return field.type;
+}
+
+// On call with a field, returns its rules, read from its HTML5 & "data-" attributes.
 function readRules(field) {
   const matchId = readAttribute(field, "data-match");
   const matchField = matchId === "" ? null : document.getElementById(matchId);
   return {
-    type: field.tagName === "SELECT" ? "select" : field.type,
+    type: getFieldType(field),
     name: getFieldName(field),
     required: field.hasAttribute("required"),
     minlength: readAttribute(field, "minlength"),
     maxlength: readAttribute(field, "maxlength"),
-    min: readAttribute(field, "min"),
-    max: readAttribute(field, "max"),
-    step: readAttribute(field, "step"),
+    min: readNumberRule(field, "min"),
+    max: readNumberRule(field, "max"),
+    step: readNumberRule(field, "step"),
     accept: readAttribute(field, "accept"),
     maxMb: readAttribute(field, "data-max-mb"),
     matchValue: matchField === null ? null : matchField.value,
