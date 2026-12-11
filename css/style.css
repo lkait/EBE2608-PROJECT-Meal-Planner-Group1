@@ -249,3 +249,10 @@ h1, h2, h3, h4, h5, h6,
 .table .action-cell {
     text-align: right;
 }
+
+/* ========== Confirm page ========== */
+
+/* Keeps the confirm card as wide as a short message, centered by mx-auto, & full width on a phone. */
+.confirm-box {
+    max-width: 600px;
+}
