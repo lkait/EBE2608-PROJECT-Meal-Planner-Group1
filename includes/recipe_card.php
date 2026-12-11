@@ -1,7 +1,8 @@
 <?php
 require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every recipe value safe to print.
 
-// On the recipe list, builds one recipe card: returns its picture, title, times, diets, and author as HTML, with the title linked to the recipe page.
+// On the recipe list, builds one recipe card: returns its picture, title, cooking time, diets, and author as HTML, with the title linked to the recipe page.
+// $recipe["diets"] lists the names of the diets the recipe fits, the ticked ones first: the card shows the first 2 and counts the rest.
 function recipe_card($root, $recipe)
 {
     $image = $recipe["image"] ?? null;   // The file name of the uploaded picture, or null when there is none.
@@ -20,22 +21,28 @@ function recipe_card($root, $recipe)
     $html .= '<img src="' . esc_html($imageSrc) . '" class="card-img-top" alt="' . esc_html($recipe["title"]) . '">';
     $html .= '<div class="card-body">';
     $html .= '<h3 class="card-title h5"><a href="' . esc_html($link) . '">' . esc_html($recipe["title"]) . '</a></h3>';
-    $html .= '<p class="card-meta mb-2">' . esc_html($recipe["total_minutes"]) . ' min total &middot; ' . esc_html($recipe["hands_on_minutes"]) . ' min hands-on</p>';
+    $html .= '<p class="card-meta mb-2">' . esc_html($recipe["minutes"]) . ' min</p>';
 
-    // One chip for each diet that every ingredient fits: no chips when the recipe fits no diet.
-    if (count($recipe["diets"]) > 0) {
+    // Up to 2 diet chips, then "+ 3" for the other diets the recipe fits: no chips when it fits no diet.
+    $dietCount = count($recipe["diets"]);
+    if ($dietCount > 0) {
         $html .= '<p class="mb-2">';
-        foreach ($recipe["diets"] as $diet) {
+        foreach (array_slice($recipe["diets"], 0, 2) as $diet) {
             $html .= '<span class="diet-chip">' . esc_html($diet) . '</span> ';
+        }
+        if ($dietCount > 2) {
+            $html .= '<span class="diet-chip">+ ' . ($dietCount - 2) . '</span>';
         }
         $html .= '</p>';
     }
 
-    // The author as first name and last initial, like "by Aylin K.": no author line once the account is deleted.
+    // The author as first name and last initial, like "by Aylin K.", or "Author removed" once the account is deleted.
     if ($recipe["first_name"] !== null) {
-        $author = $recipe["first_name"] . " " . mb_substr($recipe["last_name"], 0, 1) . ".";
-        $html .= '<p class="card-meta mb-0">by ' . esc_html($author) . '</p>';
+        $author = "by " . $recipe["first_name"] . " " . mb_substr($recipe["last_name"], 0, 1) . ".";
+    } else {
+        $author = "Author removed";
     }
+    $html .= '<p class="card-meta mb-0">' . esc_html($author) . '</p>';
 
     $html .= '</div>';
     $html .= '</div>';
