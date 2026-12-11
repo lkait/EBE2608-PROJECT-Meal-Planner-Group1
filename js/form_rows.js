@@ -89,16 +89,29 @@ function addRow(list) {
   newRow.querySelector('input:not([type="hidden"]), select, textarea').focus();
 }
 
-// On call with a row, moves the row 1 place up: The row above goes below it, so the pressed button keeps the cursor.
-function moveRowUp(row) {
-  row.after(row.previousElementSibling);
-  updateRows(row.parentElement);
+// On call with the element that had the cursor before a move & the moved row's other move button, gives the cursor back: A field in the row that went past gets it again, & a pressed button that is now off passes it to the other button.
+function giveCursorBack(element, otherButton) {
+  if (element.disabled) {
+    otherButton.focus();
+    return;
+  }
+  element.focus();
 }
 
-// On call with a row, moves the row 1 place down: The row below goes above it, so the pressed button keeps the cursor.
+// On call with a row, moves the row 1 place up: The row above goes below it, & the cursor stays where it was.
+function moveRowUp(row) {
+  const cursor = document.activeElement;
+  row.after(row.previousElementSibling);
+  updateRows(row.parentElement);
+  giveCursorBack(cursor, row.querySelector('[data-row-action="down"]'));
+}
+
+// On call with a row, moves the row 1 place down: The row below goes above it, & the cursor stays where it was.
 function moveRowDown(row) {
+  const cursor = document.activeElement;
   row.before(row.nextElementSibling);
   updateRows(row.parentElement);
+  giveCursorBack(cursor, row.querySelector('[data-row-action="up"]'));
 }
 
 // On call with a row, removes the row from its list: Numbers the rows that are left.
