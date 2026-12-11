@@ -2,6 +2,10 @@
 
 // A list of rows has the attribute "data-rows" & an id, & each row in the list has "data-row": the first row is the pattern for every new row.
 
+// A list may hold its most rows in "data-max-rows" & its rows' name in "data-row-name", like "steps".
+
+// The text with "data-row-count" & a list's id shows the list's count, like "3 of 250 steps".
+
 // A button gets its job from "data-row-action": "add" (with "data-list", the id of the list it adds to), "up", "down", or "remove".
 
 // Each id, label, & radio group in a row ends in "_" & the row's number, like "minutes_1", & the text with "data-row-number" shows the number, like the 1 in "Step 1".
@@ -35,7 +39,21 @@ function numberRow(row, number) {
   }
 }
 
-// On call with a list, numbers every row in order & sets its buttons: Turns off ↑ on the first row, ↓ on the last row, & Remove when only 1 row is left.
+// On call with a list, shows its count & sets its Add button: Turns the button off at the most rows, with a note why.
+function updateCount(list) {
+  if (!list.hasAttribute("data-max-rows")) {
+    return;
+  }
+  const rowCount = list.querySelectorAll("[data-row]").length;
+  const maxRows = Number(list.getAttribute("data-max-rows"));
+  const rowName = list.getAttribute("data-row-name");
+  const isFull = rowCount >= maxRows;
+  const note = isFull ? ". A recipe can have up to " + maxRows + " " + rowName + "." : "";   // W5, State: limit reached.
+  document.querySelector('[data-row-action="add"][data-list="' + list.id + '"]').disabled = isFull;
+  document.querySelector('[data-row-count="' + list.id + '"]').textContent = rowCount + " of " + maxRows + " " + rowName + note;
+}
+
+// On call with a list, numbers every row in order & sets its buttons: Turns off ↑ on the first row, ↓ on the last row, & Remove when only 1 row is left, then shows the count.
 function updateRows(list) {
   const rows = list.querySelectorAll("[data-row]");
 
@@ -51,6 +69,7 @@ function updateRows(list) {
   for (const radio of pickedRadios) {
     radio.checked = true;
   }
+  updateCount(list);
 }
 
 /* ========== Changing the rows ========== */
