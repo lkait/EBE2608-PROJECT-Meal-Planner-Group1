@@ -110,6 +110,13 @@ function removeRow(row) {
 
 /* ========== Events ========== */
 
+// On a mouse press on a row button, keeps the cursor in the current field: A message from leaving the field can't move the button before the click lands.
+document.addEventListener("mousedown", function (event) {
+  if (event.target.closest("[data-row-action]") !== null) {
+    event.preventDefault();
+  }
+});
+
 // On a click on a row button, does the button's job: Adds a row to the button's list, or moves or removes the button's row.
 document.addEventListener("click", function (event) {
   const button = event.target.closest("[data-row-action]");
