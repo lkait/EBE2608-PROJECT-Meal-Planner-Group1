@@ -8,22 +8,22 @@
 
 // A button gets its job from "data-row-action": "add" (with "data-list", the id of the list it adds to), "up", "down", or "remove".
 
-// Each id, label, & radio group in a row ends in "_" & the row's number, like "minutes_1", & the text with "data-row-number" shows the number, like the 1 in "Step 1".
+// Each id & label in a row ends in "_" & the row's number, like "quantity_1", & the text with "data-row-number" shows the number, like the 1 in "Step 1".
 
 // The page loads this file at the end of its body, after the lists of rows.
 
 /* ========== Settings ========== */
 
-const ROW_NUMBER_ENDING = /_\d+$/;                               // An underscore & digits at the end of a text, like "_12" in "minutes_12".
+const ROW_NUMBER_ENDING = /_\d+$/;                               // An underscore & digits at the end of a text, like "_12" in "quantity_12".
 
 /* ========== Numbering ========== */
 
-// On call with a text & a number, returns the text with a new number at its end: "minutes_1" & 3 become "minutes_3".
+// On call with a text & a number, returns the text with a new number at its end: "quantity_1" & 3 become "quantity_3".
 function renumberText(text, number) {
   return text.replace(ROW_NUMBER_ENDING, "_" + number);
 }
 
-// On call with a row & its number, numbers the row: Sets its shown number, its ids, its labels, & its radio groups.
+// On call with a row & its number, numbers the row: Sets its shown number, its ids, & its labels.
 function numberRow(row, number) {
   for (const element of row.querySelectorAll("[data-row-number]")) {
     element.textContent = number;
@@ -33,9 +33,6 @@ function numberRow(row, number) {
   }
   for (const label of row.querySelectorAll("label[for]")) {
     label.htmlFor = renumberText(label.htmlFor, number);
-  }
-  for (const radio of row.querySelectorAll('input[type="radio"]')) {
-    radio.name = renumberText(radio.name, number);
   }
 }
 
@@ -56,9 +53,6 @@ function updateCount(list) {
 // On call with a list, numbers every row in order & sets its buttons: Turns off ↑ on the first row, ↓ on the last row, & Remove when only 1 row is left, then shows the count.
 function updateRows(list) {
   const rows = list.querySelectorAll("[data-row]");
-
-  // A radio that joins another row's group while being renamed can unpick that row's radio, so every radio picked before the renaming is picked again after it.
-  const pickedRadios = list.querySelectorAll('input[type="radio"]:checked');
   for (let index = 0; index < rows.length; index++) {
     const row = rows[index];
     numberRow(row, index + 1);
@@ -66,20 +60,15 @@ function updateRows(list) {
     row.querySelector('[data-row-action="down"]').disabled = index === rows.length - 1;
     row.querySelector('[data-row-action="remove"]').disabled = rows.length === 1;
   }
-  for (const radio of pickedRadios) {
-    radio.checked = true;
-  }
   updateCount(list);
 }
 
 /* ========== Changing the rows ========== */
 
-// On call with a copied row, empties its fields & its messages: Unpicks every radio, sets every list back to its first option, & empties every other field.
+// On call with a copied row, empties its fields & its messages: Sets every list back to its first option, & empties every other field.
 function clearRow(row) {
   for (const field of row.querySelectorAll("input, select, textarea")) {
-    if (field.type === "radio") {
-      field.checked = false;
-    } else if (field.tagName === "SELECT") {
+    if (field.tagName === "SELECT") {
       field.selectedIndex = 0;
     } else {
       field.value = "";
@@ -91,16 +80,12 @@ function clearRow(row) {
   }
 }
 
-// On call with a list, adds an empty copy of its first row at the end: Numbers the rows, picks the first radio of the new row, & puts the cursor in the new row's first field.
+// On call with a list, adds an empty copy of its first row at the end: Numbers the rows, & puts the cursor in the new row's first field.
 function addRow(list) {
   const newRow = list.querySelector("[data-row]").cloneNode(true);
   clearRow(newRow);
   list.appendChild(newRow);
   updateRows(list);
-  const firstRadio = newRow.querySelector('input[type="radio"]');
-  if (firstRadio !== null) {
-    firstRadio.checked = true;
-  }
   newRow.querySelector('input:not([type="hidden"]), select, textarea').focus();
 }
 
