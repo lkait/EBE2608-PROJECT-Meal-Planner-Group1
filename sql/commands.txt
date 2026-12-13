@@ -3262,3 +3262,18 @@ SELECT id, password, role, status FROM users WHERE email = 'petra.weiss@example.
 -- Saves a new User account from Sign Up, then deletes this sample row, so the test data stays the same. The page uses the typed values and the password's hash.
 INSERT INTO users (first_name, last_name, email, password, role, status) VALUES ('Sample', 'Person', 'sample.person@example.com', '$2y$12$klMZxUNimGiYsD5JwwrAwOwXhRTEttuSNeFPGcp73j7tmnsGic7EK', 'user', 'active');
 DELETE FROM users WHERE email = 'sample.person@example.com';
+
+-- Reads the meals of one user for one week, with each meal's recipes and servings, for the Planner week page. The page uses the signed-in user's id and the Monday and Sunday of the week in place of these.
+SELECT meals.meal_date, meals.meal_time, recipes.title, meals_recipes.servings FROM meals JOIN meals_recipes ON meals_recipes.meal_id = meals.id JOIN recipes ON recipes.id = meals_recipes.recipe_id WHERE meals.user_id = 3 AND meals.meal_date BETWEEN '2026-12-14' AND '2026-12-20' ORDER BY meals.meal_date, recipes.title;
+
+-- Reads the id of a user's meal in one slot (a day and a meal time), to find out if the slot is free. The page uses the typed day and meal time in place of these.
+SELECT id FROM meals WHERE user_id = 3 AND meal_date = '2026-12-14' AND meal_time = 'Lunch';
+
+-- Reads the slots a user has already filled in the next 60 days, to find the next free slot. The page uses today's date and the date 60 days later in place of these.
+SELECT meal_date, meal_time FROM meals WHERE user_id = 3 AND meal_date BETWEEN '2026-12-14' AND '2027-02-12';
+
+-- Reads up to 20 recipes whose title holds a word, in title order, for the recipe search of the Add Meal form. The page uses the typed word in place of this one.
+SELECT id, title, servings, minutes FROM recipes WHERE title LIKE '%pasta%' ORDER BY title LIMIT 20;
+
+-- Reads one recipe by its id, to check a picked recipe exists. The page uses the picked id in place of this one.
+SELECT id, title, servings, minutes FROM recipes WHERE id = 38;
