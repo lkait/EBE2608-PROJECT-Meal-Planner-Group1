@@ -3358,3 +3358,15 @@ SELECT password FROM users WHERE id = 1;
 -- Saves the hash of a new password for one account from Change Password, then puts the old hash back, so the test data stays the same. The page uses the new password's hash and the account's id.
 UPDATE users SET password = '$2y$12$klMZxUNimGiYsD5JwwrAwOwXhRTEttuSNeFPGcp73j7tmnsGic7EK' WHERE id = 4;
 UPDATE users SET password = '$2y$12$slkSomP4S2mK.3Y16Hh85.DLvB1V6qY//DVIZko.1rAO/RYUdWPHW' WHERE id = 4;
+
+-- Reads the users that match the filters of the Users list, in the order they signed up. The page uses the typed filters and the Role and Status choices in place of these test values.
+SELECT id, first_name, last_name, email, role, status FROM users WHERE first_name LIKE '%an%' AND last_name LIKE '%' AND email LIKE '%' AND CONCAT(first_name, ' ', last_name) LIKE '%' AND (role = 'user' OR 'user' = '') AND (status = 'active' OR 'active' = '') ORDER BY id;
+
+-- Counts every user, for the count line of the Users list.
+SELECT COUNT(*) AS total FROM users;
+
+-- Reads the active admins and locks their rows until the change ends, for the last-admin rule.
+SELECT id FROM users WHERE role = 'admin' AND status = 'active' FOR UPDATE;
+
+-- Reads the saved password hash of one account, for the checks of the Users list. The page uses the account's id in place of this one.
+SELECT password FROM users WHERE id = 1;
