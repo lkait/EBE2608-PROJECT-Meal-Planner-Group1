@@ -24,7 +24,7 @@ $previousLink = meal_plan_link($filters, move_days($filters["week_start"], -7), 
 $nextLink = meal_plan_link($filters, move_days($filters["week_start"], 7), true);
 $clearLink = meal_plan_link($filters, $filters["week_start"], false);   // The same week with no filter.
 
-show_header("../", "Meal Plans", "dashboard", true, $account["is_admin"]);
+show_header("../", "Meal Plans", "dashboard", true, $account["is_admin"], $account["first_name"], true);
 
 show_admin_links("meal_plans");   // Prints the admin link row, with Meal Plans marked as the open page.
 ?>
