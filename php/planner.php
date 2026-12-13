@@ -81,7 +81,7 @@ show_header("../", "Planner", "planner", true, $account["is_admin"], $account["f
             $headClass = $isToday ? "bg-dark text-white" : ($isWeekend ? "bg-body-secondary" : "bg-body-tertiary");   // Today dark, the weekend in its own shade.
             ?>
             <div class="col overflow-hidden">
-                <div class="rounded p-2 text-center <?= $headClass ?>">
+                <div class="rounded p-2 text-center <?= esc_html($headClass) ?>">
                     <div class="fw-semibold"><?= esc_html(date("l", strtotime($day))) ?></div>
                     <div class="small"><?= esc_html(date("d M Y", strtotime($day))) ?><?= $isToday ? " · Today" : "" ?></div>
                 </div>
@@ -129,7 +129,7 @@ show_header("../", "Planner", "planner", true, $account["is_admin"], $account["f
         $isToday = $day === $today;
         $dayClass = $isToday ? "bg-dark text-white" : "bg-body-tertiary";   // Today's heading is dark.
         ?>
-        <h2 class="h6 rounded p-2 mt-3 <?= $dayClass ?>">
+        <h2 class="h6 rounded p-2 mt-3 <?= esc_html($dayClass) ?>">
             <?= esc_html(date("l d M Y", strtotime($day))) ?><?= $isToday ? " · Today" : "" ?>
         </h2>
         <?php foreach ($mealTimes as $mealTime): ?>
