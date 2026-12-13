@@ -3277,3 +3277,8 @@ SELECT id, title, servings, minutes FROM recipes WHERE title LIKE '%pasta%' ORDE
 
 -- Reads one recipe by its id, to check a picked recipe exists. The page uses the picked id in place of this one.
 SELECT id, title, servings, minutes FROM recipes WHERE id = 38;
+
+-- Saves a new meal with one picked recipe from the Add Meal form, then deletes the sample meal (its recipe row goes with it), so the test data stays the same. The page uses the signed-in user's id, the typed day and meal time, the new meal's id, and each picked recipe.
+INSERT INTO meals (user_id, meal_date, meal_time) VALUES (3, '2027-03-01', 'Lunch');
+INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (LAST_INSERT_ID(), 1, 2);
+DELETE FROM meals WHERE user_id = 3 AND meal_date = '2027-03-01' AND meal_time = 'Lunch';
