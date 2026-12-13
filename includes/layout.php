@@ -81,7 +81,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin, $fir
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" href="<?= $root ?>php/profile.php">Profile</a></li>
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item" href="<?= $root ?>php/logout.php">Log Out</a></li>
+                                    <li><form method="post" action="<?= $root ?>php/logout.php"><button type="submit" class="dropdown-item">Log Out</button></form></li>
                                 </ul>
                             </li>
                         </ul>
@@ -98,7 +98,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin, $fir
                         <span class="navbar-text small fw-bold d-block"><?= esc_html($welcome) ?></span>
                         <ul class="navbar-nav">
                             <li class="nav-item"><a class="nav-link" href="<?= $root ?>php/profile.php">Profile</a></li>
-                            <li class="nav-item"><a class="nav-link" href="<?= $root ?>php/logout.php">Log Out</a></li>
+                            <li class="nav-item"><form method="post" action="<?= $root ?>php/logout.php"><button type="submit" class="nav-link">Log Out</button></form></li>
                         </ul>
                     </div>
                 <?php else: ?>
