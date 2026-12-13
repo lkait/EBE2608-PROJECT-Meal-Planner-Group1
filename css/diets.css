@@ -1,0 +1,68 @@
+/* ========== Diets: the description cut after a few lines, the foods table's scroll box, & the Save line ========== */
+
+.diet-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;   /* One line on a wide screen, as W13 draws it. */
+    line-clamp: 1;
+    overflow: hidden;
+    max-width: 48rem;
+}
+
+/* The foods table of Edit Diet scrolls under its header at every width. */
+.diet-foods-scroll {
+    max-height: var(--table-scroll-height);
+    overflow-y: auto;
+}
+
+.diet-tick-column {
+    text-align: center;
+    width: 10rem;
+}
+
+/* Save on the left, Cancel in the middle, & the bin on the right (rule 10.5). */
+.diet-save-line {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.diet-save-line > :last-child {
+    justify-self: end;
+}
+
+@media (max-width: 991.98px) {
+    .diet-description {
+        -webkit-line-clamp: 3;   /* A phone's box shows more of the description. */
+        line-clamp: 3;
+    }
+}
+
+/* On a phone, the table becomes a grid: the 3 filters wrap into 2 lines (Category on the first, Food with Excludes on the second), & each row keeps its 3 values in a line. */
+@media (max-width: 575.98px) {
+    .diet-foods,
+    .diet-foods thead,
+    .diet-foods tbody {
+        display: block;
+    }
+
+    .diet-foods thead tr {
+        display: grid;
+        grid-template-columns: 1fr 9rem;
+    }
+
+    .diet-foods thead th:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .diet-foods tbody tr {
+        display: grid;
+        grid-template-columns: 6.5rem 1fr 2.5rem;
+        align-items: center;
+    }
+
+    .diet-foods .diet-tick-column {
+        width: auto;
+    }
+}
