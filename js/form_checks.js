@@ -126,11 +126,11 @@ function getTextMessage(value, rules) {
   // A password keeps its spaces, any other text is checked without the spaces around it.
   const text = rules.type === "password" ? value : value.trim();
   if (text === "" && rules.required) {
-    return getRequiredMessage(rules);
+    return rules.emptyMessage !== "" ? rules.emptyMessage : getRequiredMessage(rules);
   }
   if (text !== "") {
     if (rules.type === "email" && !EMAIL_PATTERN.test(text)) {
-      return "Please enter an email address, like name@example.com.";
+      return "Please enter an email address like name@example.com.";
     }
     if (rules.type === "number") {
       const numberMessage = getNumberMessage(text, rules);
@@ -142,11 +142,11 @@ function getTextMessage(value, rules) {
       return `${capitalize(rules.name)} can have up to ${formatNumber(rules.maxlength)} characters.`;
     }
     if (rules.minlength !== "" && value.length < Number(rules.minlength)) {
-      return `Please enter at least ${formatNumber(rules.minlength)} characters.`;
+      return rules.lengthMessage !== "" ? rules.lengthMessage : `Please enter at least ${formatNumber(rules.minlength)} characters.`;
     }
   }
   if (rules.matchValue !== null && value !== rules.matchValue) {
-    return `Please enter the same ${rules.matchName} again.`;
+    return rules.matchMessage !== "" ? rules.matchMessage : `Please enter the same ${rules.matchName} again.`;
   }
   return "";
 }
@@ -227,7 +227,10 @@ function readRules(field) {
     accept: readAttribute(field, "accept"),
     maxMb: readAttribute(field, "data-max-mb"),
     matchValue: matchField === null ? null : matchField.value,
-    matchName: matchField === null ? "" : getFieldName(matchField)
+    matchName: matchField === null ? "" : getFieldName(matchField),
+    emptyMessage: readAttribute(field, "data-empty-message"),     // The page's own message for an empty field, like the server's.
+    lengthMessage: readAttribute(field, "data-length-message"),   // The page's own message for a text that is too short, like the password rule.
+    matchMessage: readAttribute(field, "data-match-message")      // The page's own message for 2 fields that differ.
   };
 }
 
@@ -252,8 +255,17 @@ function isChoice(field) {
   return field.type === "checkbox" || field.type === "radio";
 }
 
-// On call with a field & a message, shows or clears it: After a choice's label, else after the field.
+// On call with a field & its message box's id, adds the id to the field's "aria-describedby", so a screen reader reads the message with the field.
+function linkMessage(field, boxId) {
+  const linked = readAttribute(field, "aria-describedby");
+  if (!linked.split(" ").includes(boxId)) {
+    field.setAttribute("aria-describedby", (linked + " " + boxId).trim());
+  }
+}
+
+// On call with a field & a message, shows or clears it with the warning sign before it: After a choice's label, else after the field.
 function showMessage(field, message) {
+  const shown = "\u26A0 " + message;   // The warning sign, as the server prints it before every field's message.
   const last = isChoice(field) ? field.parentElement.lastElementChild : field.nextElementSibling;
   const hasBox = last !== null && last.classList.contains("invalid-feedback");
   if (message === "") {
@@ -265,12 +277,17 @@ function showMessage(field, message) {
   }
   field.classList.add("is-invalid");
   if (hasBox) {
-    last.textContent = message;
+    last.textContent = shown;
     return;
   }
   const box = document.createElement("div");
   box.className = "invalid-feedback";
-  box.textContent = message;
+  box.textContent = shown;
+  // A field with an id gets a message box with an id too, linked to the field.
+  if (field.id !== "") {
+    box.id = field.id + "_error";
+    linkMessage(field, box.id);
+  }
   if (isChoice(field)) {
     field.parentElement.append(box);
     return;
