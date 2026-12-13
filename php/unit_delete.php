@@ -1,0 +1,51 @@
+<?php
+/* ========== Delete Unit: the action behind the Delete popup on Units, which deletes an unused unit only after Delete Unit & the admin's password ========== */
+
+require_once "../includes/db_connect.php";      // Opens the database connection.
+require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
+require_once "../includes/unit_read.php";       // Reads the unit an id points to, with the number of recipes that use it.
+require_once "../includes/unit_checks.php";     // Reads the id sent, checks that no recipe uses the unit, & checks the password.
+require_once "../includes/unit_save.php";       // Deletes the unit.
+
+$connect = connect_database();
+$account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
+
+// On call with a kind of problem, a unit's id (or null), & the text, keeps them for Units & goes back there: Nothing else runs.
+function go_back_with_problem($kind, $unitId, $text)
+{
+    keep_unit_delete_problem($kind, $unitId, $text);
+    header("Location: units.php");
+    exit;
+}
+
+// Anything but the popup's form with Delete Unit (a GET, or a POST without Delete Unit) deletes nothing & goes back to Units (rule 7.7).
+if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
+    header("Location: units.php");
+    exit;
+}
+
+// The id comes in the address (?id=), so the popup's form, sent to the same address, keeps it.
+$unit = read_unit($connect, read_unit_id($_GET["id"] ?? ""));   // The unit with the number of recipes that use it, or null for a wrong or deleted id.
+
+// A wrong or already deleted unit: the reason is kept for Units, & nothing is deleted ("Not Found", 404).
+if ($unit === null) {
+    go_back_with_problem("refused", null, unit_missing_message());
+}
+
+// A unit that recipes use can't be deleted: the reason with the count is kept for Units, & nothing is deleted ("Conflict", 409).
+$problem = check_unit_unused($unit);   // The message when a recipe uses the unit, or an empty text.
+if ($problem !== "") {
+    go_back_with_problem("refused", $unit["id"], $problem);
+}
+
+// A missing or wrong password: the message is kept for Units, which opens this unit's popup again, & nothing is deleted.
+$passwordProblem = check_unit_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
+if ($passwordProblem !== "") {
+    go_back_with_problem("password", $unit["id"], $passwordProblem);
+}
+
+// Delete Unit was pressed (POST): deletes the unit, keeps the message for the next page load, & goes back to Units.
+// delete_unit() checks again, for a recipe that began to use the unit after Units was read.
+$_SESSION["message"] = delete_unit($connect, $unit);
+header("Location: units.php");
+exit;
