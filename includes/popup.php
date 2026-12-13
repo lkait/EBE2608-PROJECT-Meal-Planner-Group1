@@ -55,8 +55,8 @@ function confirm_popup($id, $title, $text, $actionLabel, $kind, $formAction, $as
 
 /* ========== Refused popup ========== */
 
-// When the server refuses an action, says why: returns a popup that is open when the page loads, with the reason and only Close, in Cancel's place.
-function refused_popup($id, $title, $reason)
+// When an action can't be done, says why: returns a popup with the reason and only Close, in Cancel's place. It is open when the page loads, or with $opensOnLoad false it stays closed until a control of the page opens it.
+function refused_popup($id, $title, $reason, $opensOnLoad = true)
 {
     $html = '<div class="modal fade" id="' . esc_html($id) . '" tabindex="-1" aria-labelledby="' . esc_html($id) . '_title" aria-hidden="true">';
     $html .= '<div class="modal-dialog">';
@@ -67,7 +67,10 @@ function refused_popup($id, $title, $reason)
     $html .= '</div>';
     $html .= '</div>';
     $html .= '</div>';
-    $html .= popup_open_on_load($id);
+
+    if ($opensOnLoad) {
+        $html .= popup_open_on_load($id);
+    }
 
     return $html;
 }
