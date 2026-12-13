@@ -3354,3 +3354,7 @@ UPDATE users SET first_name = 'Aylin', last_name = 'Demir', email = 'aylin.demir
 
 -- Reads the saved password hash of one account, for the current password check of Change Password. The page uses the logged-in account's id in place of this one.
 SELECT password FROM users WHERE id = 1;
+
+-- Saves the hash of a new password for one account from Change Password, then puts the old hash back, so the test data stays the same. The page uses the new password's hash and the account's id.
+UPDATE users SET password = '$2y$12$klMZxUNimGiYsD5JwwrAwOwXhRTEttuSNeFPGcp73j7tmnsGic7EK' WHERE id = 4;
+UPDATE users SET password = '$2y$12$slkSomP4S2mK.3Y16Hh85.DLvB1V6qY//DVIZko.1rAO/RYUdWPHW' WHERE id = 4;
