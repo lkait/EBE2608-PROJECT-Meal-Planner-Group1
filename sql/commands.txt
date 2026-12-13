@@ -3344,3 +3344,6 @@ SELECT COUNT(*) AS total FROM units;
 
 -- Counts the units that an ingredient uses, for the small line of the Units box.
 SELECT COUNT(DISTINCT unit_id) AS total FROM ingredients;
+
+-- Reads the details of one account, for Profile and Dashboard. The page uses the logged-in account's id in place of this one.
+SELECT id, first_name, last_name, email, role, status FROM users WHERE id = 1;
