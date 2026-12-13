@@ -18,7 +18,7 @@ function recipe_card($root, $recipe)
 
     $html = '<div class="col">';
     $html .= '<div class="card recipe-card h-100">';
-    $html .= '<img src="' . esc_html($imageSrc) . '" class="card-img-top" alt="' . esc_html($recipe["title"]) . '">';
+    $html .= '<img src="' . esc_html($imageSrc) . '" class="card-img-top" alt="">';
     $html .= '<div class="card-body">';
     $html .= '<h3 class="card-title h5"><a href="' . esc_html($link) . '">' . esc_html($recipe["title"]) . '</a></h3>';
     $html .= '<p class="card-meta mb-2">' . esc_html($recipe["minutes"]) . ' min</p>';
@@ -36,11 +36,11 @@ function recipe_card($root, $recipe)
         $html .= '</p>';
     }
 
-    // The author as first name and last initial, like "by Aylin K.", or "Author removed" once the account is deleted.
+    // The author as first name and last initial, like "By Aylin K.", or "Creator removed" once the account is deleted.
     if ($recipe["first_name"] !== null) {
-        $author = "by " . $recipe["first_name"] . " " . mb_substr($recipe["last_name"], 0, 1) . ".";
+        $author = "By " . $recipe["first_name"] . " " . mb_substr($recipe["last_name"], 0, 1) . ".";
     } else {
-        $author = "Author removed";
+        $author = "Creator removed";
     }
     $html .= '<p class="card-meta mb-0">' . esc_html($author) . '</p>';
 
