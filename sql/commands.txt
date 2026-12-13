@@ -3258,3 +3258,7 @@ UPDATE ingredients SET state = 'cloves, chopped' WHERE id = 142;
 
 -- Reads the account that an email points to, for Log In. The page uses the typed email in place of this one.
 SELECT id, password, role, status FROM users WHERE email = 'petra.weiss@example.com';
+
+-- Saves a new User account from Sign Up, then deletes this sample row, so the test data stays the same. The page uses the typed values and the password's hash.
+INSERT INTO users (first_name, last_name, email, password, role, status) VALUES ('Sample', 'Person', 'sample.person@example.com', '$2y$12$klMZxUNimGiYsD5JwwrAwOwXhRTEttuSNeFPGcp73j7tmnsGic7EK', 'user', 'active');
+DELETE FROM users WHERE email = 'sample.person@example.com';
