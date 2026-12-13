@@ -3255,3 +3255,6 @@ INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES
 
 -- Writes the state of ingredient row 142 with a small first letter, like every other state.
 UPDATE ingredients SET state = 'cloves, chopped' WHERE id = 142;
+
+-- Reads the account that an email points to, for Log In. The page uses the typed email in place of this one.
+SELECT id, password, role, status FROM users WHERE email = 'petra.weiss@example.com';
