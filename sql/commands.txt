@@ -3347,3 +3347,7 @@ SELECT COUNT(DISTINCT unit_id) AS total FROM ingredients;
 
 -- Reads the details of one account, for Profile and Dashboard. The page uses the logged-in account's id in place of this one.
 SELECT id, first_name, last_name, email, role, status FROM users WHERE id = 1;
+
+-- Saves the new names and email of one account from Profile, then puts the old values back, so the test data stays the same. The page uses the typed values and the account's id.
+UPDATE users SET first_name = 'Sample', last_name = 'Person', email = 'sample.person@example.com' WHERE id = 4;
+UPDATE users SET first_name = 'Aylin', last_name = 'Demir', email = 'aylin.demir@example.com' WHERE id = 4;
