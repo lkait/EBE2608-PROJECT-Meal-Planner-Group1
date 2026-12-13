@@ -3305,3 +3305,42 @@ DELETE FROM meals_recipes WHERE meal_id = 144 AND recipe_id = 1;
 DELETE FROM meals WHERE id = 144 AND user_id = 3;
 INSERT INTO meals (id, user_id, meal_date, meal_time) VALUES (144, 3, '2026-12-14', 'Breakfast');
 INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (144, 25, 4);
+
+-- Counts every user, for the Users box of the Admin Panel.
+SELECT COUNT(*) AS total FROM users;
+
+-- Counts the admins, for the small line of the Users box.
+SELECT COUNT(*) AS total FROM users WHERE role = 'admin';
+
+-- Counts the blocked users, for the small line of the Users box.
+SELECT COUNT(*) AS total FROM users WHERE status = 'blocked';
+
+-- Counts every recipe, for the Recipes box.
+SELECT COUNT(*) AS total FROM recipes;
+
+-- Counts the recipes made this week (Monday to Sunday of the database server's today), for the small line of the Recipes box.
+SELECT COUNT(*) AS total FROM recipes WHERE YEARWEEK(created_at, 3) = YEARWEEK(CURDATE(), 3);
+
+-- Counts the meals planned this week, for the Meal Plans box.
+SELECT COUNT(*) AS total FROM meals WHERE YEARWEEK(meal_date, 3) = YEARWEEK(CURDATE(), 3);
+
+-- Counts the users who planned a meal this week, for the small line of the Meal Plans box.
+SELECT COUNT(DISTINCT user_id) AS total FROM meals WHERE YEARWEEK(meal_date, 3) = YEARWEEK(CURDATE(), 3);
+
+-- Counts every food, for the Foods box.
+SELECT COUNT(*) AS total FROM foods;
+
+-- Counts the food categories in use, for the small line of the Foods box.
+SELECT COUNT(DISTINCT category) AS total FROM foods;
+
+-- Counts every diet, for the Diets box.
+SELECT COUNT(*) AS total FROM diets;
+
+-- Counts the foods that at least one diet excludes, for the small line of the Diets box.
+SELECT COUNT(DISTINCT food_id) AS total FROM foods_diets;
+
+-- Counts every unit, for the Units box.
+SELECT COUNT(*) AS total FROM units;
+
+-- Counts the units that an ingredient uses, for the small line of the Units box.
+SELECT COUNT(DISTINCT unit_id) AS total FROM ingredients;
