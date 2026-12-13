@@ -8,16 +8,25 @@ function form_field($label, $name, $type, $value, $rules, $hint, $error, $choice
 {
     $fieldClass = $type === "select" ? "form-select" : "form-control";   // Bootstrap's look for a choice list, or for every other field.
 
+    // A password field always comes back empty, whatever value the page passes, so a password is never printed into a page.
+    if ($type === "password") {
+        $value = "";
+    }
+
     // A wrong value from the server gets the red edge, so the field matches the browser's own checks.
     if ($error !== "") {
         $fieldClass .= " is-invalid";
     }
 
-    // Links the field to its hint, so a screen reader reads the hint with the field.
-    $hintLink = "";
+    // Links the field to its hint and to its message, so a screen reader reads both with the field.
+    $describedBy = [];
     if ($hint !== "") {
-        $hintLink = ' aria-describedby="' . esc_html($name) . '_hint"';
+        $describedBy[] = $name . "_hint";
     }
+    if ($error !== "") {
+        $describedBy[] = $name . "_error";
+    }
+    $hintLink = $describedBy === [] ? "" : ' aria-describedby="' . esc_html(implode(" ", $describedBy)) . '"';
 
     $html = '<div class="mb-3">';
     $html .= '<label for="' . esc_html($name) . '" class="form-label">' . esc_html($label) . '</label>';
@@ -38,10 +47,10 @@ function form_field($label, $name, $type, $value, $rules, $hint, $error, $choice
 
     // The server's message sits right after the field, where the browser's checks also put theirs.
     if ($error !== "") {
-        $html .= '<div class="invalid-feedback">' . esc_html($error) . '</div>';
+        $html .= '<div id="' . esc_html($name) . '_error" class="invalid-feedback">&#9888; ' . esc_html($error) . '</div>';   // The warning sign before the message, as on every field.
     }
 
-    // The hint under the field, like "At least 8 characters.".
+    // The hint under the field, like "At least 8 characters.". The page's styles hide the hint while the field shows a message, so one line holds either.
     if ($hint !== "") {
         $html .= '<div id="' . esc_html($name) . '_hint" class="form-text">' . esc_html($hint) . '</div>';
     }
