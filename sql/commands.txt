@@ -3370,3 +3370,9 @@ SELECT id FROM users WHERE role = 'admin' AND status = 'active' FOR UPDATE;
 
 -- Reads the saved password hash of one account, for the checks of the Users list. The page uses the account's id in place of this one.
 SELECT password FROM users WHERE id = 1;
+
+-- Saves a new active account from Add User, changes its role and status, then deletes this sample row, so the test data stays the same. The page uses the typed values, the chosen role and status, and the account's id.
+INSERT INTO users (first_name, last_name, email, password, role, status) VALUES ('Sample', 'Person', 'sample.person@example.com', '$2y$12$klMZxUNimGiYsD5JwwrAwOwXhRTEttuSNeFPGcp73j7tmnsGic7EK', 'user', 'active');
+UPDATE users SET role = 'admin' WHERE email = 'sample.person@example.com';
+UPDATE users SET status = 'blocked' WHERE email = 'sample.person@example.com';
+DELETE FROM users WHERE email = 'sample.person@example.com';
