@@ -19,15 +19,41 @@
     --color-error: #B91C1C;          /* Error messages, wrong fields, & Delete. 6.5:1 on white. */
     --color-error-hover: #991B1B;    /* Delete under the mouse. White text 8.3:1. */
 
+    /* The text on each fill. */
+    --color-main-text: #FFFFFF;         /* Text on the main color & its hover & press colors. */
+    --color-accent-text: #FFFFFF;       /* Text on the accent color. */
+    --color-error-text: #FFFFFF;        /* Text on the error color. */
+    --color-text-muted-text: #FFFFFF;   /* Text on the muted color, like Cancel under the mouse. */
+
+    /* The same colors as red, green, & blue numbers, because Bootstrap's focus rings & shadows need them. */
+    --color-main-rgb: 46, 125, 50;
+    --color-main-hover-rgb: 27, 94, 32;
+    --color-error-rgb: 185, 28, 28;
+
     /* The font: Nunito, with the device's own font while Nunito loads. */
     --font-main: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --font-weight-normal: 400;
+    --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --font-size-small: 0.875rem;     /* Diet chips & the card's time & author. */
 
     /* Sizes */
     --radius: 0.5rem;                /* Corners of buttons, fields, cards, & popups. */
+    --radius-pill: 1rem;             /* Corners of a diet chip. */
+    --scroll-bar-width: 14px;        /* The wide scroll bar of every scrolling list. */
+    --table-scroll-height: 32rem;    /* The height of a table's rows, which scroll under the fixed header. */
     --field-border-width-error: 2px; /* A wrong field gets a thicker edge. */
     --card-image-ratio: 4 / 3;       /* Every recipe image has the same shape. */
+    --mark-line-width: 3px;          /* The line under a marked Navbar button, & the bar of a message. */
+    --message-place-height: 4.5rem;  /* The room kept at the top of a form for its message, so nothing jumps when one shows. */
+    --summary-line-size-phone: 0.625rem;  /* The small line of an admin summary box on a phone, so it fits 3 boxes in a row on one line. */
+    --focus-outline-width: 3px;      /* The thickness of the outline round a control that the keyboard has reached (wireframe rule 9). */
+    --focus-outline-gap: 2px;        /* The gap between that outline & the control's edge. */
+    --check-label-gap: 0.5rem;       /* The space between a tick box & its label on a phone. */
+    --check-size-phone: 1.5rem;      /* The width & height of a tick box on a phone, so it is easy to hit. */
+    --touch-size: 44px;              /* The least width & height of a button that is hard to hit, like a row's move parts & bin (WCAG 2.2, 2.5.5). */
+    --row-label-space: 2rem;         /* The height of a field's label & its gap, so a row's controls line up with its fields. */
+    --menu-scroll-height: 16rem;     /* The height at which a food menu under a field starts to scroll. */
 }
 
 /* ========== Bootstrap reads the site's variables ========== */
@@ -40,16 +66,16 @@
     --bs-border-color: var(--color-line);
     --bs-border-radius: var(--radius);
     --bs-primary: var(--color-main);
-    --bs-primary-rgb: 46, 125, 50;
+    --bs-primary-rgb: var(--color-main-rgb);
     --bs-danger: var(--color-error);
-    --bs-danger-rgb: 185, 28, 28;
+    --bs-danger-rgb: var(--color-error-rgb);
     --bs-link-color: var(--color-main);
-    --bs-link-color-rgb: 46, 125, 50;
+    --bs-link-color-rgb: var(--color-main-rgb);
     --bs-link-hover-color: var(--color-main-hover);
-    --bs-link-hover-color-rgb: 27, 94, 32;
+    --bs-link-hover-color-rgb: var(--color-main-hover-rgb);
     --bs-form-invalid-color: var(--color-error);
     --bs-form-invalid-border-color: var(--color-error);
-    --bs-focus-ring-color: rgba(46, 125, 50, 0.35);
+    --bs-focus-ring-color: rgba(var(--color-main-rgb), 0.35);
 }
 
 /* ========== Headings ========== */
@@ -71,30 +97,30 @@ h1, h2, h3, h4, h5, h6,
     --bs-btn-active-border-color: var(--color-main-press);
     --bs-btn-disabled-bg: var(--color-main);
     --bs-btn-disabled-border-color: var(--color-main);
-    --bs-btn-focus-shadow-rgb: 46, 125, 50;
+    --bs-btn-focus-shadow-rgb: var(--color-main-rgb);
 }
 
 /* + Add Ingredient & other side actions. */
 .btn-outline-primary {
     --bs-btn-color: var(--color-main);
     --bs-btn-border-color: var(--color-main);
-    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-color: var(--color-main-text);
     --bs-btn-hover-bg: var(--color-main);
     --bs-btn-hover-border-color: var(--color-main);
-    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-color: var(--color-main-text);
     --bs-btn-active-bg: var(--color-main-press);
     --bs-btn-active-border-color: var(--color-main-press);
-    --bs-btn-focus-shadow-rgb: 46, 125, 50;
+    --bs-btn-focus-shadow-rgb: var(--color-main-rgb);
 }
 
 /* Cancel: Bootstrap's grey is too light on the cream page, so it uses the muted text color (7.1:1). */
 .btn-outline-secondary {
     --bs-btn-color: var(--color-text-muted);
     --bs-btn-border-color: var(--color-text-muted);
-    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-color: var(--color-text-muted-text);
     --bs-btn-hover-bg: var(--color-text-muted);
     --bs-btn-hover-border-color: var(--color-text-muted);
-    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-color: var(--color-text-muted-text);
     --bs-btn-active-bg: var(--color-text);
     --bs-btn-active-border-color: var(--color-text);
 }
@@ -107,7 +133,58 @@ h1, h2, h3, h4, h5, h6,
     --bs-btn-hover-border-color: var(--color-error-hover);
     --bs-btn-active-bg: var(--color-error-hover);
     --bs-btn-active-border-color: var(--color-error-hover);
-    --bs-btn-focus-shadow-rgb: 185, 28, 28;
+    --bs-btn-color: var(--color-error-text);
+    --bs-btn-hover-color: var(--color-error-text);
+    --bs-btn-active-color: var(--color-error-text);
+    --bs-btn-focus-shadow-rgb: var(--color-error-rgb);
+}
+
+/* Delete buttons with an outline: red outline & red text, solid red with white text under the mouse. */
+.btn-outline-danger {
+    --bs-btn-color: var(--color-error);
+    --bs-btn-border-color: var(--color-error);
+    --bs-btn-hover-color: var(--color-error-text);
+    --bs-btn-hover-bg: var(--color-error);
+    --bs-btn-hover-border-color: var(--color-error);
+    --bs-btn-active-bg: var(--color-error-hover);
+    --bs-btn-active-border-color: var(--color-error-hover);
+    --bs-btn-disabled-color: var(--color-error);
+    --bs-btn-disabled-border-color: var(--color-error);
+}
+
+/* ========== Keyboard focus ========== */
+
+/* Every control the keyboard reaches gets one thick outline in the main color, with a gap. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.btn-check:focus-visible + .btn {
+    outline: var(--focus-outline-width) solid var(--color-main);
+    outline-offset: var(--focus-outline-gap);
+    box-shadow: none;
+}
+
+/* Drops Bootstrap's own glow on the same controls, so only the outline shows. */
+.nav-link:focus,
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* On the green Navbar the outline is white, so it shows on the green. */
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-header .btn:focus-visible,
+.site-header .nav-link:focus-visible,
+.site-header .dropdown-item:focus-visible,
+.site-header .navbar-toggler:focus-visible {
+    outline-color: var(--color-main-text);
 }
 
 /* ========== Form fields ========== */
@@ -121,7 +198,7 @@ h1, h2, h3, h4, h5, h6,
 .form-control:focus,
 .form-select:focus {
     border-color: var(--color-main);
-    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+    box-shadow: none;
 }
 
 /* A tick box, like a diet in the recipe list: the field's edge when unticked, & the site's green when ticked. Bootstrap builds its blue into the tick box, so the variables above don't reach it. */
@@ -136,13 +213,23 @@ h1, h2, h3, h4, h5, h6,
 
 .form-check-input:focus {
     border-color: var(--color-main);
-    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+    box-shadow: none;
 }
 
 /* A wrong field gets a thicker red edge, so the error does not rely on color alone. */
 .form-control.is-invalid,
 .form-select.is-invalid {
     border-width: var(--field-border-width-error);
+}
+
+/* A field's message is bold, so it stands out from the hints. */
+.invalid-feedback {
+    font-weight: var(--font-weight-bold);
+}
+
+/* Hides a field's hint while the field shows its message, so one line under the field holds either. */
+.is-invalid ~ .form-text {
+    display: none;
 }
 
 /* ========== Navbar ========== */
@@ -152,11 +239,11 @@ h1, h2, h3, h4, h5, h6,
 .navbar.site-header {
     background-color: var(--color-main);
     /* Every link is full white (5.1:1): Bootstrap's dim white is too light on green. The open page is marked by bold & its bar. */
-    --bs-navbar-color: #FFFFFF;
-    --bs-navbar-hover-color: #FFFFFF;
-    --bs-navbar-active-color: #FFFFFF;
-    --bs-navbar-brand-color: #FFFFFF;
-    --bs-navbar-brand-hover-color: #FFFFFF;
+    --bs-navbar-color: var(--color-main-text);
+    --bs-navbar-hover-color: var(--color-main-text);
+    --bs-navbar-active-color: var(--color-main-text);
+    --bs-navbar-brand-color: var(--color-main-text);
+    --bs-navbar-brand-hover-color: var(--color-main-text);
 }
 
 /* Internal links have no underline. */
@@ -166,13 +253,33 @@ h1, h2, h3, h4, h5, h6,
 
 /* Turns a Navbar link bold under the mouse. */
 .navbar .nav-link:hover {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 /* Marks the open page's link: bold, with a bar below it. */
 .navbar .nav-link.active {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     border-bottom: 3px solid currentColor;
+}
+
+/* Marks the open page's Navbar button (a "+ Add" link, Sign Up, or Admin Panel): white text on the green, in bold. */
+.navbar .btn.active {
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-color: var(--bs-navbar-active-color);
+    --bs-btn-active-border-color: var(--bs-navbar-active-color);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Underlines a marked "+ Add" link or Sign Up, as the text links get their bar. */
+.navbar .btn.active:not(.rounded-pill) {
+    text-decoration: underline;
+    text-decoration-thickness: var(--mark-line-width);
+    text-underline-offset: 0.35em;
+}
+
+/* Gives the marked Admin Panel box a thicker edge. */
+.navbar .rounded-pill.active {
+    border-width: var(--field-border-width-error);
 }
 
 /* On a phone, puts each menu link on its own row, with a line between rows. */
@@ -186,6 +293,26 @@ h1, h2, h3, h4, h5, h6,
     .navbar .nav-link.active {
         display: inline-block;
     }
+
+    /* On a phone, shows the "+ Add" links as plain rows of the menu, like the other links. */
+    .navbar-nav .btn-outline-light {
+        --bs-btn-border-color: transparent;
+        --bs-btn-padding-x: 0;
+    }
+}
+
+/* ========== Links ========== */
+
+/* An internal link: no underline, the main color, & bold under the mouse or keyboard focus, like the Navbar links. */
+.link-internal {
+    color: var(--color-main);
+    text-decoration: none;
+}
+
+.link-internal:hover,
+.link-internal:focus-visible {
+    color: var(--color-main);
+    font-weight: var(--font-weight-semibold);
 }
 
 /* ========== Diet chips ========== */
@@ -194,10 +321,10 @@ h1, h2, h3, h4, h5, h6,
 .diet-chip {
     display: inline-block;
     padding: 0.15rem 0.6rem;
-    border-radius: 1rem;
+    border-radius: var(--radius-pill);
     background-color: var(--color-accent);
-    color: #FFFFFF;
-    font-size: 0.875rem;
+    color: var(--color-accent-text);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-bold);
 }
 
@@ -225,34 +352,227 @@ h1, h2, h3, h4, h5, h6,
 
 /* Turns the card's title bold under the mouse, like the Navbar links. */
 .recipe-card .card-title a:hover {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 
 /* The card's time & author line. */
 .recipe-card .card-meta {
     color: var(--color-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--font-size-small);
+}
+
+/* ========== Messages ========== */
+
+/* A message after an action gets a bar on its left in its own color. */
+.message-box {
+    border-left: var(--mark-line-width) solid currentColor;
+}
+
+/* Keeps the room for a message at the top of a form, so the fields don't move when a message shows. */
+.message-place {
+    min-height: var(--message-place-height);
+}
+
+/* ========== Admin summary boxes ========== */
+
+/* On a phone, makes each box's small line smaller, so "Exclude 366 Foods" fits a box of 3 in a row. */
+@media (max-width: 575.98px) {
+    .summary-line {
+        font-size: var(--summary-line-size-phone);
+    }
 }
 
 /* ========== Action buttons ========== */
 
-/* Puts a row's buttons on one line: the normal actions at the start, a destructive action like Delete apart at the end. */
-.action-row {
-    display: flex;
-    justify-content: space-between;
+/* The bin of a delete button, as tall as the button's text. */
+.bin-icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}
+
+/* The white bin stays hidden until the button is hovered or focused. */
+.bin-white {
+    display: none;
+}
+
+/* Under the mouse or keyboard focus, a button hides its red bin. A switched-off button keeps it. */
+.btn:hover:not(:disabled) .bin-red,
+.btn:focus-visible:not(:disabled) .bin-red {
+    display: none;
+}
+
+/* Under the mouse or keyboard focus, a button shows its white bin, which reads on the solid red. */
+.btn:hover:not(:disabled) .bin-white,
+.btn:focus-visible:not(:disabled) .bin-white {
+    display: inline;
+}
+
+/* A button as wide & as tall as the touch size, so it is easy to hit. */
+.touch-target {
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+}
+
+/* The drag part of a row's move control: greyed & without a click, since dragging comes later. */
+.drag-part {
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    padding-inline: 0;
+    opacity: 0.5;
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.drag-icon {
+    width: 1.25em;
+    height: 1.25em;
+}
+
+/* The move control & the bin of a row sit level with the fields, below their labels, from a tablet up. */
+@media (min-width: 768px) {
+    .row-controls {
+        align-self: flex-start;
+        margin-top: var(--row-label-space);
+    }
+}
+
+/* A food menu under a field scrolls after this height. */
+.menu-scroll {
+    max-height: var(--menu-scroll-height);
+}
+
+/* ========== Popups ========== */
+
+/* The popup's 3 button places are 3 equal columns, so Cancel is always in the exact middle & the right button at the end. */
+.modal-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.modal-footer > :last-child {
+    justify-self: end;
 }
 
 /* ========== Tables ========== */
 
-/* Keeps every action button of a table row in the last column, right-aligned, so the buttons line up from row to row. */
-.table .action-cell {
-    text-align: right;
+/* On a wide screen, the table's rows scroll under the fixed header, & the list never scrolls sideways. A phone shows every box, & the page scrolls. */
+@media (min-width: 992px) {
+    .table-scroll {
+        max-height: var(--table-scroll-height);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
 }
 
-/* ========== Confirm page ========== */
+/* Keeps the header, the filters with their titles, in view while the rows scroll. */
+.table-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-page);
+}
 
-/* Keeps the confirm card as wide as a short message, centered by mx-auto, & full width on a phone. */
-.confirm-box {
-    max-width: 600px;
+/* Every scrolling list has the same wide scroll bar: a light track & a darker thumb. */
+.table-scroll,
+.dropdown-menu {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-text-muted) var(--color-line);
+}
+
+.table-scroll::-webkit-scrollbar,
+.dropdown-menu::-webkit-scrollbar {
+    width: var(--scroll-bar-width);
+}
+
+.table-scroll::-webkit-scrollbar-track,
+.dropdown-menu::-webkit-scrollbar-track {
+    background: var(--color-line);
+}
+
+.table-scroll::-webkit-scrollbar-thumb,
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--color-text-muted);
+    border-radius: var(--radius);
+}
+
+/* A table's actions are in the last column, right-aligned, so the buttons line up from row to row. */
+.table .action-cell {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* On a phone, the header is hidden & each row becomes a box with every value labeled by its column's title. */
+@media (max-width: 991.98px) {
+    .table-boxes thead {
+        display: none;
+    }
+
+    .table-boxes,
+    .table-boxes tbody,
+    .table-boxes tr,
+    .table-boxes td {
+        display: block;
+    }
+
+    .table-boxes tr {
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background-color: var(--color-surface);
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .table-boxes td {
+        border: 0;
+        padding: 0.25rem 0;
+        background-color: transparent;
+    }
+
+    .table-boxes td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: var(--font-weight-bold);
+    }
+
+    .table-boxes .action-cell {
+        text-align: left;
+    }
+}
+
+/* ========== Touch size on a phone ========== */
+
+/* On a phone, every button & field is at least as tall as the touch size, so a finger hits it. */
+@media (max-width: 767.98px) {
+    .btn,
+    .form-control,
+    .form-select {
+        min-height: var(--touch-size);
+    }
+
+    /* On a phone, a tick box is bigger. */
+    .form-check-input {
+        width: var(--check-size-phone);
+        height: var(--check-size-phone);
+    }
+
+    /* On a phone, a tick box & its label sit in one row as tall as the touch size, & the label is part of the hit area. */
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: var(--check-label-gap);
+        min-height: var(--touch-size);
+        padding-left: 0;
+    }
+
+    .form-check .form-check-input {
+        float: none;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .form-check .form-check-label {
+        flex-grow: 1;
+    }
 }
