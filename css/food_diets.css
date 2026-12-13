@@ -1,0 +1,6 @@
+/* ========== Foods: the list of diets in the Excluded By menu scrolls after a set height ========== */
+
+.excluded-menu-list {
+    max-height: 16rem;   /* About 8 diets show before the list scrolls. */
+    overflow-y: auto;
+}
