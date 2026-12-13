@@ -12,7 +12,12 @@ require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every n
 // $askPassword adds "Your Password" for a delete with a major impact. $passwordError is the server's message after a wrong password, and opens the popup again.
 function confirm_popup($id, $title, $text, $actionLabel, $kind, $formAction, $askPassword = false, $passwordError = "")
 {
-    $actionButton = '<input type="submit" name="confirm" value="' . esc_html($actionLabel) . '" class="btn ' . ($kind === "delete" ? "btn-danger" : "btn-primary") . '">';
+    // The action button: a delete has a red outline & a red bin before its word, solid red with a white bin under the mouse or keyboard focus, any other action is its word in the main color.
+    if ($kind === "delete") {
+        $actionButton = '<button type="submit" name="confirm" value="' . esc_html($actionLabel) . '" class="btn btn-outline-danger"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""> ' . esc_html($actionLabel) . '</button>';
+    } else {
+        $actionButton = '<button type="submit" name="confirm" value="' . esc_html($actionLabel) . '" class="btn btn-primary">' . esc_html($actionLabel) . '</button>';
+    }
 
     $html = '<div class="modal fade" id="' . esc_html($id) . '" tabindex="-1" aria-labelledby="' . esc_html($id) . '_title" aria-hidden="true">';
     $html .= '<div class="modal-dialog">';
@@ -25,11 +30,11 @@ function confirm_popup($id, $title, $text, $actionLabel, $kind, $formAction, $as
     if ($askPassword) {
         $fieldClass = $passwordError !== "" ? "form-control is-invalid" : "form-control";   // A wrong password gets the red edge.
         $html .= '<label for="' . esc_html($id) . '_password" class="form-label">Your Password *</label>';
-        $html .= '<input type="password" class="' . $fieldClass . '" id="' . esc_html($id) . '_password" name="password" required aria-describedby="' . esc_html($id) . '_hint">';
+        $html .= '<input type="password" class="' . $fieldClass . '" id="' . esc_html($id) . '_password" name="password" autocomplete="current-password" required aria-describedby="' . esc_html($id) . '_hint">';
         if ($passwordError !== "") {
-            $html .= '<div class="invalid-feedback">' . esc_html($passwordError) . '</div>';
+            $html .= '<div class="invalid-feedback">&#9888; ' . esc_html($passwordError) . '</div>';   // The warning sign before the message, as on every field.
         }
-        $html .= '<div id="' . esc_html($id) . '_hint" class="form-text">Please enter your password to confirm.</div>';
+        $html .= '<div id="' . esc_html($id) . '_hint" class="form-text">Please enter your password to confirm.</div>';   // The page's styles hide the hint while the message shows.
     }
 
     $html .= '</div>';
@@ -80,10 +85,10 @@ function popup_top($id, $title)
     return $html;
 }
 
-// On every popup, builds the button line: returns the left button, Cancel or Close in the middle, and the right button, each in its own place.
+// On every popup, builds the button line: returns the left button, Cancel or Close in the middle, and the right button, each in its own place (3 columns in the page's styles).
 function popup_buttons($leftButton, $closeLabel, $rightButton)
 {
-    $html = '<div class="modal-footer d-flex justify-content-between">';
+    $html = '<div class="modal-footer">';
     $html .= '<div>' . $leftButton . '</div>';
     $html .= '<div><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">' . esc_html($closeLabel) . '</button></div>';
     $html .= '<div>' . $rightButton . '</div>';
