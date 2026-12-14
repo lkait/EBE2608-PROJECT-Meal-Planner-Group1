@@ -24,8 +24,8 @@ $recipes = read_recipe_search($connect, $filters, $allDiets);   // The recipes t
 
 $tickedNames = ticked_diet_names($allDiets, $filters["diets"]);   // The ticked diets' names, to say what was checked.
 
-// The hint under the filters: what was checked when a diet is ticked, otherwise how to search.
-$hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames) : "Type part of a word, then Apply.";
+// The hint beside the count: what was checked when a diet is ticked, otherwise the wildcards of the typed filters.
+$hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames) : "* matches any letters, ? matches one letter.";
 
 show_header("../", "Search Recipes", "recipes", true, $account["is_admin"], $account["first_name"]);
 ?>
