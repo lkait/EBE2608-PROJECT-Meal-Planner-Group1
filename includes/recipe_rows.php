@@ -80,19 +80,34 @@ function show_row_message($message)
     }
 }
 
-// On call, prints a row's buttons: ↑ & ↓ on the left, Remove at the right end (W5). form_rows.js turns off the ones a row can't use.
-function show_row_buttons()
+// On call, returns the 6 dots of the drag part, in the button's own text color, which screen readers skip.
+function drag_icon()
+{
+    return '<svg class="drag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="6" cy="3.5" r="1.2"/><circle cx="10" cy="3.5" r="1.2"/><circle cx="6" cy="8" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="6" cy="12.5" r="1.2"/><circle cx="10" cy="12.5" r="1.2"/></svg>';
+}
+
+// On call, prints a row's move control at its left end (W6): ↑, the drag part that does nothing yet, & ↓, joined in one line. form_rows.js turns off the ↑ & ↓ a row can't use.
+function show_move_control()
 {
     ?>
-    <div class="col-12 d-flex gap-2">
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-row-action="up" aria-label="Move up">&uarr;</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-row-action="down" aria-label="Move down">&darr;</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm ms-auto" data-row-action="remove">Remove</button>
+    <div class="btn-group row-controls order-1" role="group" aria-label="Move row">
+        <button type="button" class="btn btn-outline-secondary touch-target fs-5" data-row-action="up" aria-label="Move Up" title="Move Up">&uarr;</button>
+        <!-- The drag part is for dragging later: greyed, no action, & out of the Tab order. -->
+        <span class="btn btn-outline-secondary touch-target drag-part" aria-disabled="true" title="Drag (coming later)"><?= drag_icon() ?></span>
+        <button type="button" class="btn btn-outline-secondary touch-target fs-5" data-row-action="down" aria-label="Move Down" title="Move Down">&darr;</button>
     </div>
     <?php
 }
 
-// On call with a row's number, its values, its messages, & the units, prints one ingredient row: food, quantity, unit, & state.
+// On call, prints a row's bin at its right end (W6): the bin of every delete button, off when only 1 row is left.
+function show_row_bin()
+{
+    ?>
+    <button type="button" class="btn btn-outline-danger touch-target row-controls order-2 order-md-3 ms-auto ms-md-0" data-row-action="remove" aria-label="Remove Row" title="Remove Row"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+    <?php
+}
+
+// On call with a row's number, its values, its messages, & the units, prints one ingredient row: quantity, unit, food, & state.
 function show_ingredient_row($number, $row, $messages, $units)
 {
     $foodMessage = $messages["food_name"] ?? "";
@@ -101,18 +116,11 @@ function show_ingredient_row($number, $row, $messages, $units)
     $stateMessage = $messages["state"] ?? "";
     ?>
     <!-- The line under the row sits on this wrapper, since a Bootstrap row reaches a little past the page's edges. -->
-    <div class="border-bottom pb-3 mb-3" data-row><div class="row g-2">
+    <div class="border-bottom pb-3 mb-3" data-row><div class="d-flex flex-wrap flex-md-nowrap gap-2">
+        <?php show_move_control(); ?>
 
-        <!-- The food: typed, then picked from the list under the field, which fills the hidden food id. -->
-        <div class="col-12 col-md-5">
-            <label for="food_name_<?= esc_html($number) ?>" class="form-label">Food *</label>
-            <div class="position-relative">
-                <input type="text" class="form-control<?= esc_html(invalid_class($foodMessage)) ?>" id="food_name_<?= esc_html($number) ?>" name="food_name[]" value="<?= esc_html($row["food_name"]) ?>" required data-name="food" autocomplete="off" data-food-search="food_search.php">
-                <?php show_row_message($foodMessage); ?>
-                <div class="list-group position-absolute w-100 z-3 shadow-sm overflow-auto" style="max-height: 16rem;" data-food-matches></div>
-            </div>
-            <input type="hidden" id="food_id_<?= esc_html($number) ?>" name="food_id[]" value="<?= esc_html($row["food_id"]) ?>">
-        </div>
+        <!-- The fields sit on the row's first line from a tablet up, & under the move control & the bin on a phone. -->
+        <div class="col-12 col-md order-3 order-md-2 px-1"><div class="row g-2">
 
         <!-- The quantity & its unit, side by side on a phone too, since both are short. -->
         <div class="col-6 col-md-2">
@@ -131,6 +139,17 @@ function show_ingredient_row($number, $row, $messages, $units)
             <?php show_row_message($unitMessage); ?>
         </div>
 
+        <!-- The food: typed, then picked from the list under the field, which fills the hidden food id. -->
+        <div class="col-12 col-md-5">
+            <label for="food_name_<?= esc_html($number) ?>" class="form-label">Food *</label>
+            <div class="position-relative">
+                <input type="text" class="form-control<?= esc_html(invalid_class($foodMessage)) ?>" id="food_name_<?= esc_html($number) ?>" name="food_name[]" value="<?= esc_html($row["food_name"]) ?>" required data-name="food" autocomplete="off" data-food-search="food_search.php">
+                <?php show_row_message($foodMessage); ?>
+                <div class="list-group position-absolute w-100 z-3 shadow-sm overflow-auto menu-scroll" data-food-matches></div>
+            </div>
+            <input type="hidden" id="food_id_<?= esc_html($number) ?>" name="food_id[]" value="<?= esc_html($row["food_id"]) ?>">
+        </div>
+
         <!-- The state, optional: how the food is used, like chopped. -->
         <div class="col-12 col-md-3">
             <label for="state_<?= esc_html($number) ?>" class="form-label">State</label>
@@ -138,7 +157,8 @@ function show_ingredient_row($number, $row, $messages, $units)
             <?php show_row_message($stateMessage); ?>
         </div>
 
-        <?php show_row_buttons(); ?>
+        </div></div>
+        <?php show_row_bin(); ?>
     </div></div>
     <?php
 }
@@ -148,13 +168,14 @@ function show_instruction_row($number, $instruction, $message)
 {
     ?>
     <!-- The line under the row sits on this wrapper, since a Bootstrap row reaches a little past the page's edges. -->
-    <div class="border-bottom pb-3 mb-3" data-row><div class="row g-2">
-        <div class="col-12">
+    <div class="border-bottom pb-3 mb-3" data-row><div class="d-flex flex-wrap flex-md-nowrap gap-2">
+        <?php show_move_control(); ?>
+        <div class="col-12 col-md order-3 order-md-2">
             <label for="instruction_<?= esc_html($number) ?>" class="form-label">Step <span data-row-number><?= esc_html($number) ?></span> *</label>
             <textarea class="form-control<?= esc_html(invalid_class($message)) ?>" id="instruction_<?= esc_html($number) ?>" name="instruction[]" rows="2" required maxlength="<?= esc_html(INSTRUCTION_MAX_LENGTH) ?>" data-name="instruction"><?= esc_html($instruction) ?></textarea>
             <?php show_row_message($message); ?>
         </div>
-        <?php show_row_buttons(); ?>
+        <?php show_row_bin(); ?>
     </div></div>
     <?php
 }
