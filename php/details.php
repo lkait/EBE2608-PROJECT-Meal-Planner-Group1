@@ -64,9 +64,11 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
     <div class="col-lg-6">
         <div class="d-flex justify-content-between align-items-start gap-2">
             <h1 class="mb-1"><?= esc_html($recipe["title"]) ?></h1>
-            <?php
-            // The Edit pencil for the recipe's creator & for admins belongs here: the Edit & delete step adds it. Nothing is built here.
-            ?>
+            <?php if (can_change_recipe($account, $recipe)): ?>   <!-- The recipe's creator & admins get the pencil, which opens Edit Recipe. -->
+                <a href="recipe_form.php?id=<?= esc_html($recipe["id"]) ?>" class="btn btn-outline-secondary touch-target flex-shrink-0" title="Edit Recipe" aria-label="Edit the recipe <?= esc_html($recipe["title"]) ?>">&#9998;</a>
+            <?php else: ?>   <!-- Everyone else gets an empty place of the pencil's size, so the title line looks the same. -->
+                <span class="btn btn-outline-secondary touch-target flex-shrink-0 invisible" aria-hidden="true">&#9998;</span>
+            <?php endif; ?>
         </div>
         <p id="creator" class="text-body-secondary"><?= esc_html($creator) ?></p>
 
