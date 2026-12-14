@@ -4,3 +4,29 @@
     max-height: 16rem;   /* About 8 diets show before the list scrolls. */
     overflow-y: auto;
 }
+
+/* ========== Foods on a phone: each food a card ========== */
+
+/* On a phone, a food's card has the pencil, the name, & the bin on its top line, then the category & the labels each on a full line, with no column titles. */
+@media (max-width: 991.98px) {
+    .food-list .table-boxes tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 0.75rem;
+        align-items: center;
+    }
+
+    .food-list .table-boxes td:nth-child(3),
+    .food-list .table-boxes td:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .food-list .table-boxes td:nth-child(5) {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .food-list .table-boxes td[data-label]::before {
+        content: none;
+    }
+}
