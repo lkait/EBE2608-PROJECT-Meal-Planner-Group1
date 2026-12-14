@@ -21,6 +21,24 @@ function read_unit_id($sent)
     return is_string($sent) && ctype_digit($sent) ? $sent : null;   // "abc", "-1", an empty id, & a list all give null.
 }
 
+// On call with the value sent as the search, reads it: Returns the text without spaces at both ends, cut to the name's most characters, or an empty text for every unit.
+function read_unit_search($sent)
+{
+    return is_string($sent) ? mb_substr(trim($sent), 0, UNIT_NAME_MAX_LENGTH) : "";   // A list sent as the search gives an empty text.
+}
+
+// On call with a search text, builds the address of the Units list: Returns "units.php" with the search, left out when empty.
+function units_list_address($search)
+{
+    return "units.php" . ($search === "" ? "" : "?search=" . rawurlencode($search));
+}
+
+// On call with a unit id & a search text, builds the address of the list with that unit's row in edit mode: Returns "units.php" with the search, the id, & the row's anchor.
+function unit_edit_address($id, $search)
+{
+    return "units.php?" . ($search === "" ? "" : "search=" . rawurlencode($search) . "&") . "edit=" . $id . "#unit" . $id;
+}
+
 /* ========== The checks ========== */
 
 // On call with a name read by read_unit_name(), checks it: Returns a message for an empty or too long name, or an empty text when the name is fine.
@@ -68,6 +86,23 @@ function check_unit_delete_password($connect, $accountId, $sent)
         return "Incorrect password.";
     }
     return "";
+}
+
+/* ========== A refused rename, kept for the row it goes back to ========== */
+
+// On call with the unit's id, the name sent, & the message, keeps them in the session: Units opens the row again with them, once.
+function keep_unit_row_problem($unitId, $name, $text)
+{
+    $_SESSION["unit_row_problem"] = ["id" => $unitId, "name" => $name, "text" => $text];
+}
+
+// On call, takes the refused rename kept by keep_unit_row_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
+function take_unit_row_problem()
+{
+    $problem = $_SESSION["unit_row_problem"] ?? null;   // The kept rename, or null when there is none.
+    unset($_SESSION["unit_row_problem"]);               // Removes the rename, so it shows once.
+
+    return is_array($problem) ? $problem : null;
 }
 
 /* ========== A problem with a delete, kept for the page it goes back to ========== */
