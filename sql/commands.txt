@@ -3394,3 +3394,64 @@ SELECT id, name, category FROM foods ORDER BY CAST(category AS CHAR), name;
 
 -- Reads the units whose name holds the typed text, A to Z, with the number of recipes that use each, for the Units list. The page turns a typed * into % and ? into _, and uses the typed text in place of this one.
 SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count FROM units LEFT JOIN ingredients ON ingredients.unit_id = units.id WHERE units.name LIKE '%cup%' GROUP BY units.id, units.name ORDER BY units.name;
+
+-- Reads the foods whose name holds the typed text, the names that start with it first, for the food lookup of an ingredient row. The page puts a | before each typed |, % and _, and uses the typed text in place of this one.
+SELECT id, name FROM foods WHERE name LIKE '%pea%' ESCAPE '|' ORDER BY name NOT LIKE 'pea%' ESCAPE '|', name;
+
+-- Reads the foods of the Foods list by category A to Z, then by name, with the number of recipes that use each and the number of diets whose only excluded food it is. The page uses the typed name, the chosen category, and the ticked diets (Any Diet) in place of these test values.
+SELECT foods.id, foods.name, foods.category, COUNT(DISTINCT ingredients.recipe_id) AS used_count, (SELECT COUNT(*) FROM foods_diets AS own WHERE own.food_id = foods.id AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets FROM foods LEFT JOIN ingredients ON ingredients.food_id = foods.id WHERE foods.name LIKE '%%' ESCAPE '|' AND foods.category = 'Nuts & seeds' AND EXISTS (SELECT 1 FROM foods_diets AS picked WHERE picked.food_id = foods.id AND picked.diet_id IN (8, 11)) GROUP BY foods.id, foods.name, foods.category ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- Reads the foods of the Foods list that every ticked diet excludes (Every Diet). The page uses the ticked diets' ids and their number in place of these.
+SELECT foods.id, foods.name, foods.category, COUNT(DISTINCT ingredients.recipe_id) AS used_count, (SELECT COUNT(*) FROM foods_diets AS own WHERE own.food_id = foods.id AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets FROM foods LEFT JOIN ingredients ON ingredients.food_id = foods.id WHERE foods.name LIKE '%%' ESCAPE '|' AND (SELECT COUNT(DISTINCT picked.diet_id) FROM foods_diets AS picked WHERE picked.food_id = foods.id AND picked.diet_id IN (8, 10)) = 2 GROUP BY foods.id, foods.name, foods.category ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- Reads the foods of the Foods list that no diet excludes (No Diets).
+SELECT foods.id, foods.name, foods.category, COUNT(DISTINCT ingredients.recipe_id) AS used_count, (SELECT COUNT(*) FROM foods_diets AS own WHERE own.food_id = foods.id AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets FROM foods LEFT JOIN ingredients ON ingredients.food_id = foods.id WHERE foods.name LIKE '%%' ESCAPE '|' AND NOT EXISTS (SELECT 1 FROM foods_diets AS any_row WHERE any_row.food_id = foods.id) GROUP BY foods.id, foods.name, foods.category ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- Reads one food by its id, with the same counts as the Foods list, for Edit Food and Delete Food. The page uses the food's id in place of this one.
+SELECT foods.id, foods.name, foods.category, COUNT(DISTINCT ingredients.recipe_id) AS used_count, (SELECT COUNT(*) FROM foods_diets AS own WHERE own.food_id = foods.id AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets FROM foods LEFT JOIN ingredients ON ingredients.food_id = foods.id WHERE foods.id = 500 GROUP BY foods.id, foods.name, foods.category;
+
+-- Reads the food a name points to, to refuse a name that another food has. The page uses the typed name in place of this one.
+SELECT id, name FROM foods WHERE name = 'Peanut';
+
+-- Reads the diets whose only excluded food is this food, A to Z, for the warning of Delete Food. The page uses the food's id in place of this one.
+SELECT diets.id, diets.name FROM foods_diets JOIN diets ON diets.id = foods_diets.diet_id WHERE foods_diets.food_id = 500 AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = foods_diets.diet_id) = 1 ORDER BY diets.name;
+
+-- Reads the ids of the diets that exclude a food, for the ticks of the food's diets. The page uses the food's id in place of this one.
+SELECT diet_id FROM foods_diets WHERE food_id = 500 ORDER BY diet_id;
+
+-- Saves a new food from the Foods page, then deletes this sample row, so the test data stays the same. The page uses the typed name and the chosen category.
+INSERT INTO foods (name, category) VALUES ('Sample food', 'Vegetables');
+DELETE FROM foods WHERE name = 'Sample food';
+
+-- Saves the new name and category of a food from the Foods page, then puts the old values back, so the test data stays the same. The page uses the typed name, the chosen category, and the food's id.
+UPDATE foods SET name = 'Tahini paste', category = 'Sauces & soups' WHERE id = 500;
+UPDATE foods SET name = 'Tahini', category = 'Nuts & seeds' WHERE id = 500;
+
+-- Deletes a food that no ingredient uses, as Delete Food does: puts a sample food in, then deletes it by its id, so the test data stays the same. The page uses the food's id.
+INSERT INTO foods (name, category) VALUES ('Sample food', 'Vegetables');
+DELETE FROM foods WHERE id = LAST_INSERT_ID();
+
+-- Replaces the diets that exclude a food with the ticked ones: takes out the food's rows, then puts the ticked diets in, here the same row, so the test data stays the same. The page uses the food's id and each ticked diet.
+DELETE FROM foods_diets WHERE food_id = 500;
+INSERT INTO foods_diets (diet_id, food_id) VALUES (11, 500);
+
+-- Saves a new diet with one excluded food from Edit Diet, then deletes the sample diet (its foods_diets row goes with it), so the test data stays the same. The page uses the typed name and description and each ticked food.
+INSERT INTO diets (name, description) VALUES ('Sample diet', NULL);
+INSERT INTO foods_diets (diet_id, food_id) VALUES (LAST_INSERT_ID(), 500);
+DELETE FROM diets WHERE name = 'Sample diet';
+
+-- Locks a diet's row before its change is saved, so another admin's delete waits for the save. The page uses the diet's id in place of this one.
+SELECT id FROM diets WHERE id = 11 FOR UPDATE;
+
+-- Saves the new name and description of a diet from Edit Diet on a sample diet, then deletes it, so the test data stays the same. The page uses the typed name and description and the diet's id.
+INSERT INTO diets (name, description) VALUES ('Sample diet', NULL);
+UPDATE diets SET name = 'Sample diet 2', description = 'A sample description.' WHERE id = LAST_INSERT_ID();
+DELETE FROM diets WHERE name = 'Sample diet 2';
+
+-- Replaces the foods a diet excludes with the ticked ones: takes out the diet's rows, then puts the ticked foods in, here the same 5 rows, so the test data stays the same. The page uses the diet's id and each ticked food.
+DELETE FROM foods_diets WHERE diet_id = 11;
+INSERT INTO foods_diets (diet_id, food_id) VALUES (11, 400), (11, 494), (11, 495), (11, 496), (11, 500);
+
+-- Deletes a diet from the Diets page, as Delete Diet does: puts a sample diet in, then deletes it by its id (its foods_diets rows go with it), so the test data stays the same. The page uses the diet's id.
+INSERT INTO diets (name, description) VALUES ('Sample diet', NULL);
+DELETE FROM diets WHERE id = LAST_INSERT_ID();
