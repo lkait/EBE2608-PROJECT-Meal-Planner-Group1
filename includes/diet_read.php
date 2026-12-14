@@ -78,8 +78,9 @@ function read_diet_food_ids($connect, $dietId)
 // On call with a connection, reads every food a diet can exclude: Returns rows with the id, name, & category, by category & then by name (the rows of the Edit Diet table).
 function read_diet_foods($connect)
 {
-    $result = mysqli_query($connect, "SELECT id, name, category FROM foods ORDER BY category, name");   // The foods (a query with no typed value).
-    return mysqli_fetch_all($result, MYSQLI_ASSOC);                                                     // The foods, as a list of rows.
+    // The foods by category A to Z, then by name: CAST sorts the category by its letters, not by its place in the column's list (a query with no typed value).
+    $result = mysqli_query($connect, "SELECT id, name, category FROM foods ORDER BY CAST(category AS CHAR), name");
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);   // The foods, as a list of rows.
 }
 
 // On call with the foods read by read_diet_foods() & the ids ticked, counts the foods by category: Returns a list by category name with the number of foods & the number ticked, in the order of the foods.

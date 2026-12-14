@@ -3388,3 +3388,6 @@ SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.ima
 
 -- Reads the diets each recipe fits, A to Z, for the diet labels of the Search Recipes list.
 SELECT recipes.id AS recipe_id, diets.name FROM recipes CROSS JOIN diets WHERE EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id) AND NOT EXISTS (SELECT 1 FROM ingredients JOIN foods_diets ON foods_diets.food_id = ingredients.food_id WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id) ORDER BY diets.name;
+
+-- Reads every food by category A to Z, then by name, for the food table of Edit Diet. CAST sorts the category by its letters, not by its place in the column's list.
+SELECT id, name, category FROM foods ORDER BY CAST(category AS CHAR), name;
