@@ -44,33 +44,19 @@ function food_select_sql()
             LEFT JOIN ingredients ON ingredients.food_id = foods.id";
 }
 
-// On call with a connection, a search text, & the filter read by read_food_filter(), counts the foods whose name holds the text & that the filter lists: Returns the number (every food for an empty text & no filter).
-function count_foods($connect, $search, $filter)
+// On call with a connection, a search text, & the filter read by read_food_filter(), reads every food the list shows: Returns rows with the id, name, category, recipe count, & diet count, by category A to Z, then by name.
+function read_foods($connect, $search, $filter)
 {
-    $holds = "%" . escape_like($search) . "%";   // A name that holds the text.
+    $holds = "%" . str_replace(["*", "?"], ["%", "_"], escape_like($search)) . "%";   // A name that holds the text, * standing for any letters & ? for one letter.
     $part = food_filter_sql($filter);            // The filter's SQL, its types, & its values.
 
-    $stmt = mysqli_prepare($connect, "SELECT COUNT(*) AS total FROM foods WHERE name LIKE ? ESCAPE '|'" . $part["sql"]);   // Prepares the query, with a placeholder (?) for the pattern & one for each filter value.
-    mysqli_stmt_bind_param($stmt, "s" . $part["types"], $holds, ...$part["values"]);                                     // Puts the pattern in as text & the filter values in as whole numbers.
-    mysqli_stmt_execute($stmt);                                                                                          // Runs the query.
-    $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));                                                            // The row with the count.
-    return (int) $row["total"];
-}
-
-// On call with a connection, a search text, the filter read by read_food_filter(), & the rows to skip & to read, reads one page of foods: Returns rows with the id, name, category, recipe count, & diet count, by name.
-function read_foods($connect, $search, $filter, $skip, $limit)
-{
-    $holds = "%" . escape_like($search) . "%";   // A name that holds the text.
-    $part = food_filter_sql($filter);            // The filter's SQL, its types, & its values.
-
-    // A food that no ingredient uses still comes back, with a count of 0 (LEFT JOIN).
+    // A food that no ingredient uses still comes back, with a count of 0 (LEFT JOIN). The category is a list of fixed words, so CAST sorts it by its letters, not by its place in the list.
     $sql = food_select_sql() . "
             WHERE foods.name LIKE ? ESCAPE '|'" . $part["sql"] . "
             GROUP BY foods.id, foods.name, foods.category
-            ORDER BY foods.name
-            LIMIT ? OFFSET ?";
-    $stmt = mysqli_prepare($connect, $sql);                                                       // Prepares the query, with placeholders (?) for the pattern, the filter values, the limit, & the skip.
-    mysqli_stmt_bind_param($stmt, "s" . $part["types"] . "ii", $holds, ...$part["values"], ...[$limit, $skip]);   // Puts the pattern in as text & the filter values, the limit, & the skip in as whole numbers.
+            ORDER BY CAST(foods.category AS CHAR), foods.name";
+    $stmt = mysqli_prepare($connect, $sql);                                    // Prepares the query, with placeholders (?) for the pattern & the filter values.
+    mysqli_stmt_bind_param($stmt, "s" . $part["types"], $holds, ...$part["values"]);   // Puts the pattern in as text & the filter values in as whole numbers.
     mysqli_stmt_execute($stmt);                                                                   // Runs the query.
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // The foods, as a list of rows.
 }
