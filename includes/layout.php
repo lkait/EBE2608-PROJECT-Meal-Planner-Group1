@@ -35,6 +35,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin, $fir
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">   <!-- Loads the site's font, Nunito, in its 3 weights. -->
     <link href="<?= $root ?>css/style.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="<?= $root ?>images/site/favicon.svg">   <!-- The site's icon in the browser tab. -->
 </head>
 <body class="d-flex flex-column min-vh-100">
 
