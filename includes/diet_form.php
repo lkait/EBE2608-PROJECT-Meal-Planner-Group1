@@ -20,7 +20,7 @@ function diet_foods_field($foods, $tickedIds, $error)
     $counts = count_diet_categories($foods, $tickedIds);   // The foods & the ticked foods of each category.
 
     $html = '<div class="mb-3">';
-    $html .= '<div class="d-flex justify-content-between flex-wrap gap-2">';
+    $html .= '<div class="d-flex flex-column flex-sm-row justify-content-between gap-sm-2">';   // On a phone the count sits under the title, on a wider screen at the line's right end.
     $html .= '<span class="form-label fw-semibold mb-0" id="foodsLabel">Foods It Excludes *</span>';
     $html .= '<span class="fw-semibold" data-diet-category-line aria-live="polite">' . esc_html(diet_total_text(count($tickedIds), count($foods))) . '</span>';
     $html .= '</div>';
@@ -48,7 +48,7 @@ function diet_foods_header($counts, $total, $ticked)
     }
 
     $html = '<thead><tr class="align-top">';
-    $html .= '<th scope="col"><label class="form-label d-block" for="dietCategory">Category</label>';
+    $html .= '<th scope="col" class="diet-category-column"><label class="form-label d-block" for="dietCategory">Category</label>';
     $html .= '<select class="form-select" id="dietCategory" data-diet-category>' . $categories . '</select></th>';
     $html .= '<th scope="col"><label class="form-label d-block" for="dietFood">Food</label>';
     $html .= '<input type="search" class="form-control" id="dietFood" placeholder="Food" data-diet-food autocomplete="off"></th>';
@@ -66,7 +66,7 @@ function diet_food_rows($foods, $tickedIds)
     foreach ($foods as $food) {
         $checked = in_array((int) $food["id"], $tickedIds, true) ? " checked" : "";   // Marks a food the diet excludes.
         $html .= '<tr data-diet-row data-category="' . esc_html($food["category"]) . '" data-name="' . esc_html(mb_strtolower($food["name"])) . '">';
-        $html .= '<td>' . esc_html($food["category"]) . '</td>';
+        $html .= '<td class="diet-category-column">' . esc_html($food["category"]) . '</td>';
         $html .= '<th scope="row" class="fw-semibold">' . esc_html($food["name"]) . '</th>';
         $html .= '<td class="diet-tick-column"><input type="checkbox" class="form-check-input" name="foods[]" value="' . esc_html($food["id"]) . '"' . $checked . ' aria-label="Excludes ' . esc_html($food["name"]) . '"></td>';
         $html .= '</tr>';
