@@ -3376,3 +3376,6 @@ INSERT INTO users (first_name, last_name, email, password, role, status) VALUES 
 UPDATE users SET role = 'admin' WHERE email = 'sample.person@example.com';
 UPDATE users SET status = 'blocked' WHERE email = 'sample.person@example.com';
 DELETE FROM users WHERE email = 'sample.person@example.com';
+
+-- Reads the diets a recipe fits, A to Z, for the Recipe page: a diet fits when the recipe has ingredients and none of them is a food the diet excludes. The page uses the recipe's id in place of this one.
+SELECT diets.name FROM diets WHERE EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = 9) AND NOT EXISTS (SELECT 1 FROM ingredients JOIN foods_diets ON foods_diets.food_id = ingredients.food_id WHERE ingredients.recipe_id = 9 AND foods_diets.diet_id = diets.id) ORDER BY diets.name;

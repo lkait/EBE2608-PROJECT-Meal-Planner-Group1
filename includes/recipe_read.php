@@ -148,7 +148,7 @@ function read_planned_meal_count($connect, $recipeId)
     return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["meals"];     // The count: a recipe is in a meal once only, so one row per meal.
 }
 
-// On call with a connection & a recipe id, reads the diets the recipe fits: Returns their names in the diets' table order.
+// On call with a connection & a recipe id, reads the diets the recipe fits: Returns their names A to Z.
 function read_recipe_diets($connect, $recipeId)
 {
     // A diet fits when the recipe has ingredients & none of their foods is one the diet excludes in foods_diets.
@@ -160,7 +160,7 @@ function read_recipe_diets($connect, $recipeId)
                 JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
                 WHERE ingredients.recipe_id = ? AND foods_diets.diet_id = diets.id
             )
-            ORDER BY diets.id";
+            ORDER BY diets.name";
     $stmt = mysqli_prepare($connect, $sql);                                  // Prepares the query, with 2 placeholders (?) for the recipe id.
     mysqli_stmt_bind_param($stmt, "ii", $recipeId, $recipeId);               // Puts the recipe id into both placeholders, as a whole number.
     mysqli_stmt_execute($stmt);                                              // Runs the query.
