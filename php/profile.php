@@ -1,5 +1,5 @@
 <?php
-/* ========== Profile: a person changes their first name, last name, & email, or deletes their account, & an Admin changes any user's details ========== */
+/* ========== Profile: a person changes their first name, last name, email, & password, or deletes their account, & an Admin changes any user's details ========== */
 
 require_once "../includes/db_connect.php";        // Opens the database connection.
 require_once "../includes/access_check.php";      // The access check: who is logged in, checked against the database.
@@ -8,6 +8,8 @@ require_once "../includes/form_field.php";        // Builds one form row: label,
 require_once "../includes/profile_checks.php";    // Picks the account to show, & checks the email for a change.
 require_once "../includes/profile_read.php";      // Reads the account's details.
 require_once "../includes/profile_save.php";      // Saves the account's new details.
+require_once "../includes/password_checks.php";   // Checks the current & the new password.
+require_once "../includes/password_save.php";     // Saves the new password's hash.
 require_once "../includes/user_checks.php";       // Checks the own account's delete & the password typed in its popup.
 require_once "../includes/user_save.php";         // Deletes the account.
 require_once "../includes/user_popups.php";       // Builds the popup of Delete Account.
@@ -59,6 +61,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
             exit;                                                                                    // Stops the page, so nothing below runs.
         }
         $errors["email"] = email_taken_message();
+    }
+}
+
+$passwordErrors = ["current_password" => "", "new_password" => "", "new_password_again" => ""];   // The message under each password field, or an empty text for none.
+
+// A password change comes only as a form (POST) on the own Profile, never for another account: checks the 3 values, & saves the new password when all are right.
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["change_password"]) && !$isAdminView) {
+    $currentPassword = read_password($_POST["current_password"] ?? "");          // The current password as typed.
+    $newPassword = read_password($_POST["new_password"] ?? "");                  // The new password as typed.
+    $newPasswordAgain = read_password($_POST["new_password_again"] ?? "");       // The new password typed again, as typed.
+
+    $passwordErrors["current_password"] = check_current_password($connect, $ownId, $currentPassword);
+    $passwordErrors["new_password"] = check_new_password($newPassword);
+    $passwordErrors["new_password_again"] = check_password_again($newPassword, $newPasswordAgain);
+
+    // Every value is right: saves the new password, & shows the page again with a message.
+    if (implode("", $passwordErrors) === "") {
+        update_password($connect, $ownId, $newPassword);
+        session_regenerate_id(true);   // Gives the logged-in user a new session id once the password changes.
+        $_SESSION["message"] = ["type" => "success", "text" => "✓ Your password is changed."];   // The message the page shows once.
+        header("Location: profile.php");                                                          // A reload sends nothing again.
+        exit;                                                                                     // Stops the page, so nothing below runs.
     }
 }
 
@@ -143,8 +167,29 @@ show_header("../", "Profile", $isAdminView ? "dashboard" : "profile", true, $acc
 
 <?php // The recipe list of this person goes here, with the one recipe list include. ?>
 
-<?php // Delete Account shows on the own Profile only, & the line above it with it. ?>
+<?php // The Change Password form & Delete Account show on the own Profile only, & the line above them with them. ?>
 <?php if (!$isAdminView): ?>
+    <hr class="my-4">
+
+    <div class="row">
+        <div class="col-lg-6">
+            <h2 class="h5">Change Password</h2>
+
+            <!-- Change Password: apart from the other details, with its own button. -->
+            <form method="POST" action="profile.php" class="needs-validation" novalidate>
+                <?= form_field("Current Password *", "current_password", "password", "", 'required maxlength="' . PASSWORD_MAX_LENGTH . '" data-name="current password" data-empty-message="Please enter your current password." autocomplete="current-password"', "", $passwordErrors["current_password"]) ?>
+                <?= form_field("New Password *", "new_password", "password", "", new_password_rules("new password") . ' autocomplete="new-password"', password_rule_message(), $passwordErrors["new_password"]) ?>
+                <?= form_field("Confirm New Password *", "new_password_again", "password", "", password_again_rules("new_password") . ' autocomplete="new-password"', "", $passwordErrors["new_password_again"]) ?>
+
+                <div class="row">
+                    <div class="col-12 col-md-4">
+                        <button type="submit" name="change_password" value="1" class="btn btn-primary w-100">Change Password</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <hr class="my-4">
 
     <!-- Delete Account: the bin at the far right, apart from every other button, opens the popup that asks for the own password. -->
