@@ -1,5 +1,5 @@
 <?php
-/* ========== Food checks: the text, name, category, id, & page sent, the delete's password, & the messages of a wrong name, a food in use, or a diet's only food ========== */
+/* ========== Food checks: the text, name, category, & id sent, the delete's password, & the messages of a wrong name, a food in use, or a diet's only food ========== */
 
 require_once __DIR__ . "/food_read.php";   // Reads the food a name points to, & the diets a delete would empty.
 require_once __DIR__ . "/unit_read.php";   // Reads the hash of the admin's password, which Units checks before a delete too.
@@ -8,10 +8,17 @@ require_once __DIR__ . "/unit_read.php";   // Reads the hash of the admin's pass
 
 const FOOD_NAME_MAX_LENGTH = 100;    // The most characters in a food's name, as the database column allows.
 const FOOD_LOOKUP_MIN_LETTERS = 2;   // The lookup answers from 2 typed letters on.
-const FOODS_PER_PAGE = 25;           // The most foods one page of the Foods list shows.
 
 // The 14 categories a food can be in, in the order of the list. The database holds the same 14 in its column.
 const FOOD_CATEGORIES = ["Vegetables", "Fruits", "Herbs & spices", "Grains & pasta", "Fish & seafood", "Meat", "Dairy & eggs", "Fats & oils", "Bread & baked goods", "Legumes", "Nuts & seeds", "Sauces & soups", "Sweets", "Drinks"];
+
+// Returns the 14 categories A to Z, as the Category filter & a row's Category menu list them.
+function food_categories_a_to_z()
+{
+    $categories = FOOD_CATEGORIES;
+    sort($categories);
+    return $categories;
+}
 
 /* ========== The values sent ========== */
 
@@ -33,15 +40,15 @@ function capitalize_food_name($name)
     return mb_strtoupper(mb_substr($name, 0, 1)) . mb_substr($name, 1);   // Only the first letter changes, so "Greek, thick" keeps its own letters.
 }
 
-// On call with the value sent as the name, reads it: Returns the name without spaces at both ends (also a no-break space or a tab) & with a capital first letter, or an empty text when it is not a text, so it reads as no name.
+// On call with the value sent as the name, reads it: Returns the name without spaces at both ends (also a no-break space or a tab) & with a capital first letter, or an empty text when it is not a text or not UTF-8, so it reads as no name.
 function read_food_name($sent)
 {
-    if (!is_string($sent)) {
-        return "";   // A list sent as the name (name[]=x) gives an empty text.
+    if (!is_string($sent) || !mb_check_encoding($sent, "UTF-8")) {
+        return "";   // A list sent as the name (name[]=x) or a text that is not UTF-8 gives an empty text.
     }
 
-    $trimmed = preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', "", $sent);   // Takes every kind of space off both ends, as the database's own check does for the plain ones.
-    return capitalize_food_name($trimmed ?? trim($sent));               // A text that is not UTF-8 gives null, so the plain trim is used.
+    $name = preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', "", $sent) ?? $sent;   // Takes every kind of space off both ends, as the database's own check does for the plain ones.
+    return capitalize_food_name($name);
 }
 
 // On call with the value sent as the category, reads it: Returns the text, or an empty text when it is not a text, so it reads as no category.
@@ -62,40 +69,31 @@ function read_food_search($sent)
     return is_string($sent) ? mb_substr(trim($sent), 0, FOOD_NAME_MAX_LENGTH) : "";   // A list sent as the search gives an empty text.
 }
 
-// On call with the value sent as the page number, reads it: Returns the number when it is a text of digits above 0, or 1 for anything else.
-function read_food_page($sent)
-{
-    if (!is_string($sent) || !ctype_digit($sent) || (int) $sent < 1) {
-        return 1;   // "abc", "0", "-1", an empty page, & a list all give the first page.
-    }
-    return (int) $sent;
-}
-
 /* ========== The page's address ========== */
 
-// On call with a search text, a page number, & the filter (none for no filter), builds the address of the Foods list: Returns "foods.php" with the search, the filter, & the page, left out when empty or 1.
-function foods_list_address($search, $page, $filter = FOOD_NO_FILTER)
+// On call with a search text & the filter (none for no filter), builds the address of the Foods list: Returns "foods.php" with the search & the filter, left out when empty.
+function foods_list_address($search, $filter = FOOD_NO_FILTER)
 {
-    $query = food_list_query($search, $page, $filter);   // The parts of the address that are not their default.
+    $query = food_list_query($search, $filter);   // The parts of the address that are not their default.
     return "foods.php" . ($query === "" ? "" : "?" . $query);
 }
 
-// On call with a food id, a search text, a page number, & the filter, builds the address a Delete popup sends to: Returns "food_delete.php" with the id, so the delete goes back to the same page of the list.
-function food_delete_address($id, $search, $page, $filter = FOOD_NO_FILTER)
+// On call with a food id, a search text, & the filter, builds the address a Delete popup sends to: Returns "food_delete.php" with the id, so the delete goes back to the same list.
+function food_delete_address($id, $search, $filter = FOOD_NO_FILTER)
 {
-    $query = food_list_query($search, $page, $filter);   // The parts of the address that are not their default.
+    $query = food_list_query($search, $filter);   // The parts of the address that are not their default.
     return "food_delete.php?id=" . $id . ($query === "" ? "" : "&" . $query);
 }
 
-// On call with a food id, a search text, a page number, & the filter, builds the address of the food's edit page: Returns "food_edit.php" with the id, so Save & Cancel go back to the same page of the list.
-function food_edit_address($id, $search, $page, $filter = FOOD_NO_FILTER)
+// On call with a food id, a search text, & the filter, builds the address of the list with that food's row in edit mode: Returns "foods.php" with the search, the filter, & the id, & the row's anchor, so the list scrolls to it.
+function food_edit_address($id, $search, $filter = FOOD_NO_FILTER)
 {
-    $query = food_list_query($search, $page, $filter);   // The parts of the address that are not their default.
-    return "food_edit.php?id=" . $id . ($query === "" ? "" : "&" . $query);
+    $query = food_list_query($search, $filter);   // The parts of the address that are not their default.
+    return "foods.php?" . ($query === "" ? "" : $query . "&") . "edit=" . $id . "#food" . $id;
 }
 
-// On call with a search text, a page number, & the filter, builds the part of an address after the "?": Returns the search, the filter, & the page as they are not their default, or an empty text.
-function food_list_query($search, $page, $filter)
+// On call with a search text & the filter, builds the part of an address after the "?": Returns the search & the filter as they are not their default, or an empty text.
+function food_list_query($search, $filter)
 {
     $parts = [];   // The values the address carries.
 
@@ -103,16 +101,7 @@ function food_list_query($search, $page, $filter)
         $parts["search"] = $search;
     }
     $parts = array_merge($parts, food_filter_query_parts($filter));   // The mode & the diets, or No Diets.
-    if ($page > 1) {
-        $parts["page"] = $page;
-    }
     return http_build_query($parts);
-}
-
-// On call with the number of foods found, returns the number of the last page: At least 1, so an empty list is still page 1.
-function food_last_page($total)
-{
-    return max(1, (int) ceil($total / FOODS_PER_PAGE));
 }
 
 /* ========== The checks ========== */
@@ -203,6 +192,23 @@ function food_password_error($problem, $foodId)
         return "";
     }
     return $problem["text"];
+}
+
+/* ========== A refused save, kept for the row it goes back to ========== */
+
+// On call with the food's id, the values sent (name, category, & diet ids), & the message, keeps them in the session: Foods opens the row again with them, once.
+function keep_food_row_problem($foodId, $name, $category, $dietIds, $text)
+{
+    $_SESSION["food_row_problem"] = ["id" => $foodId, "name" => $name, "category" => $category, "diets" => $dietIds ?? [], "text" => $text];
+}
+
+// On call, takes the refused save kept by keep_food_row_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
+function take_food_row_problem()
+{
+    $problem = $_SESSION["food_row_problem"] ?? null;   // The kept save, or null when there is none.
+    unset($_SESSION["food_row_problem"]);               // Removes the save, so it shows once.
+
+    return is_array($problem) ? $problem : null;
 }
 
 /* ========== The messages ========== */
