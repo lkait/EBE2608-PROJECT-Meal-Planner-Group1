@@ -1,6 +1,8 @@
 <?php
 /* ========== Recipe search: the search, the Creator & Serves filters, & the Diets filter ========== */
 
+require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+
 /* ========== The values sent in the address ========== */
 
 // On call with a value sent in the address, checks it: returns the text without spaces around it, or an empty text when none or no text was sent.
@@ -11,10 +13,10 @@ function read_filter_text($sent)
 
 /* ========== The diets ========== */
 
-// On call with a connection, reads every diet for the tick boxes: returns a list of rows with the id & name, in the diets' table order.
+// On call with a connection, reads every diet for the tick boxes: returns a list of rows with the id & name, A to Z.
 function read_diets($connect)
 {
-    $stmt = mysqli_prepare($connect, "SELECT id, name FROM diets ORDER BY id");   // Prepares the query.
+    $stmt = mysqli_prepare($connect, "SELECT id, name FROM diets ORDER BY name");   // Prepares the query.
     mysqli_stmt_execute($stmt);                                                   // Runs the query.
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);         // Every diet, as a list of rows.
 }
@@ -60,8 +62,8 @@ function read_recipe_search($connect, $filters, $allDiets)
         $serves = (int) $filters["serves"];
     }
 
-    $titlePattern = "%" . addcslashes($filters["search"], "\\%_") . "%";    // The word inside 2 wildcards, with a backslash before %, _, & \ so LIKE finds them as typed. An empty word finds every recipe.
-    $creatorPattern = "%" . addcslashes($filters["creator"], "\\%_") . "%"; // The creator's word the same way.
+    $titlePattern = like_pattern($filters["search"]);      // The typed word as a pattern: * any letters, ? one letter, % & _ as typed. An empty word finds every recipe.
+    $creatorPattern = like_pattern($filters["creator"]);   // The creator's word the same way.
     $dietIds = implode(",", $filters["diets"]);                              // The ticked ids as one text like "3,4", empty when none is ticked.
 
     // Every recipe that fits all filters, with its creator's name (empty once that user is deleted), the higher id first for 2 saved in the same second.
@@ -102,7 +104,7 @@ function read_recipe_search($connect, $filters, $allDiets)
     return $rows;
 }
 
-// On call with a connection, reads the diets each recipe fits: returns their names in the diets' table order, by recipe id.
+// On call with a connection, reads the diets each recipe fits: returns their names A to Z, by recipe id.
 function read_diet_names_by_recipe($connect)
 {
     // A diet fits when the recipe has ingredients & none of their foods is one the diet excludes in foods_diets.
@@ -115,7 +117,7 @@ function read_diet_names_by_recipe($connect)
                 JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
                 WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
             )
-            ORDER BY diets.id";
+            ORDER BY diets.name";
     $stmt = mysqli_prepare($connect, $sql);                                  // Prepares the query.
     mysqli_stmt_execute($stmt);                                              // Runs the query.
     $rows = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // One row for each recipe & a diet it fits.
