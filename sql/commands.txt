@@ -3391,3 +3391,6 @@ SELECT recipes.id AS recipe_id, diets.name FROM recipes CROSS JOIN diets WHERE E
 
 -- Reads every food by category A to Z, then by name, for the food table of Edit Diet. CAST sorts the category by its letters, not by its place in the column's list.
 SELECT id, name, category FROM foods ORDER BY CAST(category AS CHAR), name;
+
+-- Reads the units whose name holds the typed text, A to Z, with the number of recipes that use each, for the Units list. The page turns a typed * into % and ? into _, and uses the typed text in place of this one.
+SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count FROM units LEFT JOIN ingredients ON ingredients.unit_id = units.id WHERE units.name LIKE '%cup%' GROUP BY units.id, units.name ORDER BY units.name;

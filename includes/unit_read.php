@@ -1,16 +1,21 @@
 <?php
 /* ========== Unit read: the units the Units page shows, the unit a name or an id points to, & the password hash for a delete ========== */
 
-// On call with a connection, reads every unit with the number of recipes that use it: Returns rows with the id, the name, & the count, in the order of their names.
-function read_units($connect)
+require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+
+// On call with a connection & a search text (empty for every unit), reads the units whose name holds the text, with the number of recipes that use each: Returns rows with the id, the name, & the count, in the order of their names.
+function read_units($connect, $search)
 {
     // A unit that no ingredient uses still comes back, with a count of 0 (LEFT JOIN).
     $sql = "SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count
             FROM units
             LEFT JOIN ingredients ON ingredients.unit_id = units.id
+            WHERE units.name LIKE ?
             GROUP BY units.id, units.name
             ORDER BY units.name";
-    $stmt = mysqli_prepare($connect, $sql);                                 // Prepares the query, which has no placeholder.
+    $pattern = like_pattern($search);                                       // "%cup%", or "%%" (every unit) when nothing is typed.
+    $stmt = mysqli_prepare($connect, $sql);                                 // Prepares the query, with a placeholder (?) for the pattern.
+    mysqli_stmt_bind_param($stmt, "s", $pattern);                           // Puts the pattern into the placeholder, as text.
     mysqli_stmt_execute($stmt);                                             // Runs the query.
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // The units, as a list of rows.
 }
