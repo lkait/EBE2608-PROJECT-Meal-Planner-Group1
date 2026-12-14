@@ -20,6 +20,13 @@
     width: 10rem;
 }
 
+/* On a wide screen, the Category column is as wide as its longest choice, so the Food column gets the rest. */
+@media (min-width: 576px) {
+    .diet-category-column {
+        width: 14rem;
+    }
+}
+
 /* Save on the left, Cancel in the middle, & the bin on the right (rule 10.5). */
 .diet-save-line {
     display: grid;
@@ -36,6 +43,29 @@
     .diet-description {
         -webkit-line-clamp: 3;   /* A phone's box shows more of the description. */
         line-clamp: 3;
+    }
+}
+
+/* On a phone, a diet's card has the name & the bin on its top line, then the description on a full line, with no column titles. */
+@media (max-width: 991.98px) {
+    .diet-list .table-boxes tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 0.75rem;
+        align-items: center;
+    }
+
+    .diet-list .table-boxes td:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .diet-list .table-boxes td:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .diet-list .table-boxes td[data-label]::before {
+        content: none;
     }
 }
 
@@ -58,7 +88,7 @@
 
     .diet-foods tbody tr {
         display: grid;
-        grid-template-columns: 6.5rem 1fr 2.5rem;
+        grid-template-columns: 1fr 1fr 2.5rem;   /* Category & Food share the width, so a category name fits on fewer lines. */
         align-items: center;
     }
 
