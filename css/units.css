@@ -1,0 +1,30 @@
+/* ========== Units on a wide screen: the columns' widths ========== */
+
+/* The Edit column is as wide as ✓ & ✕, the Unit column about 31rem, & the bin's column takes the rest, so the bin sits at the right end. */
+@media (min-width: 992px) {
+    .unit-list .table-boxes th:first-child,
+    .unit-list .table-boxes td:first-child {
+        width: 7rem;
+    }
+
+    .unit-list .table-boxes th:nth-child(2),
+    .unit-list .table-boxes td:nth-child(2) {
+        width: 31rem;
+    }
+}
+
+/* ========== Units on a phone: each unit a card ========== */
+
+/* On a phone, a unit's card is one line: the pencil (or ✓ & ✕) on the left, the name, & the bin on the right, with no column titles. */
+@media (max-width: 991.98px) {
+    .unit-list .table-boxes tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 0.75rem;
+        align-items: center;
+    }
+
+    .unit-list .table-boxes td[data-label]::before {
+        content: none;
+    }
+}
