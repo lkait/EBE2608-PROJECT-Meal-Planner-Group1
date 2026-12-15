@@ -9,10 +9,13 @@ const UNIT_NAME_MAX_LENGTH = 30;   // The most characters in a unit's name, as t
 
 /* ========== The name & the id sent ========== */
 
-// On call with the value sent as the name, reads it: Returns the name without spaces at both ends, or an empty text when it is not a text, so it reads as no name.
+// On call with the value sent as the name, reads it: Returns the name without any kind of space at both ends (the no-break space too), or an empty text when it is not a UTF-8 text, so it reads as no name.
 function read_unit_name($sent)
 {
-    return is_string($sent) ? trim($sent) : "";   // A list sent as the name (name[]=x) gives an empty text.
+    if (!is_string($sent) || !mb_check_encoding($sent, "UTF-8")) {
+        return "";   // A list sent as the name (name[]=x) or a text that is not UTF-8 gives an empty text.
+    }
+    return preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', "", $sent) ?? $sent;   // Takes every kind of space off both ends, as Foods & Diets do.
 }
 
 // On call with the value sent as the unit id, reads it: Returns it when it is a text of digits, or null for anything else, so it reads as no unit.
