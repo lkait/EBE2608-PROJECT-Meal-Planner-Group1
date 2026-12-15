@@ -62,6 +62,17 @@ function load_units($connect)
     return $units;
 }
 
+// On a send of the recipe form, reads the ids of the foods that exist: Returns them as keys, so the check finds a sent id at once.
+function load_food_ids($connect)
+{
+    $result = mysqli_query($connect, "SELECT id FROM foods");
+    $foodIds = [];   // The ids of the foods, filled below.
+    while ($food = mysqli_fetch_assoc($result)) {
+        $foodIds[(int) $food["id"]] = true;
+    }
+    return $foodIds;
+}
+
 /* ========== Showing the rows ========== */
 
 // On call with a field's message, returns " is-invalid" for a field with a message, or an empty text, to add to the field's classes.

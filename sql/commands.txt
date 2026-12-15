@@ -3455,3 +3455,6 @@ INSERT INTO foods_diets (diet_id, food_id) VALUES (11, 400), (11, 494), (11, 495
 -- Deletes a diet from the Diets page, as Delete Diet does: puts a sample diet in, then deletes it by its id (its foods_diets rows go with it), so the test data stays the same. The page uses the diet's id.
 INSERT INTO diets (name, description) VALUES ('Sample diet', NULL);
 DELETE FROM diets WHERE id = LAST_INSERT_ID();
+
+-- Reads the ids of every food, so the recipe form refuses a food id that no food has.
+SELECT id FROM foods;
