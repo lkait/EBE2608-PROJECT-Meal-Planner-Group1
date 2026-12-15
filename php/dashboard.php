@@ -4,6 +4,7 @@
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
 require_once "../includes/layout.php";          // The header & footer of every page.
+require_once "../includes/table.php";           // Builds Apply & Clear for the filter row.
 require_once "../includes/admin_links.php";     // Builds the summary boxes.
 require_once "../includes/admin_counts.php";    // Reads the counts for the summary boxes.
 require_once "../includes/user_checks.php";     // Reads the filters & the ids, & checks the rules of a change & of a delete.
@@ -151,6 +152,9 @@ $counts = read_admin_counts($connect);       // The counts of the summary boxes.
 $roleChoices = ["" => "Role: All", "user" => "Role: User", "admin" => "Role: Admin"];                 // The Role filter's choices: value => label, which names the filter while closed.
 $statusChoices = ["" => "Status: All", "active" => "Status: Active", "blocked" => "Status: Blocked"];   // The Status filter's choices: value => label.
 
+$buttons = table_filter_buttons("user_filters", "dashboard.php");         // Clear (left) & Apply (right) of the wide filter row, the same on every table.
+$phoneButtons = table_filter_buttons("user_filters_phone", "dashboard.php");   // The same 2 buttons for the phone's form.
+
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.
 
 show_header("../", "Admin Panel", "dashboard", true, $account["is_admin"], $account["first_name"]);
@@ -158,15 +162,14 @@ show_header("../", "Admin Panel", "dashboard", true, $account["is_admin"], $acco
 echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users marked, & "+ Add User", which opens the Add User popup.
 ?>
 
-<!-- The wide view: one form (GET) around the whole table, sent when a filter changes or Enter is pressed in a filter. -->
-<form method="GET" action="dashboard.php" class="d-none d-md-block" data-filter-form>
+<!-- The wide view: one form (GET) around the whole table, sent when Apply is pressed or Enter is pressed in a filter. -->
+<form method="GET" action="dashboard.php" id="user_filters" class="d-none d-md-block">
     <!-- The message place: the hint for the filters, or the message after a change. -->
     <?php if ($message === null): ?>
-        <p class="text-body-secondary small mb-2">Type in a column's box to filter the list. * matches any letters, ? matches one letter.</p>
+        <p class="text-body-secondary small mb-2">Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.</p>
     <?php else: ?>
         <?php show_message($message); ?>
     <?php endif; ?>
-    <button type="submit" class="visually-hidden" tabindex="-1">Apply</button>   <!-- Lets Enter in a filter send the form. -->
 
     <table class="table align-middle">
         <!-- The filters are the header, each under its column's title: the header stays at the top while the rows scroll. -->
@@ -174,7 +177,10 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
             <tr class="align-top">
                 <th scope="col">
                     <label class="form-label small fw-bold mb-1" for="d_first_name">First Name</label>
-                    <input type="text" class="form-control" id="d_first_name" name="first_name" value="<?= esc_html($filters["first_name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="First Name">
+                    <div class="d-flex gap-2">
+                        <?= $buttons["clear"] ?>   <!-- Clear, at the left end of the filter row. -->
+                        <input type="text" class="form-control" id="d_first_name" name="first_name" value="<?= esc_html($filters["first_name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="First Name">
+                    </div>
                 </th>
                 <th scope="col">
                     <label class="form-label small fw-bold mb-1" for="d_last_name">Last Name</label>
@@ -200,7 +206,10 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
                         <?php endforeach; ?>
                     </select>
                 </th>
-                <th scope="col"><span class="visually-hidden">Delete</span></th>
+                <th scope="col" class="text-end">
+                    <span class="form-label small fw-bold mb-1 d-block invisible">Delete</span>
+                    <?= $buttons["apply"] ?>   <!-- Apply, at the right end of the filter row, above the bins. -->
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -237,7 +246,7 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
 </form>
 
 <!-- The phone view: the message, then one search box for the names & a Filters button that opens the other filters. -->
-<form method="GET" action="dashboard.php" class="d-md-none mb-3" data-filter-form>
+<form method="GET" action="dashboard.php" id="user_filters_phone" class="d-md-none mb-3">
     <?php show_message($message); ?>
     <div class="d-flex gap-2 mb-1">
         <input type="search" class="form-control" id="p_name" name="name" value="<?= esc_html($filters["name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Search Names" aria-label="Search Names">
@@ -267,8 +276,10 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
                 <?php endforeach; ?>
             </select>
         </div>
-        <button type="submit" class="btn btn-primary w-100 mb-2">Apply</button>
-        <a class="btn btn-outline-secondary w-100" href="dashboard.php">Clear</a>
+        <div class="d-flex gap-2">   <!-- Apply & Clear of the phone's filters. -->
+            <?= $phoneButtons["apply"] ?>
+            <?= $phoneButtons["clear"] ?>
+        </div>
     </div>
 </form>
 
@@ -333,7 +344,7 @@ echo add_user_popup($addValues, $addErrors, $addIsOpen);
 ?>
 
 <script src="../js/form_checks.js"></script>     <!-- Checks each Add User field in the browser & shows its message. -->
-<script src="../js/user_rows.js"></script>       <!-- Opens a row's popup when its Role menu or Blocked box changes, & sends the filters when one changes. -->
+<script src="../js/user_rows.js"></script>       <!-- Opens a row's popup when its Role menu or Blocked box changes. -->
 
 <?php
 show_footer();
