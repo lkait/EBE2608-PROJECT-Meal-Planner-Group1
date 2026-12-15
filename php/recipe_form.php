@@ -4,6 +4,7 @@
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
 require_once "../includes/layout.php";          // The header & footer of every page.
+require_once "../includes/popup.php";           // Builds the confirm popup of the Delete button.
 require_once "../includes/form_field.php";      // Builds one form row: label, field, server message, & hint.
 require_once "../includes/recipe_checks.php";   // The server checks of the recipe's values, & their limits.
 require_once "../includes/recipe_save.php";     // Saves the image & the whole recipe.
@@ -35,6 +36,14 @@ if ($isEdit) {
         header("Location: details.php?id=" . $recipe["id"]);
         exit;
     }
+}
+
+// Edit Recipe: the planned meals that hold the recipe, for the Delete popup's text, & the problem kept by a refused delete, which opens the popup again after a wrong password.
+$mealCount = 0;
+$passwordProblem = null;
+if ($isEdit) {
+    $mealCount = (int) read_planned_meal_count($connect, $recipe["id"]);   // How many planned meals hold the recipe.
+    $passwordProblem = take_recipe_delete_problem();                       // The kept problem, or null: taken once, so it shows once.
 }
 
 // The name shown as the recipe's creator: the logged-in account for a new recipe, the saved creator for Edit Recipe, or "Creator removed" once that account is deleted.
@@ -315,10 +324,17 @@ if ($isEdit) {
         <div class="col text-end">
             <?php if (!$isEdit) { ?>   <!-- Add Recipe has nothing to delete yet, so its bin is greyed. -->
                 <button type="button" class="btn btn-outline-danger" disabled aria-label="Delete Recipe"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+            <?php } else { ?>   <!-- Edit Recipe: the bin opens the Delete popup, for the author & for an admin. -->
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRecipe" title="Delete Recipe" aria-label="Delete the recipe <?= esc_html($recipe["title"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
             <?php } ?>
         </div>
     </div></div>
 </form>
+
+<!-- Edit Recipe: the Delete popup, outside the form since a form can't hold a form. It says how many planned meals hold the recipe & asks for the password. -->
+<?php if ($isEdit) {
+    echo confirm_popup("deleteRecipe", "Confirmation: Delete This Recipe?", recipe_delete_text($recipe, $mealCount), "Delete Recipe", "delete", "recipe_delete.php?id=" . $recipe["id"], true, recipe_problem_text($passwordProblem, "password"));
+} ?>
 
 <script src="../js/form_checks.js"></script>     <!-- Checks each field in the browser & shows its message. -->
 <script src="../js/image_preview.js"></script>   <!-- Shows the chosen image before saving, & empties the image field. -->
