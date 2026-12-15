@@ -118,7 +118,7 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin, $fir
     </nav>
 </header>
 
-<main class="container flex-grow-1 py-4">
+<main class="container flex-grow-1 page-main pb-4">
     <?php
     if ($messagePlace) {
         echo '<div class="message-place">';
