@@ -41,7 +41,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
             session_unset();                                                                     // Empties the session, so nobody stays logged in.
             session_destroy();                                                                   // Deletes the session, so the login ends for good.
             session_start();                                                                     // Opens an emptied session to carry the message.
-            $_SESSION["message"] = ["type" => "error", "text" => "This account is blocked."];    // The message Log In shows once.
+            $_SESSION["message"] = ["type" => "error", "text" => "⚠ This account is blocked."];  // The message Log In shows once.
             header("Location: " . $root . "php/login.php");                                      // Sends the browser to Log In.
             exit;                                                                                // Stops the page, so nothing below runs.
         }
@@ -61,7 +61,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
     if (!$isLoggedIn && $access !== "visitor") {
 
         // The message Log In shows once.
-        $_SESSION["message"] = ["type" => "error", "text" => "Please log in to see this page."];
+        $_SESSION["message"] = ["type" => "error", "text" => "⚠ Please log in to see this page."];
         header("Location: " . $root . "php/login.php");   // Sends the browser to Log In.
         exit;                                             // Stops the page, so nothing below runs.
     }
