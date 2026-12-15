@@ -15,7 +15,8 @@
     --color-text: #1F2937;           /* All normal text. 13.7:1 on the page. */
     --color-text-muted: #4B5563;     /* Hints under fields, the card's time & author. 7.1:1 on the page. */
     --color-field-border: #8A8378;   /* The edge of a form field. 3.8:1 on white (fields need 3:1). */
-    --color-line: #E5E0D8;           /* Lines between parts & card edges (decoration only). */
+    --color-line: #E5E0D8;           /* Lines between parts & card edges (decoration only), & the filter header of a list. */
+    --color-section: #F0EBE3;        /* The box that sets a section (like a recipe list) apart from the page: between the page & the line color. Text 11.9:1 & muted text 6.4:1 on it. */
     --color-error: #B91C1C;          /* Error messages, wrong fields, & Delete. 6.5:1 on white. */
     --color-error-hover: #991B1B;    /* Delete under the mouse. White text 8.3:1. */
 
@@ -38,10 +39,24 @@
     --font-size-small: 0.875rem;     /* Diet chips & the card's time & author. */
 
     /* Sizes */
+    --page-top-space: 1.5rem;        /* The space from the Navbar's bottom to a page's first line: the title or the admin boxes (24 px). */
+    --content-gap: 1rem;             /* The space from a page's first line to its content (16 px). */
     --radius: 0.5rem;                /* Corners of buttons, fields, cards, & popups. */
     --radius-pill: 1rem;             /* Corners of a diet chip. */
     --scroll-bar-width: 14px;        /* The wide scroll bar of every scrolling list. */
     --table-scroll-height: 32rem;    /* The height of a table's rows, which scroll under the fixed header. */
+    --table-short-height: 23.5rem;    /* The height of a short list's rows (header & about 4 rows), like Find Recipe on the Meal page, which scroll under the fixed header. */
+    --table-fill-min-height: 12rem;  /* The least height of a list's rows that reach down to the footer, so a short window still shows rows. */
+    --col-picture: 5rem;             /* The width of a recipe list's Picture column: the picture, 64px, & the cell's padding. */
+    --col-creator: 8.5rem;           /* The width of a recipe list's Creator column: it holds "Creator removed" on one line. */
+    --filter-gap: 0.5rem;            /* The one space between the controls of a recipe list's filter row (Clear, each filter, & Apply), also between its columns. */
+    --col-time: 7.85rem;             /* The width of a recipe list's Time column: its filter holds the longest text, "Max 15m", whole (text 67.6px, field padding & edges 50px, cell padding 8px). */
+    --col-serves: 3.95rem;           /* The width of a recipe list's Serves column: its filter holds "Any" or 3 digits whole (text 28.9px, field padding & edges 26px, cell padding 8px). */
+    --col-diets: 9rem;               /* The width of a recipe list's Diets column on a narrow wide screen: 8rem, plus half of the 2.05rem the Serves column gave up, & 0.025rem for the rounding. */
+    --col-foods: 10rem;              /* The width of a recipe list's Foods column on a narrow wide screen: 9rem, plus the other half. */
+    --col-diets-wide: 12rem;         /* The width of the Diets column from 1200px: 11rem, plus half of the room the Serves column gave up. */
+    --col-foods-wide: 14rem;         /* The width of the Foods column from 1200px: 13rem, plus the other half. */
+    --col-add: 5rem;                 /* The width of a recipe list's last column: Apply, or each row's "+ Add" or bin, 72px wide with the cell padding. */
     --field-border-width-error: 2px; /* A wrong field gets a thicker edge. */
     --card-image-ratio: 4 / 3;       /* Every recipe image has the same shape. */
     --mark-line-width: 3px;          /* The line under a marked Navbar button, & the bar of a message. */
@@ -53,7 +68,7 @@
     --check-size-phone: 1.5rem;      /* The width & height of a tick box on a phone, so it is easy to hit. */
     --touch-size: 44px;              /* The least width & height of a button that is hard to hit, like a row's move parts & bin (WCAG 2.2, 2.5.5). */
     --row-label-space: 2rem;         /* The height of a field's label & its gap, so a row's controls line up with its fields. */
-    --menu-scroll-height: 16rem;     /* The height at which a food menu under a field starts to scroll. */
+    --menu-scroll-height: 16rem;     /* The height at which a menu under a field or a button starts to scroll. */
 }
 
 /* ========== Bootstrap reads the site's variables ========== */
@@ -216,10 +231,14 @@ button:focus-visible,
     box-shadow: none;
 }
 
-/* A wrong field gets a thicker red edge, so the error does not rely on color alone. */
+/* A wrong field gets a thicker red edge, so the error does not rely on color alone. Its padding gives back the extra edge, so the field keeps its height & its text keeps its place. */
 .form-control.is-invalid,
 .form-select.is-invalid {
+    --extra-edge: calc(var(--field-border-width-error) - var(--bs-border-width));   /* The width the thicker edge adds. */
     border-width: var(--field-border-width-error);
+    padding-top: calc(0.375rem - var(--extra-edge));
+    padding-bottom: calc(0.375rem - var(--extra-edge));
+    padding-left: calc(0.75rem - var(--extra-edge));
 }
 
 /* A field's message is bold, so it stands out from the hints. */
@@ -244,6 +263,30 @@ button:focus-visible,
     --bs-navbar-active-color: var(--color-main-text);
     --bs-navbar-brand-color: var(--color-main-text);
     --bs-navbar-brand-hover-color: var(--color-main-text);
+}
+
+/* The Navbar stays at the top of the screen on every page while the page scrolls. Above the page's own sticky parts (1020) & below the popups (1050). */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+/* The page's main part starts the standard space under the Navbar. Its space at the bottom is Bootstrap's pb-4. */
+.page-main {
+    padding-top: var(--page-top-space);
+}
+
+/* A page's first line (the title, the admin boxes, or the line above a list) has the standard space under it, before the content. */
+.page-first-line {
+    margin-bottom: var(--content-gap);
+}
+
+/* The line above a recipe list on a wide screen: the title at the left, the hint centered, & the count at the right. */
+.title-line {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
 }
 
 /* Internal links have no underline. */
@@ -328,6 +371,55 @@ button:focus-visible,
     font-weight: var(--font-weight-bold);
 }
 
+/* A list row's or box's chips stay on one line: a name too long for its place is cut with "…" (its title shows it whole), & the "+ N" count always shows. */
+.chip-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.chip-list .diet-chip {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chip-list .chip-more {
+    flex-shrink: 0;
+}
+
+/* The "+ N" count is a button that opens the popup with every label: it looks like a chip & is underlined under the mouse. */
+.chip-more {
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+.chip-more:hover {
+    text-decoration: underline;
+}
+
+/* The labels in the popup wrap onto as many lines as they need. */
+.chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* On a phone, a label like "Diets:" & its chips share one line. */
+.chip-line {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.chip-line strong {
+    flex-shrink: 0;
+}
+
 /* ========== Recipe card ========== */
 
 .recipe-card {
@@ -408,7 +500,7 @@ button:focus-visible,
     display: inline;
 }
 
-/* A button as wide & as tall as the touch size, so it is easy to hit. */
+/* A button or link as wide & as tall as the touch size, so it is easy to hit. */
 .touch-target {
     min-width: var(--touch-size);
     min-height: var(--touch-size);
@@ -438,7 +530,7 @@ button:focus-visible,
     }
 }
 
-/* A food menu under a field scrolls after this height. */
+/* A menu under a field or a button scrolls after this height. */
 .menu-scroll {
     max-height: var(--menu-scroll-height);
 }
@@ -456,6 +548,11 @@ button:focus-visible,
     justify-self: end;
 }
 
+/* A popup's button words stay on one line, so a phone's narrow column never wraps "Delete Account" over 2 lines. */
+.modal-footer .btn {
+    white-space: nowrap;
+}
+
 /* ========== Tables ========== */
 
 /* On a wide screen, the table's rows scroll under the fixed header, & the list never scrolls sideways. A phone shows every box, & the page scrolls. */
@@ -465,6 +562,104 @@ button:focus-visible,
         overflow-x: hidden;
         overflow-y: auto;
     }
+
+    /* A short list, like Find Recipe on the Meal page, shows about 4 rows & then scrolls. */
+    .table-scroll.table-short {
+        max-height: var(--table-short-height);
+    }
+}
+
+/* On a wide screen, a recipe list's columns have fixed widths, so every filter is as wide as its column & never changes with the rows. Recipe Name takes the rest. */
+@media (min-width: 992px) {
+    .recipe-table {
+        table-layout: fixed;
+    }
+
+    .recipe-table .col-picture {
+        width: var(--col-picture);
+    }
+
+    .recipe-table .col-creator {
+        width: var(--col-creator);
+    }
+
+    .recipe-table .col-time {
+        width: var(--col-time);
+    }
+
+    .recipe-table .col-serves {
+        width: var(--col-serves);
+    }
+
+    .recipe-table .col-diets {
+        width: var(--col-diets);
+    }
+
+    .recipe-table .col-foods {
+        width: var(--col-foods);
+    }
+
+    .recipe-table .col-add {
+        width: var(--col-add);
+    }
+
+    /* Every cell has the same space at its sides, so the gap between two filters is the filter gap, like the gap between Clear & Recipe Name. */
+    .recipe-table > :not(caption) > * > * {
+        padding-left: calc(var(--filter-gap) / 2);
+        padding-right: calc(var(--filter-gap) / 2);
+    }
+
+    /* Recipe Name's filter starts with Clear, a filter gap away from the field. */
+    .recipe-table .filter-start {
+        display: flex;
+        gap: var(--filter-gap);
+    }
+
+    /* The last column holds Apply, above each row's "+ Add" or bin: all as wide as the column. */
+    .recipe-table .last-cell {
+        text-align: right;
+    }
+
+    .recipe-table .last-cell .btn,
+    .recipe-table .add-cell .btn {
+        width: 100%;
+    }
+
+    /* The Apply & Clear buttons of the filter row keep their width & stay on one line. */
+    .recipe-table thead .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 1200px) {
+    .recipe-table .col-diets {
+        width: var(--col-diets-wide);
+    }
+
+    .recipe-table .col-foods {
+        width: var(--col-foods-wide);
+    }
+}
+
+/* On a wide window at least 600px tall, a list marked table-fill has rows that reach down to the footer on any window height. The page keeps the window's height, & only the rows scroll. */
+@media (min-width: 992px) and (min-height: 600px) {
+    body:has(.table-fill) {
+        height: 100vh;
+    }
+
+    main:has(.table-fill),
+    main > :has(> .table-fill) {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .table-scroll.table-fill {
+        flex: 0 1 auto;
+        max-height: none;
+        min-height: var(--table-fill-min-height);
+    }
 }
 
 /* Keeps the header, the filters with their titles, in view while the rows scroll. */
@@ -473,6 +668,19 @@ button:focus-visible,
     top: 0;
     z-index: 1;
     background-color: var(--color-page);
+}
+
+/* The whole recipe list section on a wide screen (title line, filters, & rows) sits in one shaded box, so it is set apart from the page's other sections. */
+.list-box {
+    background-color: var(--color-section);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    padding: calc(var(--content-gap) / 2);
+}
+
+/* A recipe list's header, the titles with their filters, sits on a shaded band, as in the wireframe, so it is told apart from the rows. The sticky bin column of Admin Recipes takes the shade too. */
+.table-scroll .recipe-table thead th {
+    background-color: var(--color-line);
 }
 
 /* Every scrolling list has the same wide scroll bar: a light track & a darker thumb. */
@@ -551,6 +759,38 @@ button:focus-visible,
         min-height: var(--touch-size);
     }
 
+    /* On a phone, a button with only a short word or a sign (like a bin) is as wide as the touch size too. */
+    .btn {
+        min-width: var(--touch-size);
+    }
+
+    /* On a phone, the Navbar's name & menu button are as tall as the touch size, & the menu button as wide. */
+    .navbar-brand,
+    .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-size);
+    }
+
+    .navbar-toggler {
+        justify-content: center;
+        min-width: var(--touch-size);
+    }
+
+    /* On a phone, a link in a menu or a row of links is as tall as the touch size, with its words in the middle. */
+    .nav-link,
+    .navbar .nav-link.active {
+        display: flex;
+        align-items: center;
+        min-width: var(--touch-size);
+        min-height: var(--touch-size);
+    }
+
+    /* A plain link on a page, like a way back or a title, gets this class to be as tall as the touch size. */
+    .touch-link {
+        min-height: var(--touch-size);
+    }
+
     /* On a phone, a tick box is bigger. */
     .form-check-input {
         width: var(--check-size-phone);
@@ -574,5 +814,90 @@ button:focus-visible,
 
     .form-check .form-check-label {
         flex-grow: 1;
+    }
+}
+
+/* ========== Planner ========== */
+
+/* The week line has Today at its left end & the arrows with the dates centered, in 3 columns where the outer 2 are equally wide. */
+.planner-line {
+    display: grid;
+    grid-template-columns: minmax(4.4rem, 1fr) auto minmax(4.4rem, 1fr);    /* The outer columns are at least as wide as the Today button, so the dates stay centered. */
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* On a phone, the dates are a little smaller, so they fit in 2 lines between the arrows. */
+@media (max-width: 575.98px) {
+    .planner-line [data-week-line] {
+        font-size: 0.875rem;
+    }
+}
+
+/* The week line & the weekday header stay right under the Navbar while the weeks scroll under them. The script writes the Navbar's height (it grows when the phone menu opens), & the first value is the height of the closed Navbar without the script. */
+.planner-top {
+    position: sticky;
+    top: var(--planner-header-height, 3.7rem);
+    z-index: 10;
+    background-color: var(--bs-body-bg);
+    margin-top: calc(-1 * var(--page-top-space));    /* Takes back the page's own top space, so the space below comes from the padding & is the same while the part is fixed. */
+    padding-top: var(--page-top-space);              /* The standard space under the Navbar, as the Admin Panel's boxes have. */
+}
+
+/* The arrows of the week line are at least as wide & tall as the touch size. */
+.planner-arrow {
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+}
+
+/* The script adds weeks above & below the weeks & corrects the scroll position itself, so the browser's own correction is off on a page with weeks (it would follow the footer down). */
+html:has(.planner-weeks) {
+    overflow-anchor: none;
+}
+
+/* The meal's own slot in the Meal page's week has a thick mark in the text color, drawn inside its edge, so its text stays in the same place as in every other slot. */
+.meal-slot-own {
+    outline: var(--mark-line-width) solid var(--color-text);
+    outline-offset: calc(-1 * var(--mark-line-width));
+}
+
+/* The Meal page's week line is hidden on a phone, which keeps only the 2 slot fields. */
+.meal-week-line {
+    display: none;
+}
+
+/* On a wide screen, Today, the week's dates, & the slot's fields share one line, with equal space between the 3 groups. */
+@media (min-width: 992px) {
+    .meal-slot-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* The week line's wrapper & its grid give their parts to the line above, so Today & the dates become 2 of its 3 groups. */
+    .meal-week-line,
+    .meal-week-line .planner-line {
+        display: contents;
+    }
+
+    /* The week line's empty 3rd column is not needed here: the slot's fields take its place. */
+    .meal-week-line .planner-line > div:empty {
+        display: none;
+    }
+
+    /* "Move to:" names the fields on a wide screen, so their own labels are hidden there (each field keeps its name for screen readers). */
+    .meal-slot-fields .form-label {
+        display: none;
+    }
+
+    /* The fields' own space below is taken away, so all parts line up in the middle of the line (Bootstrap's mb-3 is !important, so this one must be too). */
+    .meal-slot-fields .mb-3 {
+        margin-bottom: 0 !important;
+    }
+
+    /* Each field is only as wide as its longest value: the full date, & "Breakfast" with its arrow. */
+    .meal-slot-fields .form-control,
+    .meal-slot-fields .form-select {
+        width: auto;
     }
 }
