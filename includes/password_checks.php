@@ -2,6 +2,7 @@
 /* ========== Password checks: the current password of a change ========== */
 
 require_once __DIR__ . "/account_checks.php";    // Loads the Sign Up checks, which check the new password.
+require_once __DIR__ . "/user_read.php";         // Loads read_password_hash(), which reads the saved hash.
 
 // On call with a connection, the logged-in account's id, & the current password typed, checks it against the saved hash: Returns a message for an empty or wrong password, or an empty text when it is right.
 function check_current_password($connect, $accountId, $typed)
@@ -10,14 +11,9 @@ function check_current_password($connect, $accountId, $typed)
         return "Please enter your current password.";
     }
 
-    $sql = "SELECT password FROM users WHERE id = ?";
-    $stmt = mysqli_prepare($connect, $sql);            // Prepares the query, with a placeholder (?) for the id.
-    mysqli_stmt_bind_param($stmt, "i", $accountId);    // Puts the id into the placeholder, as a whole number.
-    mysqli_stmt_execute($stmt);                        // Runs the query.
-    $result = mysqli_stmt_get_result($stmt);           // The rows the query found.
-    $row = mysqli_fetch_assoc($result);                // The account's row, holding the saved hash.
+    $hash = read_password_hash($connect, $accountId);   // The saved hash, or null when no account has the id.
 
-    if ($row === null || !password_verify($typed, $row["password"])) {
+    if ($hash === null || !password_verify($typed, $hash)) {
         return "Incorrect current password. Please try again.";
     }
     return "";
