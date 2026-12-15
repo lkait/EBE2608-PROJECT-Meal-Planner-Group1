@@ -76,6 +76,39 @@ function refused_popup($id, $title, $reason, $opensOnLoad = true)
     return $html;
 }
 
+/* ========== Labels popup ========== */
+
+// On every "+ N" label, builds the button that opens the labels popup: returns it with the count $hiddenCount & all $names, the $group ("Diets" or "Foods") & the $subject they belong to in its data attributes, & $extraClass for a screen size.
+function label_more_button($hiddenCount, $names, $group, $subject, $extraClass = "")
+{
+    $label = "Show All " . count($names) . " " . $group . " Of " . $subject;   // What a screen reader says for the button.
+    $classes = trim("diet-chip chip-more " . $extraClass);                      // The chip look, plus the classes for a screen size.
+    return '<button type="button" class="' . esc_html($classes) . '" data-bs-toggle="modal" data-bs-target="#labelsPopup" title="Show All ' . esc_html($group) . '" aria-label="' . esc_html($label) . '" data-group="' . esc_html($group) . '" data-subject="' . esc_html($subject) . '" data-labels="' . esc_html(json_encode($names)) . '">+ ' . esc_html($hiddenCount) . '</button>';
+}
+
+// On every page with "+ N" labels, returns the one popup that lists all labels of a group & the script that fills it from the button that opened it ($root is "" at the root & "../" in php/), or an empty text when the page has them already.
+function label_popup($root)
+{
+    static $written = false;   // True once the popup is on the page, so a page that asks twice still gets 1 popup.
+    if ($written) {
+        return "";
+    }
+    $written = true;
+
+    $html = '<div class="modal fade" id="labelsPopup" tabindex="-1" aria-labelledby="labelsPopup_title" aria-hidden="true">';
+    $html .= '<div class="modal-dialog modal-dialog-scrollable">';
+    $html .= '<div class="modal-content">';
+    $html .= popup_top("labelsPopup", "All Labels");
+    $html .= '<div class="modal-body"><p class="fw-semibold" data-labels-subject></p><div class="chip-wrap" data-labels-list></div></div>';
+    $html .= popup_buttons("", "Close", "");
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '<script src="' . esc_html($root) . 'js/label_popup.js" defer></script>   <!-- Fills the popup with the labels of the "+ N" button that opened it. -->';
+
+    return $html;
+}
+
 /* ========== Parts of every popup ========== */
 
 // On every popup, builds the top line: returns the title and the ✕, which closes the popup like Cancel.
@@ -102,7 +135,7 @@ function popup_buttons($leftButton, $closeLabel, $rightButton)
 }
 
 // Opens a popup as soon as the page has loaded: returns a short script, run after Bootstrap's script at the end of the page.
-// $focusId names a field inside the popup that gets the cursor once the popup is open, or "" for none. Both ids hold only letters & numbers, since they sit in the script's quotes.
+// $focusId names a field inside the popup that gets the cursor once the popup is open, or "" for none. Both ids hold only letters, numbers, & underscores, since they sit in the script's quotes.
 function popup_open_on_load($id, $focusId = "")
 {
     $focusScript = "";   // The step that moves the cursor into the field, or nothing.
