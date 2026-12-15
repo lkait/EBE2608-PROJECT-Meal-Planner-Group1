@@ -29,10 +29,11 @@ function confirm_popup($id, $title, $text, $actionLabel, $kind, $formAction, $as
     // The password field, for a delete with a major impact: it always comes back empty.
     if ($askPassword) {
         $fieldClass = $passwordError !== "" ? "form-control is-invalid" : "form-control";   // A wrong password gets the red edge.
+        $describedBy = $passwordError !== "" ? esc_html($id) . '_hint ' . esc_html($id) . '_password_error' : esc_html($id) . '_hint';   // Links the field to its hint & to its message, so a screen reader reads both.
         $html .= '<label for="' . esc_html($id) . '_password" class="form-label">Your Password *</label>';
-        $html .= '<input type="password" class="' . $fieldClass . '" id="' . esc_html($id) . '_password" name="password" autocomplete="current-password" required aria-describedby="' . esc_html($id) . '_hint">';
+        $html .= '<input type="password" class="' . $fieldClass . '" id="' . esc_html($id) . '_password" name="password" autocomplete="current-password" required aria-describedby="' . $describedBy . '">';
         if ($passwordError !== "") {
-            $html .= '<div class="invalid-feedback">&#9888; ' . esc_html($passwordError) . '</div>';   // The warning sign before the message, as on every field.
+            $html .= '<div id="' . esc_html($id) . '_password_error" class="invalid-feedback">&#9888; ' . esc_html($passwordError) . '</div>';   // The warning sign before the message, as on every field.
         }
         $html .= '<div id="' . esc_html($id) . '_hint" class="form-text">Please enter your password to confirm.</div>';   // The page's styles hide the hint while the message shows.
     }
@@ -45,9 +46,9 @@ function confirm_popup($id, $title, $text, $actionLabel, $kind, $formAction, $as
     $html .= '</div>';
     $html .= '</div>';
 
-    // After a wrong password, the page loads with the popup open again.
+    // After a wrong password, the page loads with the popup open again & the cursor in the password field.
     if ($passwordError !== "") {
-        $html .= popup_open_on_load($id);
+        $html .= popup_open_on_load($id, $id . "_password");
     }
 
     return $html;
@@ -101,7 +102,13 @@ function popup_buttons($leftButton, $closeLabel, $rightButton)
 }
 
 // Opens a popup as soon as the page has loaded: returns a short script, run after Bootstrap's script at the end of the page.
-function popup_open_on_load($id)
+// $focusId names a field inside the popup that gets the cursor once the popup is open, or "" for none. Both ids hold only letters & numbers, since they sit in the script's quotes.
+function popup_open_on_load($id, $focusId = "")
 {
-    return '<script>window.addEventListener("load", function () { new bootstrap.Modal(document.getElementById("' . esc_html($id) . '")).show(); });</script>';
+    $focusScript = "";   // The step that moves the cursor into the field, or nothing.
+    if ($focusId !== "") {
+        $focusScript = 'popup.addEventListener("shown.bs.modal", function () { document.getElementById("' . esc_html($focusId) . '").focus(); }); ';
+    }
+
+    return '<script>window.addEventListener("load", function () { var popup = document.getElementById("' . esc_html($id) . '"); ' . $focusScript . 'new bootstrap.Modal(popup).show(); });</script>';
 }
