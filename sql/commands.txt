@@ -3506,3 +3506,5 @@ INSERT INTO meals (id, user_id, meal_date, meal_time) VALUES (9001, 3, '2027-03-
 INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (9001, 9001, 2);
 DELETE FROM meals WHERE id IN (SELECT meal_id FROM meals_recipes WHERE recipe_id = 9001) AND id NOT IN (SELECT meal_id FROM meals_recipes WHERE recipe_id <> 9001);
 DELETE FROM recipes WHERE id = 9001;
+-- Reads a meal of a user by its id and locks its row until the change ends, before recipes join it, so the meal can't be deleted or moved meanwhile. The page uses the meal's id and the signed-in user's id in place of these.
+SELECT id FROM meals WHERE id = 144 AND user_id = 3 FOR UPDATE;
