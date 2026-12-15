@@ -107,7 +107,7 @@ if (isset($_POST["save"])) {
     if ($imageCheck !== "") {
         $messages["image"] = $imageCheck;
     }
-    $ingredientMessages = check_ingredient_rows($ingredients, $units);
+    $ingredientMessages = check_ingredient_rows($ingredients, $units, load_food_ids($connect));
     $instructionMessages = check_instruction_rows($instructions);
     $listMessages = check_row_counts(count($ingredients), count($instructions));
     $isAllRight = $messages === [] && $ingredientMessages === [] && $instructionMessages === [] && $listMessages === [];

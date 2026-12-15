@@ -154,15 +154,15 @@ function check_quantity($quantity)
     return "";
 }
 
-// On call with one ingredient row & the units, checks the row: Returns the message for each wrong field, by field name, or an empty list when the row is fine.
-function check_ingredient($ingredient, $units)
+// On call with one ingredient row, the units, & the ids of the foods that exist, checks the row: Returns the message for each wrong field, by field name, or an empty list when the row is fine.
+function check_ingredient($ingredient, $units, $foodIds)
 {
     $messages = [];
 
-    // The food: typed & picked from the list, which fills the hidden food id with a whole number.
+    // The food: typed & picked from the list, which fills the hidden food id with the id of a food that exists (a changed id or a food deleted meanwhile is refused).
     if ($ingredient["food_name"] === "") {
         $messages["food_name"] = "Please enter the food.";
-    } elseif (preg_match("/^[1-9]\d*$/", $ingredient["food_id"]) !== 1) {
+    } elseif (preg_match("/^[1-9]\d*$/", $ingredient["food_id"]) !== 1 || !isset($foodIds[(int) $ingredient["food_id"]])) {
         $messages["food_name"] = "Please pick a food from the list.";
     }
 
@@ -211,12 +211,12 @@ function check_row_counts($ingredientCount, $instructionCount)
     return $messages;
 }
 
-// On call with the ingredient rows & the units, checks every row: Returns each wrong row's messages, by the row's place, or an empty list when every row is fine.
-function check_ingredient_rows($ingredients, $units)
+// On call with the ingredient rows, the units, & the ids of the foods that exist, checks every row: Returns each wrong row's messages, by the row's place, or an empty list when every row is fine.
+function check_ingredient_rows($ingredients, $units, $foodIds)
 {
     $rowMessages = [];
     foreach ($ingredients as $index => $ingredient) {
-        $messages = check_ingredient($ingredient, $units);
+        $messages = check_ingredient($ingredient, $units, $foodIds);
         if ($messages !== []) {
             $rowMessages[$index] = $messages;
         }
