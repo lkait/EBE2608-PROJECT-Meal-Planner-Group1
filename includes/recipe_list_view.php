@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/escape.php";           // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/recipe_filters.php";   // Builds the Time & Foods filters.
 
 /* ========== Settings ========== */
 
@@ -77,24 +78,25 @@ function recipe_list_read_diet_ids($sent, $allDiets)
     return array_values(array_unique($ids));
 }
 
-// On every list, tells whether any filter is in use: returns true when a word, a serves number, or a diet is set.
+// On every list, tells whether any filter is in use: returns true when a word, a serves number, a diet, a time, or a food is set.
 function recipe_list_is_filtered($filters)
 {
-    return $filters["search"] !== "" || $filters["creator"] !== "" || $filters["serves"] !== "" || count($filters["diets"]) > 0;
+    return $filters["search"] !== "" || $filters["creator"] !== "" || $filters["serves"] !== "" || count($filters["diets"]) > 0
+        || $filters["time"] !== "" || count($filters["food_in"]) > 0 || count($filters["food_out"]) > 0;
 }
 
 /* ========== The filters: the top of the list ========== */
 
 // On the recipe page, builds everything above the rows: the phone's search & Filters button, the line with the count, hint, Apply & Clear, & the table's header, where each column's title sits above its filter.
-// $filters holds the values now in the address: "search", "creator", "serves" (texts), & "diets" (a list of ids). $allDiets lists every diet as ["id" => .., "name" => ..].
+// $filters holds the values now in the address: "search", "creator", "serves" (texts), "diets" (a list of ids), & the Time & Foods filters read by read_time_and_food_filters(). $allDiets & $allFoods list every diet & food as ["id" => .., "name" => ..].
 // $pageUrl is the page itself, like "recipes.php": the filters are sent to it in the address (GET), & Clear opens it with no filters.
-function recipe_list_header($pageUrl, $filters, $allDiets, $count, $hint)
+function recipe_list_header($pageUrl, $filters, $allDiets, $allFoods, $count, $hint)
 {
     $action = esc_html($pageUrl);                                                              // The page the filters are sent to, safe to print.
     $countText = $count . ($count === 1 ? " recipe." : " recipes.");                           // Like "58 recipes.".
     $dietCount = count($filters["diets"]);                                                     // How many diets are ticked.
     $dietTitle = $dietCount > 0 ? "Diets (" . $dietCount . ")" : "Diets";                      // The Diets button names how many are ticked.
-    $phoneOtherUsed = $filters["creator"] !== "" || $filters["serves"] !== "" || $dietCount > 0;   // True when a filter behind the Filters button is in use.
+    $phoneOtherUsed = recipe_list_is_filtered(array_merge($filters, ["search" => ""]));       // True when a filter behind the Filters button is in use.
 
     /* ---------- Phone: one search box & a Filters button ---------- */
 
@@ -113,6 +115,8 @@ function recipe_list_header($pageUrl, $filters, $allDiets, $count, $hint)
     $html .= '<input type="text" class="form-control" id="phone_serves" name="serves" value="' . esc_html($filters["serves"]) . '"></div>';
     $html .= '<p class="form-label mb-1">Diets</p>';
     $html .= recipe_list_diet_boxes($allDiets, $filters["diets"], "phone", "");
+    $html .= '<div class="mb-2 mt-2"><label for="phone_time" class="form-label">Time</label>' . time_filter_phone($filters["time"]) . '</div>';
+    $html .= '<p class="form-label mb-1">Foods</p>' . foods_filter_menu($filters, $allFoods, "", "phone");
     $html .= '<div class="d-flex justify-content-between mt-3">';
     $html .= '<button type="submit" class="btn btn-primary">Apply</button>';
     $html .= '<a class="btn btn-outline-secondary" href="' . $action . '">Clear</a>';
@@ -155,8 +159,8 @@ function recipe_list_header($pageUrl, $filters, $allDiets, $count, $hint)
     $html .= '<th scope="col"><label for="creator" class="form-label">Creator</label>';
     $html .= '<input type="text" class="form-control" id="creator" name="creator" form="recipe_filters" value="' . esc_html($filters["creator"]) . '"></th>';
 
-    // Time: no filter yet (a Should story), so the title stands alone.
-    $html .= '<th scope="col">Time</th>';
+    // Time: a field that opens the menu of Any Time & the 6 choices.
+    $html .= '<th scope="col"><span class="form-label d-block mb-2">Time</span>' . time_filter_menu($filters["time"], "recipe_filters", "wide") . '</th>';
 
     // Serves: the typed number.
     $html .= '<th scope="col"><label for="serves" class="form-label">Serves</label>';
@@ -169,8 +173,8 @@ function recipe_list_header($pageUrl, $filters, $allDiets, $count, $hint)
     $html .= '<div class="dropdown-menu p-3">' . recipe_list_diet_boxes($allDiets, $filters["diets"], "wide", "recipe_filters") . '</div>';
     $html .= '</div></th>';
 
-    // Foods: no filter yet (a Should story), so the title stands alone.
-    $html .= '<th scope="col">Foods</th>';
+    // Foods: a field that opens the menu of the foods to include & exclude.
+    $html .= '<th scope="col"><span class="form-label d-block mb-2">Foods</span>' . foods_filter_menu($filters, $allFoods, "recipe_filters", "wide") . '</th>';
 
     $html .= '</tr></thead>';
     $html .= '<tbody>';
