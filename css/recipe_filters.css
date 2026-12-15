@@ -1,0 +1,35 @@
+/* ========== Recipe filters: the look of the Time & Foods menus ========== */
+
+/* ========== The Time menu ========== */
+
+/* The chosen time is marked like a chosen menu line. */
+.btn-check:checked + .dropdown-item {
+    background-color: var(--color-main);
+    color: var(--color-main-text);
+}
+
+/* A time the keyboard has reached gets the outline of every control. */
+.btn-check:focus-visible + .dropdown-item {
+    outline: var(--focus-outline-width) solid var(--color-main);
+    outline-offset: calc(-1 * var(--focus-outline-width));
+}
+
+/* ========== The Foods menu ========== */
+
+/* The menu is at least as wide as the longest food name, "Vegetarian sausage (mycoprotein)", with its 2 boxes & padding, & wider when its Show line needs it. */
+.foods-menu {
+    min-width: 19.625rem;
+}
+
+/* The list of foods scrolls after the height of every menu. */
+.foods-menu-list {
+    max-height: var(--menu-scroll-height);
+    overflow-y: auto;
+}
+
+/* A crossed food's box shows a white cross on the Delete color, so it reads as "left out", not as a tick. */
+.exclude-box:checked {
+    background-color: var(--color-error);
+    border-color: var(--color-error);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='%23fff' stroke-width='2.5' stroke-linecap='round' d='M4 4l8 8M12 4l-8 8'/%3e%3c/svg%3e");
+}
