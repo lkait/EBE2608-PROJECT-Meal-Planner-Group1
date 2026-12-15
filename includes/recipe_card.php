@@ -24,10 +24,11 @@ function recipe_card($root, $recipe)
     $html .= '<p class="card-meta mb-2">' . esc_html($recipe["minutes"]) . ' min</p>';
 
     // Up to 2 diet chips, then "+ 3" for the other diets the recipe fits: no chips when it fits no diet.
-    $dietCount = count($recipe["diets"]);
+    $diets = $recipe["diets"] ?? [];   // The diet names, or none when the recipe has no list.
+    $dietCount = count($diets);
     if ($dietCount > 0) {
         $html .= '<p class="mb-2">';
-        foreach (array_slice($recipe["diets"], 0, 2) as $diet) {
+        foreach (array_slice($diets, 0, 2) as $diet) {
             $html .= '<span class="diet-chip">' . esc_html($diet) . '</span> ';
         }
         if ($dietCount > 2) {
@@ -37,8 +38,8 @@ function recipe_card($root, $recipe)
     }
 
     // The author as first name and last initial, like "By Aylin K.", or "Creator removed" once the account is deleted.
-    if ($recipe["first_name"] !== null) {
-        $author = "By " . $recipe["first_name"] . " " . mb_substr($recipe["last_name"], 0, 1) . ".";
+    if (($recipe["first_name"] ?? null) !== null) {
+        $author = "By " . $recipe["first_name"] . " " . mb_substr($recipe["last_name"] ?? "", 0, 1) . ".";
     } else {
         $author = "Creator removed";
     }
