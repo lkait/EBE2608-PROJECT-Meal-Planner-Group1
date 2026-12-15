@@ -1,5 +1,5 @@
 <?php
-/* ========== Delete Recipe: the action behind the Delete popup on the recipe page, which deletes the recipe only after Delete Recipe & the account's password ========== */
+/* ========== Delete Recipe: the action behind the Delete popups on Edit Recipe & Admin Recipes, which deletes the recipe only after Delete Recipe & the account's password ========== */
 
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
@@ -17,46 +17,54 @@ function go_back($page)
     exit;
 }
 
-// On call with a kind of problem, the text, & the recipe page's address, keeps the problem for the recipe page & goes back there: Nothing else runs.
-function go_back_with_problem($kind, $text, $recipePage)
+// On call with a kind of problem, the text, & the page that holds the popup, keeps the problem for that page & goes back there: Nothing else runs.
+function go_back_with_problem($kind, $text, $popupPage)
 {
     keep_recipe_delete_problem($kind, $text);
-    go_back($recipePage);
+    go_back($popupPage);
 }
 
 // The id comes in the address (?id=), so the popup's form, sent to the same address, keeps it.
 $recipe = read_recipe($connect, read_recipe_id($_GET["id"] ?? ""));   // The recipe with its author, or null for a wrong or deleted id.
 
+// An admin who deletes from Admin Recipes (?from=admin_recipes) goes back there: anyone else goes to Recipes.
+$fromAdminRecipes = $account["is_admin"] && ($_GET["from"] ?? "") === "admin_recipes";
+$listPage = $fromAdminRecipes ? "admin_recipes.php" : "recipes.php";   // Where a delete or a missing recipe leads.
+
 // Anything but the popup's form with Delete Recipe (a GET, or a POST without Delete Recipe) deletes nothing & goes back (rule 7.7).
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
-    go_back($recipe === null ? "recipes.php" : "details.php?id=" . $recipe["id"]);
+    go_back($recipe === null ? $listPage : "details.php?id=" . $recipe["id"]);
 }
 
-// A wrong or already deleted recipe: the reason is kept as the page message for Recipes, & nothing is deleted ("Not Found", 404).
+// A wrong or already deleted recipe: the reason is kept as the page message for the list, & nothing is deleted ("Not Found", 404).
 if ($recipe === null) {
     $_SESSION["message"] = ["type" => "error", "text" => "This recipe doesn't exist."];
-    go_back("recipes.php");
+    go_back($listPage);
 }
 
-$recipePage = "details.php?id=" . $recipe["id"];   // Where every other way back leads.
+$recipePage = "details.php?id=" . $recipe["id"];   // Where a refused delete leads: the recipe page.
 
-// Someone else's recipe, for a user who is not an admin: the reason is kept for the recipe page, & nothing is deleted ("Forbidden", 403).
+// Where a wrong password or a failed delete leads: the page that holds the popup, which opens it again.
+$popupPage = $fromAdminRecipes ? "admin_recipes.php?reopen=" . $recipe["id"] : "recipe_form.php?id=" . $recipe["id"];
+
+// Someone else's recipe, for a user who is not an admin: the reason is kept as the page message for the recipe page, & nothing is deleted ("Forbidden", 403).
 if (!can_change_recipe($account, $recipe)) {
-    go_back_with_problem("refused", "You can only delete your own recipes.", $recipePage);
+    $_SESSION["message"] = ["type" => "error", "text" => "You can only delete your own recipes."];
+    go_back($recipePage);
 }
 
-// A missing or wrong password: the message is kept for the recipe page, which opens the popup again, & nothing is deleted.
+// A missing or wrong password: the message is kept for the page that holds the popup, which opens it again, & nothing is deleted.
 $passwordProblem = check_recipe_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
-    go_back_with_problem("password", $passwordProblem, $recipePage);
+    go_back_with_problem("password", $passwordProblem, $popupPage);
 }
 
 // Delete Recipe was pressed (POST): deletes the recipe, then its image file, which can't be taken back, so it goes only after the database delete.
-// Goes to Recipes, or back to the recipe page when the delete fails.
+// Goes to the list, or back to the page that holds the popup when the delete fails.
 if (delete_recipe($connect, $recipe["id"])) {
     delete_image($recipe["image"]);
-    $_SESSION["message"] = ["type" => "success", "text" => "The recipe \"" . $recipe["title"] . "\" has been deleted."];
-    go_back("recipes.php");
+    $_SESSION["message"] = ["type" => "success", "text" => "✓ Recipe deleted."];
+    go_back($listPage);
 }
 $_SESSION["message"] = ["type" => "error", "text" => "The recipe could not be deleted. Please try again."];
-go_back($recipePage);
+go_back($popupPage);
