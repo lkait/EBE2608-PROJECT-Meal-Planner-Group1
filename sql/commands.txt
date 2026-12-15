@@ -3464,3 +3464,45 @@ DELETE FROM diets WHERE id = LAST_INSERT_ID();
 
 -- Reads the ids of every food, so the recipe form refuses a food id that no food has.
 SELECT id FROM foods;
+
+-- Reads one recipe by its id, with its creator's name (empty once that user is deleted), for Edit Recipe and Delete Recipe. The page uses the id from the address in place of this one.
+SELECT recipes.id, recipes.user_id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name FROM recipes LEFT JOIN users ON users.id = recipes.user_id WHERE recipes.id = 4;
+
+-- Reads the ingredient rows of a recipe for the Edit Recipe form, in the order they were saved, with the quantity without zeros at the end (400.000 as 400) and no state as an empty text. The page uses the recipe's id in place of this one.
+SELECT foods.name AS food_name, CAST(ingredients.food_id AS CHAR) AS food_id, TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM ingredients.quantity)) AS quantity, CAST(ingredients.unit_id AS CHAR) AS unit_id, IFNULL(ingredients.state, '') AS state FROM ingredients JOIN foods ON foods.id = ingredients.food_id WHERE ingredients.recipe_id = 4 ORDER BY ingredients.id;
+
+-- Reads the steps of a recipe by their number, for the Edit Recipe form. The page uses the recipe's id in place of this one.
+SELECT sort_order, description FROM instructions WHERE recipe_id = 4 ORDER BY sort_order;
+
+-- Counts the planned meals that hold a recipe, for the text of the Delete popup on Edit Recipe. The page uses the recipe's id in place of this one.
+SELECT COUNT(*) AS meals FROM meals_recipes WHERE recipe_id = 4;
+
+-- Counts the planned meals that hold each recipe, for the Delete popups of Admin Recipes (a recipe in no meal has no row).
+SELECT recipe_id, COUNT(*) AS meals FROM meals_recipes GROUP BY recipe_id;
+
+-- Reads every unit with its id, so the recipe form refuses a unit id that no unit has.
+SELECT id, name FROM units ORDER BY id;
+
+-- Saves a new recipe from Add Recipe with one ingredient row and one step, then deletes the sample recipe (its ingredient row and step go with it), so the test data stays the same. The page uses the signed-in user's id, the typed values, the new recipe's id, and each ingredient row and step.
+INSERT INTO recipes (user_id, title, servings, minutes, image) VALUES (3, 'Sample recipe', 2, 10, NULL);
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe'), 500, 1, 200, NULL);
+INSERT INTO instructions (recipe_id, sort_order, description) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe'), 1, 'Mix well.');
+DELETE FROM recipes WHERE title = 'Sample recipe';
+
+-- Saves the changes of Edit Recipe on a sample recipe: changes the recipe's row, takes out its old ingredient rows and steps, and puts the new ones in, then deletes the sample recipe, so the test data stays the same. The page uses the recipe's id and the typed values.
+INSERT INTO recipes (user_id, title, servings, minutes, image) VALUES (3, 'Sample recipe', 2, 10, NULL);
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe'), 500, 1, 200, NULL);
+INSERT INTO instructions (recipe_id, sort_order, description) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe'), 1, 'Mix well.');
+UPDATE recipes SET title = 'Sample recipe 2', servings = 4, minutes = 20, image = NULL WHERE title = 'Sample recipe';
+DELETE FROM ingredients WHERE recipe_id = (SELECT id FROM recipes WHERE title = 'Sample recipe 2');
+DELETE FROM instructions WHERE recipe_id = (SELECT id FROM recipes WHERE title = 'Sample recipe 2');
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe 2'), 500, 1, 300, 'chopped');
+INSERT INTO instructions (recipe_id, sort_order, description) VALUES ((SELECT id FROM recipes WHERE title = 'Sample recipe 2'), 1, 'Stir.');
+DELETE FROM recipes WHERE title = 'Sample recipe 2';
+
+-- Deletes a recipe as Delete Recipe does: puts a sample recipe in a sample meal, then deletes the meals left with no other recipe and the recipe itself (its ingredient rows, steps, and meal rows go with it), so the test data stays the same. The page uses the recipe's id.
+INSERT INTO recipes (id, user_id, title, servings, minutes, image) VALUES (9001, 3, 'Sample recipe', 2, 10, NULL);
+INSERT INTO meals (id, user_id, meal_date, meal_time) VALUES (9001, 3, '2027-03-02', 'Lunch');
+INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (9001, 9001, 2);
+DELETE FROM meals WHERE id IN (SELECT meal_id FROM meals_recipes WHERE recipe_id = 9001) AND id NOT IN (SELECT meal_id FROM meals_recipes WHERE recipe_id <> 9001);
+DELETE FROM recipes WHERE id = 9001;
