@@ -1,9 +1,5 @@
 <?php
-// On every Meal Plans load, makes a typed text ready for LIKE: returns the text with % around it, after taking away the power of % and _ inside it, so "50%" is searched as typed.
-function like_pattern($text)
-{
-    return "%" . addcslashes($text, "%_\\") . "%";
-}
+require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
 
 // On the Meal Plans page, reads the meal plans of one week that match the filters: returns one row per recipe of a meal, by date, then meal time, then recipe title.
 function read_meal_plans($connect, $filters)
