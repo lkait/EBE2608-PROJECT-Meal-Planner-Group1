@@ -22,7 +22,7 @@ function show_admin_links($current)
 
     ?>
     <!-- The link row (Users is the first box below, so it has no link here): wraps onto a 2nd line on a narrow screen. -->
-    <nav class="nav nav-underline flex-wrap gap-1 mb-3" aria-label="Admin pages">
+    <nav class="nav nav-underline flex-wrap gap-2 mb-3" aria-label="Admin pages">
     <?php foreach ($links as $key => $link): ?>
         <?php $isOpenPage = $key === $current; ?>   <!-- True for the link of the page that is open. -->
         <a class="nav-link<?= $isOpenPage ? " active" : "" ?>" href="<?= esc_html($link[1]) ?>"<?= $isOpenPage ? ' aria-current="page"' : "" ?>><?= esc_html($link[0]) ?></a>
@@ -38,9 +38,9 @@ function count_text($count, $singular, $plural)
 }
 
 // On every admin page, builds the summary boxes in 3 groups & the "+ Add" box: returns the boxes, each opening its view, with the open view's box marked.
-// $counts comes from read_admin_counts(). $openView is the key of the open view. $addPopupId names the popup the "+ Add" box opens, or "" for an empty box (Meal Plans).
+// $counts comes from read_admin_counts(). $openView is the key of the open view. $addPopupId names the popup the "+ Add" box opens, or "" for none. $addLink is the address it opens instead (Foods, Diets, Units), or "" for none. With neither, the box is empty (Meal Plans).
 // Phone: Users alone, then 2 boxes, then 3 boxes, then "+ Add" alone. Wide screen: one row, with a wider gap before each group & the "+ Add" box.
-function admin_boxes($counts, $openView, $addPopupId)
+function admin_boxes($counts, $openView, $addPopupId, $addLink = "")
 {
     // Each box: key => [title, main count, small line, page it opens, phone width (12 alone, 6 = 2 in a row, 4 = 3 in a row), true for the first box of a group].
     $boxes = [
@@ -75,8 +75,11 @@ function admin_boxes($counts, $openView, $addPopupId)
     }
 
     // The "+ Add" box: its text follows the open view, & it stays empty when the view has no Add.
+    // With $addLink, like "foods.php?add=1", the box opens that address; otherwise, with $addPopupId, it opens that popup.
     $html .= '<div class="col-12 col-lg ms-lg-3">';
-    if ($addTexts[$openView] !== "" && $addPopupId !== "") {
+    if ($addTexts[$openView] !== "" && $addLink !== "") {
+        $html .= '<a class="btn btn-primary w-100 h-100 fw-bold d-flex align-items-center justify-content-center" href="' . esc_html($addLink) . '">' . esc_html($addTexts[$openView]) . '</a>';
+    } elseif ($addTexts[$openView] !== "" && $addPopupId !== "") {
         $html .= '<button type="button" class="btn btn-primary w-100 h-100 fw-bold" data-bs-toggle="modal" data-bs-target="#' . esc_html($addPopupId) . '">' . esc_html($addTexts[$openView]) . '</button>';
     }
     $html .= '</div>';
