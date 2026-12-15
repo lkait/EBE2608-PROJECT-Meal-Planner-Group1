@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $_SESSION["message"] = ["type" => "error", "text" => $answer["text"]];   // Shown in the message place of this page load.
+    $_SESSION["message"] = ["type" => "error", "text" => $answer["text"]];   // Shown under the title on this page load.
     $errors = $answer["errors"];
     $description = $sentDescription ?? "";
     $tickedIds = $sentFoods ?? [];
@@ -51,18 +51,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $foods = read_diet_foods($connect);                   // Every food, with its category.
 $title = $diet === null ? "Add Diet" : "Edit Diet";   // The page's title & its heading.
+$message = take_message();                            // The message of a refused save, shown under the title only when there is one.
 
-show_header("../", $title, "dashboard", true, $account["is_admin"], $account["first_name"], true);
+show_header("../", $title, "dashboard", true, $account["is_admin"], $account["first_name"]);
 ?>
 <link href="../css/diets.css" rel="stylesheet">   <!-- The style of the foods table & the Save line. -->
 
-<div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2">
+<div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3">
     <a href="<?= esc_html(diets_list_address($filter)) ?>" class="fw-bold text-decoration-none">&larr; Diets</a>
     <h1 class="h3 m-0"><?= esc_html($title) ?></h1>
     <strong data-diet-total><?= esc_html(diet_total_text(count($tickedIds), count($foods))) ?></strong>
 </div>
 
-<form method="POST" action="<?= esc_html(diet_edit_address($diet === null ? null : $diet["id"], $filter)) ?>" class="mt-3" data-diet-form>
+<!-- The message of a refused save: shown only when there is one. -->
+<?php show_message($message); ?>
+
+<form method="POST" action="<?= esc_html(diet_edit_address($diet === null ? null : $diet["id"], $filter)) ?>" data-diet-form>
     <div class="row">
         <div class="col-lg-4">
             <?= form_field("Diet Name *", "name", "text", $name, 'required maxlength="' . DIET_NAME_MAX_LENGTH . '"', "Up to " . DIET_NAME_MAX_LENGTH . " characters.", $errors["name"] ?? "") ?>
