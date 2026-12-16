@@ -39,10 +39,10 @@ function admin_recipe_bin($recipe, $sizeClass = "")
     return $html;
 }
 
-// On the list's header, adds the bin column: takes the header that recipe_list_header() built & returns it with a last column, named for a screen reader only.
+// On the list's header, makes the bin column: takes the header that recipe_list_header() built & returns it with its last column (Apply's) marked as the bin column.
 function admin_recipe_header($headerHtml)
 {
-    return str_replace('</tr></thead>', '<th scope="col" class="bin-cell"><span class="visually-hidden">Delete</span></th></tr></thead>', $headerHtml);
+    return str_replace('<th scope="col" class="last-cell">', '<th scope="col" class="last-cell bin-cell">', $headerHtml);
 }
 
 // On Admin Recipes, builds the rows under the header & closes the table: returns the table rows for a wide screen & the boxes for a phone, or a grey box when there is no recipe.
@@ -51,7 +51,7 @@ function admin_recipe_rows($root, $recipes, $pageUrl, $filters)
 {
     // Nothing to show: the grey box says why, in place of rows.
     if (count($recipes) === 0) {
-        $html = '</tbody></table></div>';
+        $html = recipe_list_table_end();
         $html .= '<div class="bg-body-tertiary border rounded p-4 text-center">';
         if (recipe_list_is_filtered($filters)) {
             $html .= '<p class="fw-semibold">No recipe matches these filters.</p>';
@@ -73,12 +73,12 @@ function admin_recipe_rows($root, $recipes, $pageUrl, $filters)
         $html .= '<td class="text-nowrap">' . admin_recipe_creator($recipe) . '</td>';
         $html .= '<td class="text-nowrap">' . esc_html($recipe["minutes"]) . ' min</td>';
         $html .= '<td>' . esc_html($recipe["servings"]) . '</td>';
-        $html .= '<td class="text-nowrap">' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN) . '</td>';
-        $html .= '<td class="text-nowrap">' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN) . '</td>';
+        $html .= '<td class="text-nowrap">' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN, "Diets", $recipe["title"]) . '</td>';
+        $html .= '<td class="text-nowrap">' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN, "Foods", $recipe["title"]) . '</td>';
         $html .= '<td class="text-end bin-cell">' . admin_recipe_bin($recipe, "btn-sm") . '</td>';
         $html .= '</tr>';
     }
-    $html .= '</tbody></table></div>';
+    $html .= recipe_list_table_end();
 
     // One box for each recipe, for a phone (d-lg-none): the bin at the top right.
     $html .= '<div class="d-lg-none">';
@@ -95,13 +95,13 @@ function admin_recipe_rows($root, $recipes, $pageUrl, $filters)
         $html .= '</div>';
         $html .= '<div class="align-self-start">' . admin_recipe_bin($recipe) . '</div>';
         $html .= '</div>';
-        $html .= '<p class="mb-1"><strong>Diets:</strong> ' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN) . '</p>';
-        $html .= '<p class="mb-0"><strong>Foods:</strong> ' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN) . '</p>';
+        $html .= '<p class="mb-1"><strong>Diets:</strong> ' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN, "Diets", $recipe["title"]) . '</p>';
+        $html .= '<p class="mb-0"><strong>Foods:</strong> ' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN, "Foods", $recipe["title"]) . '</p>';
         $html .= '</div>';
     }
     $html .= '</div>';
 
-    return $html;
+    return $html . label_popup("../");   // The one popup that every "+ N" label of the page opens.
 }
 
 // On Admin Recipes, builds one delete popup for each recipe of the list: returns them as HTML, each asking for the admin's password & sending to the delete action.
