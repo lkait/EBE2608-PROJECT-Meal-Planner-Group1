@@ -1,11 +1,5 @@
 /* ========== Admin Recipes: the shared recipe list with a bin column, made a little tighter so all 8 columns fit a wide screen ========== */
 
-/* Less room at the sides of each cell, so the bin column fits without the list scrolling sideways. */
-.admin-recipes .table-scroll .table > :not(caption) > * > * {
-    padding-left: 0.2rem;
-    padding-right: 0.2rem;
-}
-
 /* A smaller picture in the wide list. */
 .admin-recipes .recipe-thumb {
     width: 3rem;
@@ -26,6 +20,6 @@
     .admin-recipes .bin-cell {
         position: sticky;
         right: 0;
-        background-color: var(--color-page);
+        background-color: var(--color-section);
     }
 }
