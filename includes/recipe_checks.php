@@ -12,6 +12,7 @@ const MINUTES_MIN = 1;                                          // The shortest 
 const MINUTES_MAX = 65535;                                      // The longest cooking time, in minutes, as the database column (SMALLINT UNSIGNED) allows.
 const IMAGE_MAX_MB = 2;                                         // The largest image, in megabytes.
 const BYTES_PER_MB = 1024 * 1024;                               // One megabyte, counted as PHP counts its upload limit.
+const IMAGE_MIN_BYTES = 12;                                     // The smallest file whose type PHP can read, since a shorter file has no header.
 const IMAGE_TYPES = [                                           // Each allowed image type, with the ending its saved file gets.
     "image/jpeg" => "jpg",
     "image/png" => "png",
@@ -124,6 +125,11 @@ function check_image($image)
     }
     if ($image["size"] > IMAGE_MAX_MB * BYTES_PER_MB) {
         return "Image can be up to " . IMAGE_MAX_MB . " MB.";
+    }
+
+    // A file under 12 bytes is too short to hold an image header, so it is refused before its type is read.
+    if ($image["size"] < IMAGE_MIN_BYTES) {
+        return "Please choose a JPG, PNG, or WebP image.";
     }
 
     // Reads the file's real type from its content, never from its name, which anyone can change.
