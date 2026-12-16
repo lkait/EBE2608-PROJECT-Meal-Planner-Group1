@@ -87,25 +87,6 @@ function food_untick_message($name, $dietNames)
 
 /* ========== The ticks shown ========== */
 
-// On call with the diets read by read_diets(), the ids ticked, & a text that starts each box's id, builds the diet ticks of a food form: Returns a fieldset with a checkbox for each diet, the ticked ones checked.
-function diet_ticks($diets, $tickedIds, $idStart)
-{
-    $html = '<fieldset class="mb-3">';
-    $html .= '<legend class="form-label fs-6">Diets That Exclude This Food</legend>';
-    $html .= '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3">';
-    foreach ($diets as $diet) {
-        $boxId = $idStart . $diet["id"];                                              // The box's id, so its label points to it.
-        $checked = in_array((int) $diet["id"], $tickedIds, true) ? " checked" : "";   // Marks a diet that excludes the food.
-        $html .= '<div class="col"><div class="form-check">';
-        $html .= '<input type="checkbox" class="form-check-input" id="' . esc_html($boxId) . '" name="diets[]" value="' . esc_html($diet["id"]) . '"' . $checked . '>';
-        $html .= '<label for="' . esc_html($boxId) . '" class="form-check-label">' . esc_html($diet["name"]) . '</label>';
-        $html .= '</div></div>';
-    }
-    $html .= '</div>';
-    $html .= '<div class="form-text">Tick each diet that excludes this food.</div>';
-    return $html . '</fieldset>';
-}
-
 // On call with the diets read by read_diets(), the ids ticked, & the id of the row's form, builds the Excluded By field of a food's edit row: Returns a field with the ticked names that opens the diet menu (Show Checked & Unchecked, a search that is not sent, & a box for each diet, with no Any or Every switch), each box sent with that form.
 function diet_menu($diets, $tickedIds, $formId)
 {
