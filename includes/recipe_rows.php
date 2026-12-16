@@ -183,7 +183,7 @@ function show_instruction_row($number, $instruction, $message)
         <?php show_move_control(); ?>
         <div class="col-12 col-md order-3 order-md-2">
             <label for="instruction_<?= esc_html($number) ?>" class="form-label">Step <span data-row-number><?= esc_html($number) ?></span> *</label>
-            <textarea class="form-control<?= esc_html(invalid_class($message)) ?>" id="instruction_<?= esc_html($number) ?>" name="instruction[]" rows="2" required maxlength="<?= esc_html(INSTRUCTION_MAX_LENGTH) ?>" data-name="instruction"><?= esc_html($instruction) ?></textarea>
+            <textarea class="form-control<?= esc_html(invalid_class($message)) ?>" id="instruction_<?= esc_html($number) ?>" name="instruction[]" rows="2" required maxlength="<?= esc_html(INSTRUCTION_MAX_LENGTH) ?>" data-name="instruction" data-max-message="A step can have up to <?= esc_html(number_format(INSTRUCTION_MAX_LENGTH)) ?> characters."><?= esc_html($instruction) ?></textarea>
             <?php show_row_message($message); ?>
         </div>
         <?php show_row_bin(); ?>
