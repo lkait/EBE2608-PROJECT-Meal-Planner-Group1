@@ -1,36 +1,4 @@
-/* ========== Food diets: folds the labels of a food, runs the Excluded By menu, & sends the filters ========== */
-
-/* ========== Labels ========== */
-
-// On call with whether the folded labels are showing & how many are folded, returns the button's words: "Show Less" when they show, else "+ N".
-function foldedLabelText(isOpen, hiddenCount) {
-  return isOpen ? "Show Less" : "+ " + hiddenCount;
-}
-
-// On call with one labels cell, folds its labels after the number in data-fold: Adds a button that shows the rest & folds them back.
-function foldLabels(cell) {
-  const extras = cell.querySelectorAll("[data-extra]");   // The labels after the first ones.
-  if (extras.length === 0) {
-    return;
-  }
-
-  const button = document.createElement("button");   // The "+ N" button.
-  button.type = "button";
-  button.className = "btn btn-sm btn-outline-secondary rounded-pill";
-  let isOpen = false;                                // True while the folded labels show.
-
-  function showState() {
-    extras.forEach(function (label) { label.hidden = !isOpen; });
-    button.textContent = foldedLabelText(isOpen, extras.length);
-  }
-
-  button.addEventListener("click", function () {
-    isOpen = !isOpen;
-    showState();
-  });
-  showState();
-  cell.appendChild(button);
-}
+/* ========== Food diets: runs the Excluded By menu & sends the filters ========== */
 
 /* ========== The Excluded By menu ========== */
 
@@ -112,9 +80,8 @@ function connectFilterForm(form) {
 
 /* ========== Start ========== */
 
-// On page load, connects every labels cell, every diet menu, & the filter form on the page, & scrolls a row in edit mode to the middle of the list, clear of the fixed header.
+// On page load, connects every diet menu & the filter form on the page, & scrolls a row in edit mode to the middle of the list, clear of the fixed header.
 document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll("[data-fold]").forEach(foldLabels);
   document.querySelectorAll("[data-excluded-menu]").forEach(connectExcludedMenu);
   document.querySelectorAll("[data-filter-form]").forEach(connectFilterForm);
   document.querySelectorAll("[data-edit-row]").forEach(function (row) { row.scrollIntoView({ block: "center" }); });
