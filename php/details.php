@@ -6,7 +6,8 @@ require_once "../includes/access_check.php";    // The access check: who is logg
 require_once "../includes/layout.php";          // The header & footer of every page.
 require_once "../includes/recipe_read.php";     // Reads the recipe, its ingredients, steps, & diets.
 require_once "../includes/recipe_checks.php";   // Checks the recipe id sent in the address.
-require_once "../includes/diet_labels.php";     // Builds the diet labels with their buttons.
+require_once "../includes/diet_labels.php";     // Builds the diet labels with their "+ N" button & loads the labels popup.
+require_once "../includes/add_to_planner.php";  // Builds the Add To Planner form.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
@@ -54,7 +55,7 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
 ?>
 
 <!-- The way back, with the page's name on the same line. -->
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center page-first-line">
     <a href="recipes.php" class="fw-semibold text-decoration-none">&larr; Search Recipes</a>
     <span class="fw-semibold">Recipe</span>
 </div>
@@ -78,9 +79,9 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
             <div id="minutes" class="fs-5 fw-bold"><?= esc_html($minutesText) ?></div>
         </div>
 
-        <!-- The diets every ingredient fits, folded to 1 line: no line when the recipe fits no diet or has no ingredients. -->
+        <!-- The diets every ingredient fits, the first ones & a "+ N" button for the rest: no line when the recipe fits no diet or has no ingredients. -->
         <?php if (count($dietNames) > 0): ?>
-            <?= diet_labels($dietNames) ?>
+            <?= diet_labels($dietNames, $recipe["title"]) ?>
             <p class="small text-body-secondary">Worked out from the foods of the ingredients. Information, not medical advice.</p>
         <?php endif; ?>
     </div>
@@ -132,11 +133,10 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
 </div>
 
 <section id="add-to-planner" class="mt-5">
-    <?php
-    // Add To Planner: the calendar slots & Adjust Servings belong here. The Week page & Add step fills this place. Nothing is built here.
-    ?>
+    <?php // Date, meal time, & servings on the next free slot: only logged-in users reach this page. ?>
+    <?= add_to_planner_form($connect, $recipe, $account) ?>
 </section>
 
-<script src="../js/diet_labels.js"></script>   <!-- Folds the diet labels, after the labels above. -->
+<?= label_popup("../") ?>   <!-- The popup that the "+ N" button opens. -->
 <?php
 show_footer();
