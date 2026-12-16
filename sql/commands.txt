@@ -3510,3 +3510,13 @@ DELETE FROM recipes WHERE id = 9001;
 SELECT id FROM meals WHERE id = 144 AND user_id = 3 FOR UPDATE;
 -- Reads the diets that exclude each food of the Foods list, A to Z, for the labels of the Excluded By column. The page uses the ids of the foods on the page in place of these.
 SELECT foods_diets.food_id, diets.name FROM foods_diets JOIN diets ON diets.id = foods_diets.diet_id WHERE foods_diets.food_id IN (31, 500, 501) ORDER BY diets.name;
+-- Gives 9 recipes their own picture in place of the default one, each file stored under a random name as an upload names it.
+UPDATE recipes SET image = '310a032f9d4586f9a230b80dcf8dc9db.jpg' WHERE id = 3 AND image = 'default.jpg';
+UPDATE recipes SET image = '2a1f1813c85deeb4507241c38bc9f301.jpg' WHERE id = 5 AND image = 'default.jpg';
+UPDATE recipes SET image = 'f69c412a6b9f75177bfee6589f7bb44d.jpg' WHERE id = 6 AND image = 'default.jpg';
+UPDATE recipes SET image = 'a53c067c9f77ceb561f1cd19468cedf1.jpg' WHERE id = 11 AND image = 'default.jpg';
+UPDATE recipes SET image = 'cd79b8898927df08a567f64d7b61e8d7.jpg' WHERE id = 12 AND image = 'default.jpg';
+UPDATE recipes SET image = '1d75e3ea8d22bb194a657872cbaef6be.jpg' WHERE id = 15 AND image = 'default.jpg';
+UPDATE recipes SET image = '431faaf84f22730193c628385aa71bf9.jpg' WHERE id = 16 AND image = 'default.jpg';
+UPDATE recipes SET image = '9eece0d6f2d8b42b290a05f8db76d55e.jpg' WHERE id = 19 AND image = 'default.jpg';
+UPDATE recipes SET image = '42c97506733f1cb90a41ebd58f04a7dd.jpg' WHERE id = 20 AND image = 'default.jpg';
