@@ -30,3 +30,12 @@
         content: none;
     }
 }
+
+/* ========== Foods: a row that a link jumps to ========== */
+
+/* On a wide screen, a row that a pencil, a refused add, or a refused save jumps to stops below the fixed header (about 5.5rem high), so the whole row shows. */
+@media (min-width: 992px) {
+    .food-list .table-boxes tbody tr[id] {
+        scroll-margin-top: 6rem;
+    }
+}
