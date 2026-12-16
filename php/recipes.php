@@ -33,7 +33,7 @@ show_header("../", "Search Recipes", "recipes", true, $account["is_admin"], $acc
 
 <!-- The filters above the list, then the rows or the note when nothing is found. -->
 <link href="../css/recipe_filters.css" rel="stylesheet">   <!-- The look of the Time & Foods menus. -->
-<?= recipe_list_header("recipes.php", $filters, $allDiets, $allFoods, count($recipes), $hint) ?>
+<?= recipe_list_header("recipes.php", $filters, $allDiets, $allFoods, count($recipes), $hint, [], "fill") ?>
 <?= recipe_list_rows("../", $recipes, "recipes.php", $filters) ?>
 <script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Time & Foods menus. -->
 
