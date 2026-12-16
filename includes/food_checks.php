@@ -63,6 +63,12 @@ function read_food_id($sent)
     return is_string($sent) && ctype_digit($sent) ? $sent : null;   // "abc", "-1", an empty id, & a list all give null.
 }
 
+// On call with the value sent as "add", reads it: Returns true only for the text "1" (the Add Food box's address), so any other value or a list reads as no add row.
+function read_food_add($sent)
+{
+    return $sent === "1";   // "abc", "0", an empty text, & a list (add[]=1) all give false.
+}
+
 // On call with the value sent as the search text, reads it: Returns the text without spaces at both ends & cut to the longest name, or an empty text for no text.
 function read_food_search($sent)
 {
@@ -90,6 +96,13 @@ function food_edit_address($id, $search, $filter = FOOD_NO_FILTER)
 {
     $query = food_list_query($search, $filter);   // The parts of the address that are not their default.
     return "foods.php?" . ($query === "" ? "" : $query . "&") . "edit=" . $id . "#food" . $id;
+}
+
+// On call with a search text & the filter, builds the address of the list with the empty Add row in edit mode: Returns "foods.php" with the search, the filter, & add=1, & the row's anchor, so a refused add comes back to its row.
+function food_add_address($search, $filter = FOOD_NO_FILTER)
+{
+    $query = food_list_query($search, $filter);   // The parts of the address that are not their default.
+    return "foods.php?" . ($query === "" ? "" : $query . "&") . "add=1#foodadd";
 }
 
 // On call with a search text & the filter, builds the part of an address after the "?": Returns the search & the filter as they are not their default, or an empty text.
@@ -194,9 +207,9 @@ function food_password_error($problem, $foodId)
     return $problem["text"];
 }
 
-/* ========== A refused save, kept for the row it goes back to ========== */
+/* ========== A refused add or save, kept for the row it goes back to ========== */
 
-// On call with the food's id, the values sent (name, category, & diet ids), & the message, keeps them in the session: Foods opens the row again with them, once.
+// On call with the food's id ("add" for the empty Add row), the values sent (name, category, & diet ids), & the message, keeps them in the session: Foods opens the row again with them, once.
 function keep_food_row_problem($foodId, $name, $category, $dietIds, $text)
 {
     $_SESSION["food_row_problem"] = ["id" => $foodId, "name" => $name, "category" => $category, "diets" => $dietIds ?? [], "text" => $text];
