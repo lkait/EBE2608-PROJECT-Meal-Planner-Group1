@@ -3508,3 +3508,5 @@ DELETE FROM meals WHERE id IN (SELECT meal_id FROM meals_recipes WHERE recipe_id
 DELETE FROM recipes WHERE id = 9001;
 -- Reads a meal of a user by its id and locks its row until the change ends, before recipes join it, so the meal can't be deleted or moved meanwhile. The page uses the meal's id and the signed-in user's id in place of these.
 SELECT id FROM meals WHERE id = 144 AND user_id = 3 FOR UPDATE;
+-- Reads the diets that exclude each food of the Foods list, A to Z, for the labels of the Excluded By column. The page uses the ids of the foods on the page in place of these.
+SELECT foods_diets.food_id, diets.name FROM foods_diets JOIN diets ON diets.id = foods_diets.diet_id WHERE foods_diets.food_id IN (31, 500, 501) ORDER BY diets.name;
