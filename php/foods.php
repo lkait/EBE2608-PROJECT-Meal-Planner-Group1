@@ -1,5 +1,5 @@
 <?php
-/* ========== Foods: the admin's list of the foods an ingredient can be, with a search, Add (with its diet ticks), Save, Edit, & Delete, which opens a popup ========== */
+/* ========== Foods: the admin's list of the foods an ingredient can be, with a search, Add (an empty row in edit mode, with its diet menu), Save, Edit, & Delete, which opens a popup ========== */
 
 require_once "../includes/db_connect.php";     // Opens the database connection.
 require_once "../includes/access_check.php";   // The access check: who is logged in, checked against the database.
@@ -7,12 +7,11 @@ require_once "../includes/layout.php";         // The header & footer of every p
 require_once "../includes/admin_links.php";    // Builds the summary boxes.
 require_once "../includes/admin_counts.php";   // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";          // Builds the confirm popup & the refused popup.
-require_once "../includes/form_field.php";     // Builds one form row: label, field, server message, & hint.
 require_once "../includes/table.php";          // Builds the start & the end of an admin list's table.
 require_once "../includes/food_read.php";      // Reads the foods with their counts, & the food an id points to.
 require_once "../includes/food_checks.php";    // Reads the values sent, & the address of the list.
 require_once "../includes/food_save.php";      // Adds & saves a food.
-require_once "../includes/food_diets.php";     // Reads the diet ticks sent & builds the diet ticks of the Add form.
+require_once "../includes/food_diets.php";     // Reads the diet ticks sent & builds the diet menu of a row in edit mode.
 require_once "../includes/food_filter.php";    // Reads the Excluded By filter & builds the filters of the list's header.
 require_once "../includes/food_labels.php";    // Reads the diets that exclude each food & builds their labels.
 
@@ -20,13 +19,16 @@ $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
 $search = read_food_search($_GET["search"] ?? "");   // The search text, or an empty text for every food.
-$diets = read_diets($connect);                       // The diets of the Add form's ticks & of the filter, by name.
+$diets = read_diets($connect);                       // The diets of the row's diet menu & of the filter, by name.
 $filter = read_food_filter($_GET, $diets);           // The Excluded By filter, or the filter of no diet set.
 
-// On call with a saved category, a label for screen readers, & the id of the food's form, builds the Category menu of a food's edit row: Returns a "select" that belongs to that form, with the 14 categories A to Z & the saved one chosen.
-function category_select($selected, $label, $formId)
+// On call with a saved category, a label for screen readers, the id of the food's form, & true for the Add row, builds the Category menu of a food's edit row: Returns a "select" that belongs to that form, with the 14 categories A to Z & the saved one chosen (the Add row starts on "Choose a Category", so a category is always chosen on purpose).
+function category_select($selected, $label, $formId, $isAddRow = false)
 {
     $html = '<select class="form-select" name="category" form="' . esc_html($formId) . '" required aria-label="' . esc_html($label) . '">';
+    if ($isAddRow) {
+        $html .= '<option value=""' . ($selected === "" ? " selected" : "") . '>Choose a Category</option>';   // The empty choice that the required menu refuses.
+    }
     foreach (food_categories_a_to_z() as $category) {
         $chosen = $category === $selected ? " selected" : "";   // Marks the saved category as the chosen one.
         $html .= '<option value="' . esc_html($category) . '"' . $chosen . '>' . esc_html($category) . '</option>';
@@ -42,7 +44,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $food = read_food($connect, read_food_id($_POST["id"] ?? ""));   // The food the id points to, or null for no id or a wrong id.
 
     if ($action === "add") {
-        $_SESSION["message"] = add_food($connect, $name, $category, read_diet_ids_sent($_POST["diets"] ?? null));
+        $dietIds = read_diet_ids_sent($_POST["diets"] ?? null);                    // The ticked diets, an empty list for none, or null for a wrong value.
+        $result = add_food($connect, $name, $category, $dietIds);                  // The message to show, with its type.
+
+        // A refused add goes back to the Add row, with the values sent & the message under the name.
+        if ($result["type"] !== "success") {
+            keep_food_row_problem("add", $name, $category, $dietIds, $result["text"]);
+            header("Location: " . food_add_address($search, $filter));
+            exit;
+        }
+        $_SESSION["message"] = $result;
     } elseif ($action === "save") {
         $dietIds = read_diet_ids_sent($_POST["diets"] ?? null);                        // The ticked diets, an empty list for none, or null for a wrong value.
         $result = save_food_with_diets($connect, $food, $name, $category, $dietIds);   // The message to show, with its type.
@@ -60,8 +71,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-$editId = read_food_id($_GET["edit"] ?? "");   // The id of the food whose row shows in edit mode, or null for none.
-$rowProblem = take_food_row_problem();         // The refused save that the row shows again, or null: shown once.
+$isAdding = read_food_add($_GET["add"] ?? null);                        // True when the empty Add row shows at the top of the list.
+
+// The id of the food whose row shows in edit mode, or null for none (the Add row is the only row in edit mode while it is open).
+$editId = $isAdding ? null : read_food_id($_GET["edit"] ?? "");
+$rowProblem = take_food_row_problem();                                  // The refused add or save that the row shows again, or null: shown once.
 
 $foods = read_foods($connect, $search, $filter);                                         // Every food the search & the filter find, with their counts, on one page.
 $dietNames = read_food_diet_names($connect, array_map("intval", array_column($foods, "id")));   // The names of the diets that exclude each food of the list.
@@ -69,31 +83,17 @@ $problem = take_food_delete_problem();                                          
 $counts = read_admin_counts($connect);                                                    // The counts of the summary boxes.
 $isFiltered = $search !== "" || $filter !== FOOD_NO_FILTER;                               // True when the search or the filter holds a value.
 
-$categoryChoices = ["" => "Choose a Category"];   // The Add form's list starts on no category, so a category is always chosen on purpose.
-foreach (FOOD_CATEGORIES as $category) {
-    $categoryChoices[$category] = $category;
-}
-
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.
 
 show_header("../", "Foods", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
-echo admin_boxes($counts, "foods", "");   // The summary boxes with Foods marked.
+echo admin_boxes($counts, "foods", "", "foods.php?add=1");   // The summary boxes with Foods marked: the "+ Add Food" box opens the Add row.
 ?>
 <link href="../css/food_diets.css" rel="stylesheet">   <!-- The style of the Excluded By menu's list. -->
 
 <?php if ($problem !== null && $problem["kind"] === "refused"): ?>
     <?= refused_popup("refusedFood", "Can't Delete This Food", $problem["text"]) ?>
 <?php endif; ?>
-
-<!-- The Add form: the name, the category, a tick for each diet that excludes the food, & its button, sent as a form (POST). -->
-<form method="POST" action="<?= esc_html(foods_list_address($search, $filter)) ?>" class="mb-4">
-    <input type="hidden" name="action" value="add">
-    <?= form_field("New Food", "name", "text", "", 'required maxlength="' . FOOD_NAME_MAX_LENGTH . '"', "", "") ?>
-    <?= form_field("Category", "category", "select", "", "required", "", "", $categoryChoices) ?>
-    <?= diet_ticks($diets, [], "addDiet") ?>
-    <button type="submit" class="btn btn-primary">+ Add Food</button>
-</form>
 
 <!-- The filters read the list only, so they are one GET form: its controls sit in the table's header, & a changed filter or Enter sends it. -->
 <form method="GET" action="foods.php" id="foodFilters" data-filter-form>
@@ -124,37 +124,47 @@ echo admin_boxes($counts, "foods", "");   // The summary boxes with Foods marked
     </div>
 </form>
 
-<!-- The foods: the filters are the header, each under its column's title. Each row has the pencil first, which opens the food for editing, then the name, the category, the diets that exclude the food, & Delete last. A phone shows each row as a card. -->
+<!-- The foods: the filters are the header, each under its column's title. Each row has the pencil first, which opens the food for editing, then the name, the category, the diets that exclude the food, & Delete last. The empty Add row, when open, comes first. A phone shows each row as a card. -->
 <div class="food-list">
-<?= table_start(["Edit", "Food", "Category", "Excluded By", ""], food_filter_header($filter, $diets, $search, "foodFilters")) ?>
-<?php foreach ($foods as $food): ?>
-    <?php if ((string) $food["id"] === $editId): ?>   <!-- The food whose pencil was pressed shows its edit row. -->
+<?= table_start(["Edit", "Food", "Category", "Excluded By", ""], food_filter_header($filter, $diets, $search, "foodFilters"), true) ?>
+<?php
+// The empty Add row, when open, comes before the foods.
+$rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]], $foods) : $foods;
+?>
+<?php foreach ($rows as $food): ?>
+    <?php $isAddRow = $food["id"] === null; ?>   <!-- True for the empty Add row. -->
+    <?php if ($isAddRow || (string) $food["id"] === $editId): ?>   <!-- The Add row, or the food whose pencil was pressed, shows its edit row. -->
         <?php
-        $formId = "saveFood" . $food["id"];                                                     // The id of the row's form, which every field of the row belongs to.
-        $isKept = $rowProblem !== null && (string) $rowProblem["id"] === (string) $food["id"];   // True when the row comes back from a refused save.
-        $rowName = $isKept ? $rowProblem["name"] : $food["name"];                                // The name the box shows: the one sent, or the saved one.
+        $rowKey = $isAddRow ? "add" : (string) $food["id"];                                      // The key of the row: "add" for the Add row, else the food's id.
+        $formId = $isAddRow ? "addFood" : "saveFood" . $food["id"];                              // The id of the row's form, which every field of the row belongs to.
+        $isKept = $rowProblem !== null && (string) $rowProblem["id"] === $rowKey;                // True when the row comes back from a refused add or save.
+        $rowName = $isKept ? $rowProblem["name"] : $food["name"];                                // The name the box shows: the one sent, or the saved one (empty for the Add row).
         $rowCategory = $isKept ? $rowProblem["category"] : $food["category"];                    // The category the menu shows.
-        $rowDiets = $isKept ? $rowProblem["diets"] : read_food_diet_ids($connect, $food["id"]);  // The diets ticked in the menu.
+
+        // The diets ticked in the menu: none for a new food.
+        $rowDiets = $isKept ? $rowProblem["diets"] : ($isAddRow ? [] : read_food_diet_ids($connect, $food["id"]));
         ?>
         <!-- The row in edit mode: ✓ saves & ✕ cancels in the Edit column, then the name, the Category menu, the diet menu, & the bin greyed. -->
-        <tr class="align-top" id="food<?= esc_html($food["id"]) ?>" data-edit-row>
+        <tr class="align-top" id="food<?= esc_html($rowKey) ?>" data-edit-row>
             <td class="text-nowrap">
                 <form method="POST" action="<?= esc_html(foods_list_address($search, $filter)) ?>" id="<?= esc_html($formId) ?>" class="d-flex gap-1">
-                    <input type="hidden" name="action" value="save">
-                    <input type="hidden" name="id" value="<?= esc_html($food["id"]) ?>">
-                    <button type="submit" class="btn btn-outline-success touch-target" title="Save" aria-label="Save the food <?= esc_html($food["name"]) ?>">&#10003;</button>
-                    <a href="<?= esc_html(foods_list_address($search, $filter)) ?>" class="btn btn-outline-danger touch-target" title="Cancel" aria-label="Cancel the changes">&#10005;</a>
+                    <input type="hidden" name="action" value="<?= $isAddRow ? "add" : "save" ?>">
+                    <?php if (!$isAddRow): ?>
+                        <input type="hidden" name="id" value="<?= esc_html($food["id"]) ?>">
+                    <?php endif; ?>
+                    <button type="submit" class="btn btn-outline-success touch-target" title="Save" aria-label="<?= $isAddRow ? "Save the new food" : "Save the food " . esc_html($food["name"]) ?>">&#10003;</button>
+                    <a href="<?= esc_html(foods_list_address($search, $filter)) ?>" class="btn btn-outline-danger touch-target" title="Cancel" aria-label="<?= $isAddRow ? "Cancel the new food" : "Cancel the changes" ?>">&#10005;</a>
                 </form>
             </td>
             <td data-label="Food">
-                <input type="text" class="form-control<?= $isKept ? " is-invalid" : "" ?>" name="name" value="<?= esc_html($rowName) ?>" required maxlength="<?= FOOD_NAME_MAX_LENGTH ?>" form="<?= esc_html($formId) ?>" aria-label="Name of the food" aria-describedby="<?= esc_html($formId) ?>Hint">
+                <input type="text" class="form-control<?= $isKept ? " is-invalid" : "" ?>"<?= $isAddRow ? " autofocus" : "" ?> name="name" value="<?= esc_html($rowName) ?>" required maxlength="<?= FOOD_NAME_MAX_LENGTH ?>" form="<?= esc_html($formId) ?>" aria-label="Name of the food" aria-describedby="<?= esc_html($formId) ?>Hint">
                 <?php if ($isKept): ?>
                     <div id="<?= esc_html($formId) ?>Hint" class="invalid-feedback d-block fw-bold">&#9888; <?= esc_html($rowProblem["text"]) ?></div>
                 <?php else: ?>
                     <div id="<?= esc_html($formId) ?>Hint" class="form-text">Up to <?= FOOD_NAME_MAX_LENGTH ?> characters.</div>
                 <?php endif; ?>
             </td>
-            <td data-label="Category"><?= category_select($rowCategory, "Category of the food", $formId) ?></td>
+            <td data-label="Category"><?= category_select($rowCategory, "Category of the food", $formId, $isAddRow) ?></td>
             <td data-label="Excluded By"><?= diet_menu($diets, $rowDiets, $formId) ?></td>
             <td class="text-end"><button type="button" class="btn btn-outline-danger" disabled aria-label="Delete Food"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button></td>
         </tr>
@@ -163,7 +173,7 @@ echo admin_boxes($counts, "foods", "");   // The summary boxes with Foods marked
         <td><a href="<?= esc_html(food_edit_address($food["id"], $search, $filter)) ?>" class="btn btn-outline-secondary touch-target" title="Edit Food" aria-label="Edit the food <?= esc_html($food["name"]) ?> and its diets">&#9998;</a></td>
         <td data-label="Food" class="fw-bold"><?= esc_html($food["name"]) ?></td>
         <td data-label="Category"><?= esc_html($food["category"]) ?></td>
-        <td data-label="Excluded By"><?= food_diet_labels($dietNames[(int) $food["id"]] ?? []) ?></td>
+        <td data-label="Excluded By"><?= food_diet_labels($dietNames[(int) $food["id"]] ?? [], $food["name"]) ?></td>
         <td class="text-end">
             <?php $deleteReason = check_food_deletable($connect, $food); ?>   <!-- The reason the food can't be deleted (a recipe uses it, or a diet has no other food), or an empty text. -->
             <button type="button" class="btn btn-outline-danger" title="Delete Food" aria-label="Delete <?= esc_html($food["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteFood<?= esc_html($food["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
@@ -186,7 +196,8 @@ echo admin_boxes($counts, "foods", "");   // The summary boxes with Foods marked
     <p class="text-body-secondary small mt-3"><?= $isFiltered ? esc_html(count($foods) . " of " . $counts["foods"] . " foods match") : esc_html($counts["foods"] . " foods") ?></p>
 <?php endif; ?>
 
-<script src="../js/food_diets.js" defer></script>   <!-- Folds the labels & runs the Excluded By menu. -->
+<?= label_popup("../") ?>   <!-- The popup that a "+ N" button opens. -->
+<script src="../js/food_diets.js" defer></script>   <!-- Runs the Excluded By menu. -->
 
 <?php
 show_footer();
