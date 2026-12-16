@@ -139,7 +139,7 @@ function getTextMessage(value, rules) {
       }
     }
     if (rules.maxlength !== "" && value.length > Number(rules.maxlength)) {
-      return `${capitalize(rules.name)} can have up to ${formatNumber(rules.maxlength)} characters.`;
+      return rules.maxMessage !== "" ? rules.maxMessage : `${capitalize(rules.name)} can have up to ${formatNumber(rules.maxlength)} characters.`;
     }
     if (rules.minlength !== "" && value.length < Number(rules.minlength)) {
       return rules.lengthMessage !== "" ? rules.lengthMessage : `Please enter at least ${formatNumber(rules.minlength)} characters.`;
@@ -230,6 +230,7 @@ function readRules(field) {
     matchName: matchField === null ? "" : getFieldName(matchField),
     emptyMessage: readAttribute(field, "data-empty-message"),     // The page's own message for an empty field, like the server's.
     lengthMessage: readAttribute(field, "data-length-message"),   // The page's own message for a text that is too short, like the password rule.
+    maxMessage: readAttribute(field, "data-max-message"),         // The page's own message for a text that is too long, like the step rule.
     matchMessage: readAttribute(field, "data-match-message")      // The page's own message for 2 fields that differ.
   };
 }
