@@ -3,13 +3,15 @@
 
 // The Time choices: the value sent in the address, the words in the menu, & the words of the closed field.
 const TIME_CHOICES = [
-    "15" => ["menu" => "Up To 15 Minutes", "closed" => "Max 15 Min"],
-    "30" => ["menu" => "Up To 30 Minutes", "closed" => "Max 30 Min"],
-    "45" => ["menu" => "Up To 45 Minutes", "closed" => "Max 45 Min"],
-    "60" => ["menu" => "Up To 1 Hour", "closed" => "Max 1 Hour"],
-    "120" => ["menu" => "Up To 2 Hours", "closed" => "Max 2 Hours"],
-    "over120" => ["menu" => "Over 2 Hours", "closed" => "Over 2 Hours"],
+    "15" => ["menu" => "Up To 15 Minutes", "closed" => "Max 15m"],
+    "30" => ["menu" => "Up To 30 Minutes", "closed" => "Max 30m"],
+    "45" => ["menu" => "Up To 45 Minutes", "closed" => "Max 45m"],
+    "60" => ["menu" => "Up To 1 Hour", "closed" => "Max 1h"],
+    "120" => ["menu" => "Up To 2 Hours", "closed" => "Max 2h"],
+    "over120" => ["menu" => "Over 2 Hours", "closed" => "Over 2h"],
 ];
+
+const TIME_ANY_WORD = "Any";   // The words of the closed Time field when no time is chosen.
 
 /* ========== The values sent in the address ========== */
 
@@ -49,10 +51,10 @@ function read_time_and_food_filters($sent, $allFoods)
 
 /* ========== The closed fields ========== */
 
-// On call with the time choice, words the closed Time field: Returns "Time: Any", or the choice's short words like "Max 30 Min".
+// On call with the time choice, words the closed Time field: Returns "Any", or the choice's short words like "Max 30m" (no "Time": the title above the field says it).
 function time_filter_label($choice)
 {
-    return $choice === "" ? "Time: Any" : TIME_CHOICES[$choice]["closed"];
+    return $choice === "" ? TIME_ANY_WORD : TIME_CHOICES[$choice]["closed"];
 }
 
 // On call with the included & excluded food ids, words the closed Foods field: Returns "Foods" when none is set, else the counts like "2 In, 1 Out".
@@ -76,7 +78,7 @@ function time_filter_menu($choice, $formId, $idStart)
     $html = '<div class="dropdown" data-time-dropdown>';
     $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-expanded="false" aria-label="Filter by time" data-time-label>' . esc_html(time_filter_label($choice)) . '</button>';
     $html .= '<div class="dropdown-menu" data-time-menu>';
-    $html .= time_filter_item("", "Any Time", "Time: Any", $choice, $formId, $idStart);
+    $html .= time_filter_item("", "Any Time", TIME_ANY_WORD, $choice, $formId, $idStart);
     foreach (TIME_CHOICES as $value => $words) {
         $html .= time_filter_item((string) $value, $words["menu"], $words["closed"], $choice, $formId, $idStart);
     }
