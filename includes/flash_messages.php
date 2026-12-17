@@ -1,5 +1,5 @@
 <?php
-/* ========== Flash messages: a message or a refused action's problem, kept in the session for the next page load & shown once ========== */
+/* ========== Flash messages: a message or a refused action's problem, kept in the session for the next page load & shown once, & the way back to the page that shows it ========== */
 
 /* ========== The page message ========== */
 
@@ -34,4 +34,20 @@ function take_flash($key)
     unset($_SESSION[$key]);              // Removes the values, so they show once.
 
     return is_array($values) ? $values : null;
+}
+
+/* ========== Going back ========== */
+
+// On call with the page to go back to, goes there: Nothing else runs.
+function go_back($page)
+{
+    header("Location: " . $page);
+    exit;
+}
+
+// On call with a session key, the values of a refused action, & the page to go back to, keeps the values for that page & goes back there: Nothing else runs.
+function go_back_with_problem($key, $values, $page)
+{
+    keep_flash($key, $values);
+    go_back($page);
 }

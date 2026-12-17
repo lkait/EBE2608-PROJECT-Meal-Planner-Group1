@@ -14,14 +14,6 @@ $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log I
 
 $search = read_unit_search($_GET["search"] ?? "");   // The search text of the list the popup came from, so the delete goes back to it.
 
-// On call with a kind of problem, a unit's id (or null), the text, & the search text, keeps them for Units & goes back there: Nothing else runs.
-function go_back_with_problem($kind, $unitId, $text, $search)
-{
-    keep_flash("unit_delete_problem", ["kind" => $kind, "id" => $unitId, "text" => $text]);
-    header("Location: " . units_list_address($search));
-    exit;
-}
-
 // Anything but the popup's form with Delete Unit (a GET, or a POST without Delete Unit) deletes nothing & goes back to Units.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     header("Location: " . units_list_address($search));
@@ -33,19 +25,19 @@ $unit = read_unit($connect, read_unit_id($_GET["id"] ?? ""));   // The unit with
 
 // A wrong or already deleted unit: the reason is kept for Units, & nothing is deleted ("Not Found", 404).
 if ($unit === null) {
-    go_back_with_problem("refused", null, unit_missing_message(), $search);
+    go_back_with_problem("unit_delete_problem", ["kind" => "refused", "id" => null, "text" => unit_missing_message()], units_list_address($search));
 }
 
 // A unit that recipes use can't be deleted: the reason with the count is kept for Units, & nothing is deleted ("Conflict", 409).
 $problem = check_unit_unused($unit);   // The message when a recipe uses the unit, or an empty text.
 if ($problem !== "") {
-    go_back_with_problem("refused", $unit["id"], $problem, $search);
+    go_back_with_problem("unit_delete_problem", ["kind" => "refused", "id" => $unit["id"], "text" => $problem], units_list_address($search));
 }
 
 // A missing or wrong password: the message is kept for Units, which opens this unit's popup again, & nothing is deleted.
 $passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
-    go_back_with_problem("password", $unit["id"], $passwordProblem, $search);
+    go_back_with_problem("unit_delete_problem", ["kind" => "password", "id" => $unit["id"], "text" => $passwordProblem], units_list_address($search));
 }
 
 // Delete Unit was pressed (POST): deletes the unit, keeps the message for the next page load, & goes back to Units.

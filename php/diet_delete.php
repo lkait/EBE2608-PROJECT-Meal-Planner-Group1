@@ -15,14 +15,6 @@ $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log I
 $filter = read_diet_filter($_GET);       // The filter of the list the popup came from, so the delete goes back to it.
 $from = read_diet_delete_from($_GET);   // The page the popup was opened on: "edit" for Edit Diet, else "list" for Diets.
 
-// On call with a kind of problem, a diet's id (or null), the text, & the page to go back to, keeps the problem for that page & goes back there: Nothing else runs.
-function go_back_with_problem($kind, $dietId, $text, $page)
-{
-    keep_flash("diet_delete_problem", ["kind" => $kind, "id" => $dietId, "text" => $text]);
-    header("Location: " . $page);
-    exit;
-}
-
 // Anything but the popup's form with Delete Diet (a GET, or a POST without Delete Diet) deletes nothing & goes back to Diets.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     header("Location: " . diets_list_address($filter));
@@ -34,14 +26,14 @@ $diet = read_diet($connect, read_diet_id($_GET["id"] ?? ""));   // The diet with
 
 // A wrong or already deleted diet: the reason is kept for Diets, & nothing is deleted.
 if ($diet === null) {
-    go_back_with_problem("refused", null, diet_missing_message(), diets_list_address($filter));
+    go_back_with_problem("diet_delete_problem", ["kind" => "refused", "id" => null, "text" => diet_missing_message()], diets_list_address($filter));
 }
 
 // A missing or wrong password: the message is kept for the page that holds the popup (Edit Diet or Diets), which opens this diet's popup again, & nothing is deleted.
 $passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
     $popupPage = $from === "edit" ? diet_edit_address($diet["id"], $filter) : diets_list_address($filter);   // The page the popup was opened on.
-    go_back_with_problem("password", $diet["id"], $passwordProblem, $popupPage);
+    go_back_with_problem("diet_delete_problem", ["kind" => "password", "id" => $diet["id"], "text" => $passwordProblem], $popupPage);
 }
 
 // Delete Diet was pressed (POST) with the right password: deletes the diet & its foods_diets rows (the foods stay), keeps the message for the next page load, & goes back to Diets.

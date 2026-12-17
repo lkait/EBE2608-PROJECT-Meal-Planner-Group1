@@ -12,20 +12,6 @@ require_once "../includes/flash_messages.php";   // Keeps & takes the messages s
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
 
-// On call with the page to go back to, goes there: Nothing else runs.
-function go_back($page)
-{
-    header("Location: " . $page);
-    exit;
-}
-
-// On call with a kind of problem, the text, & the page that holds the popup, keeps the problem for that page & goes back there: Nothing else runs.
-function go_back_with_problem($kind, $text, $popupPage)
-{
-    keep_flash("recipe_delete_problem", ["kind" => $kind, "text" => $text]);
-    go_back($popupPage);
-}
-
 // The id comes in the address (?id=), so the popup's form, sent to the same address, keeps it.
 $recipe = read_recipe($connect, read_recipe_id($_GET["id"] ?? ""));   // The recipe with its author, or null for a wrong or deleted id.
 
@@ -58,7 +44,7 @@ if (!can_change_recipe($account, $recipe)) {
 // A missing or wrong password: the message is kept for the page that holds the popup, which opens it again, & nothing is deleted.
 $passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
-    go_back_with_problem("password", $passwordProblem, $popupPage);
+    go_back_with_problem("recipe_delete_problem", ["kind" => "password", "text" => $passwordProblem], $popupPage);
 }
 
 // Delete Recipe was pressed (POST): deletes the recipe, then its image file, which can't be taken back, so it goes only after the database delete.
