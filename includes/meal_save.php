@@ -1,7 +1,7 @@
 <?php
 /* ========== Meal save: a new meal with its recipes, or recipes that join a meal ========== */
 
-// On call with a connection, a user id, a date, a meal time, & the picked recipes as [recipe id => servings], saves the meal & its recipe rows in one go.
+// On call with a connection, a user id, a date, a meal time, & the picked recipes as [recipe id => servings] in the shown order, saves the meal & its recipe rows in one go.
 // Returns true when everything is saved, or false when any part failed: then nothing is kept.
 function save_meal($connect, $userId, $date, $mealTime, $picked)
 {
@@ -15,11 +15,13 @@ function save_meal($connect, $userId, $date, $mealTime, $picked)
         mysqli_stmt_execute($stmt);
         $mealId = mysqli_insert_id($connect);   // The number the database gave the new meal.
 
-        // Saves one row for each picked recipe, with its servings.
-        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (?, ?, ?)";
+        // Saves one row for each picked recipe, with its servings & its position: 1, 2, 3 in the order of the list.
+        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($connect, $sql);
+        $position = 0;
         foreach ($picked as $recipeId => $servings) {
-            mysqli_stmt_bind_param($stmt, "iii", $mealId, $recipeId, $servings);
+            $position++;
+            mysqli_stmt_bind_param($stmt, "iiii", $mealId, $recipeId, $servings, $position);
             mysqli_stmt_execute($stmt);
         }
 
@@ -49,11 +51,19 @@ function join_meal($connect, $userId, $mealId, $picked)
             return false;
         }
 
+        // The last position the meal holds, so each new recipe goes after the recipes already there.
+        $sql = "SELECT COALESCE(MAX(position), 0) AS last FROM meals_recipes WHERE meal_id = ?";
+        $stmt = mysqli_prepare($connect, $sql);
+        mysqli_stmt_bind_param($stmt, "i", $mealId);
+        mysqli_stmt_execute($stmt);
+        $position = (int) mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["last"];
+
         // One row for each recipe. A recipe in the meal already breaks the key (meal, recipe), so nothing is kept.
-        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (?, ?, ?)";
+        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($connect, $sql);
         foreach ($picked as $recipeId => $servings) {
-            mysqli_stmt_bind_param($stmt, "iii", $mealId, $recipeId, $servings);
+            $position++;
+            mysqli_stmt_bind_param($stmt, "iiii", $mealId, $recipeId, $servings, $position);
             mysqli_stmt_execute($stmt);
         }
 

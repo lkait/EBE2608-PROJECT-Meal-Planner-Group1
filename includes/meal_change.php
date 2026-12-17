@@ -21,7 +21,7 @@ function read_meal($connect, $userId, $mealId)
     return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));        // The meal's row, or null.
 }
 
-// On call with a connection & a meal id, reads the planned servings of the meal's recipes: Returns a list of ["recipe_id", "planned"] in title order.
+// On call with a connection & a meal id, reads the planned servings of the meal's recipes: Returns a list of ["recipe_id", "planned"] in the saved order (position, then title, then id).
 // The caller has already checked that the meal is the user's own.
 function read_meal_recipes($connect, $mealId)
 {
@@ -29,14 +29,14 @@ function read_meal_recipes($connect, $mealId)
             FROM meals_recipes
             JOIN recipes ON recipes.id = meals_recipes.recipe_id
             WHERE meals_recipes.meal_id = ?
-            ORDER BY recipes.title";
+            ORDER BY meals_recipes.position, recipes.title, recipes.id";
     $stmt = mysqli_prepare($connect, $sql);
     mysqli_stmt_bind_param($stmt, "i", $mealId);
     mysqli_stmt_execute($stmt);
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // The rows found, as a list.
 }
 
-// On call with a connection, a user id, a meal id, the new date & meal time, & the recipes as [recipe id => servings], changes the meal in one go.
+// On call with a connection, a user id, a meal id, the new date & meal time, & the recipes as [recipe id => servings] in the shown order, changes the meal in one go.
 // Returns true when everything is saved, or false when any part failed: then the meal stays as it was.
 function update_meal($connect, $userId, $mealId, $date, $mealTime, $picked)
 {
@@ -55,10 +55,13 @@ function update_meal($connect, $userId, $mealId, $date, $mealTime, $picked)
         mysqli_stmt_bind_param($stmt, "i", $mealId);
         mysqli_stmt_execute($stmt);
 
-        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings) VALUES (?, ?, ?)";
+        // The position is 1, 2, 3 in the order of the list, so the order shown is the order kept.
+        $sql = "INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($connect, $sql);
+        $position = 0;
         foreach ($picked as $recipeId => $servings) {
-            mysqli_stmt_bind_param($stmt, "iii", $mealId, $recipeId, $servings);
+            $position++;
+            mysqli_stmt_bind_param($stmt, "iiii", $mealId, $recipeId, $servings, $position);
             mysqli_stmt_execute($stmt);
         }
 
