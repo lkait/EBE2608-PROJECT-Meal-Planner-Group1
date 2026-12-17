@@ -6,6 +6,7 @@ require_once "../includes/access_check.php";    // The access check: who is logg
 require_once "../includes/unit_read.php";       // Reads the unit an id points to, with the number of recipes that use it.
 require_once "../includes/unit_checks.php";     // Reads the id sent, checks that no recipe uses the unit, & checks the password.
 require_once "../includes/unit_save.php";       // Deletes the unit.
+require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -41,7 +42,7 @@ if ($problem !== "") {
 }
 
 // A missing or wrong password: the message is kept for Units, which opens this unit's popup again, & nothing is deleted.
-$passwordProblem = check_unit_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
+$passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
     go_back_with_problem("password", $unit["id"], $passwordProblem, $search);
 }

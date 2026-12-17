@@ -2,7 +2,7 @@
 /* ========== User checks: the filters, the ids in the address, & the rules of an admin's changes & of a delete ========== */
 
 require_once __DIR__ . "/account_checks.php";   // Loads read_text() & the Sign Up checks, which the Add User form uses.
-require_once __DIR__ . "/user_read.php";        // Loads count_active_admins() & read_password_hash().
+require_once __DIR__ . "/user_read.php";        // Loads count_active_admins().
 
 const FILTER_MAX_LENGTH = 100;   // The most characters of a typed filter.
 
@@ -99,17 +99,6 @@ function check_own_delete($connect, $account)
 {
     if ($account["role"] === "admin" && $account["status"] === "active" && count_active_admins($connect) <= 1) {
         return "You are the last active admin, so your account can't be deleted. Please make another user an admin first.";
-    }
-    return "";
-}
-
-// On call with a connection, the logged-in account's id, & the password typed in a popup, checks it against the saved hash: Returns a message for an empty or wrong password, or an empty text.
-function check_own_password($connect, $accountId, $typed)
-{
-    $hash = read_password_hash($connect, $accountId);   // The logged-in account's saved hash.
-
-    if (!is_string($typed) || $hash === null || !password_verify($typed, $hash)) {
-        return "Incorrect password. Please try again.";
     }
     return "";
 }

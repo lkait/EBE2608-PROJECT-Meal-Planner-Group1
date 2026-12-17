@@ -1,8 +1,6 @@
 <?php
 /* ========== Recipe checks: the basics, the image, the rows, the recipe id, who may change a recipe, & the delete's password & popup text ========== */
 
-require_once __DIR__ . "/user_read.php";   // Loads read_password_hash(), which reads the hash a delete checks the password against.
-
 // The server checks the same rules as the browser, because a browser check can be switched off.
 
 /* ========== Settings ========== */
@@ -260,20 +258,6 @@ function can_change_recipe($account, $recipe)
 }
 
 /* ========== The delete: the password & the popup's text ========== */
-
-// On call with a connection, the logged-in account's id, & the value sent as the password, checks it: Returns a message for no password or a wrong one, or an empty text when it is the account's own.
-function check_recipe_delete_password($connect, $accountId, $sent)
-{
-    if (!is_string($sent) || $sent === "") {
-        return "Please enter your password.";   // A list sent as the password (password[]=x) counts as none.
-    }
-
-    $hash = read_password_hash($connect, $accountId);   // The hash saved for the account, or null when the account is gone.
-    if ($hash === null || !password_verify($sent, $hash)) {
-        return "Incorrect password.";
-    }
-    return "";
-}
 
 // On call with a recipe & the number of planned meals that hold it, builds the popup's text: Returns what goes with the recipe & what the planner does.
 function recipe_delete_text($recipe, $mealCount)

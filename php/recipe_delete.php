@@ -6,6 +6,7 @@ require_once "../includes/access_check.php";    // The access check: who is logg
 require_once "../includes/recipe_read.php";     // Reads the recipe to delete, & the password hash.
 require_once "../includes/recipe_checks.php";   // Checks the recipe id sent in the address, who may change the recipe, & the password.
 require_once "../includes/recipe_save.php";     // Deletes the recipe & its image.
+require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
@@ -54,7 +55,7 @@ if (!can_change_recipe($account, $recipe)) {
 }
 
 // A missing or wrong password: the message is kept for the page that holds the popup, which opens it again, & nothing is deleted.
-$passwordProblem = check_recipe_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
+$passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
     go_back_with_problem("password", $passwordProblem, $popupPage);
 }

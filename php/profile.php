@@ -83,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["change_password"]) &&
     $newPassword = read_password($_POST["new_password"] ?? "");                  // The new password as typed.
     $newPasswordAgain = read_password($_POST["new_password_again"] ?? "");       // The new password typed again, as typed.
 
-    $passwordErrors["current_password"] = check_current_password($connect, $ownId, $currentPassword);
+    $passwordErrors["current_password"] = check_password($connect, $ownId, $currentPassword, "Please enter your current password.", "Incorrect current password. Please try again.");
     $passwordErrors["new_password"] = check_new_password($newPassword);
     $passwordErrors["new_password_again"] = check_password_again($newPassword, $newPasswordAgain);
 
@@ -122,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"]) && !$isAdm
     $refused = check_own_delete($connect, $profile);
 
     if ($refused === "") {
-        $deleteError = check_own_password($connect, $ownId, $_POST["password"] ?? "");
+        $deleteError = check_password($connect, $ownId, $_POST["password"] ?? "", "Incorrect password. Please try again.", "Incorrect password. Please try again.");
     }
 
     // The password is right: deletes the account, ends the login, & goes to Log In with a message.

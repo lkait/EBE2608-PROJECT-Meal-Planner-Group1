@@ -6,6 +6,7 @@ require_once "../includes/access_check.php";   // The access check: who is logge
 require_once "../includes/diet_read.php";      // Reads the diet an id points to, with the number of foods it excludes.
 require_once "../includes/diet_checks.php";    // Reads the id sent & the filter, & checks the password.
 require_once "../includes/diet_save.php";      // Deletes the diet.
+require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -36,7 +37,7 @@ if ($diet === null) {
 }
 
 // A missing or wrong password: the message is kept for the page that holds the popup (Edit Diet or Diets), which opens this diet's popup again, & nothing is deleted.
-$passwordProblem = check_diet_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
+$passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
     $popupPage = $from === "edit" ? diet_edit_address($diet["id"], $filter) : diets_list_address($filter);   // The page the popup was opened on.
     go_back_with_problem("password", $diet["id"], $passwordProblem, $popupPage);

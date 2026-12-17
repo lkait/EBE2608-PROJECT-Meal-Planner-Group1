@@ -17,6 +17,7 @@ require_once "../includes/name_menu.php";         // Builds the text filters wit
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/account_checks.php";   // Reads & checks the values of the Add User form.
 require_once "../includes/popup.php";           // Builds the phone's full-screen Filters & the refused popup.
+require_once "../includes/password_checks.php";   // Checks the admin's own password typed in a popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -93,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"])) {
             if ($reason !== "") {
                 $refused = $reason;
             } else {
-                $passwordError = check_own_password($connect, $ownId, $_POST["password"] ?? "");
+                $passwordError = check_password($connect, $ownId, $_POST["password"] ?? "", "Incorrect password. Please try again.", "Incorrect password. Please try again.");
 
                 if ($passwordError !== "") {
                     $passwordErrorId = "role_" . $userId;
@@ -129,7 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"])) {
             if ($reason !== "") {
                 $refused = $reason;
             } else {
-                $passwordError = check_own_password($connect, $ownId, $_POST["password"] ?? "");
+                $passwordError = check_password($connect, $ownId, $_POST["password"] ?? "", "Incorrect password. Please try again.", "Incorrect password. Please try again.");
 
                 if ($passwordError !== "") {
                     $passwordErrorId = "delete_" . $userId;

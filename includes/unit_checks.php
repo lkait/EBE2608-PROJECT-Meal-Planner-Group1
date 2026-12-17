@@ -2,7 +2,6 @@
 /* ========== Unit checks: the name & the id sent, the delete's password, & the messages of a wrong name or a unit in use ========== */
 
 require_once __DIR__ . "/unit_read.php";   // Reads the unit that a name points to.
-require_once __DIR__ . "/user_read.php";   // Loads read_password_hash(), which reads the hash a delete checks the password against.
 
 // The server checks the name again, because a browser check can be switched off.
 
@@ -92,20 +91,6 @@ function check_unit_unused($unit)
 {
     if ($unit["used_count"] > 0) {
         return unit_in_use_message($unit["name"], $unit["used_count"]);
-    }
-    return "";
-}
-
-// On call with a connection, the logged-in admin's id, & the value sent as the password, checks it: Returns a message for no password or a wrong one, or an empty text when it is the admin's own.
-function check_unit_delete_password($connect, $accountId, $sent)
-{
-    if (!is_string($sent) || $sent === "") {
-        return "Please enter your password.";   // A list sent as the password (password[]=x) counts as none.
-    }
-
-    $hash = read_password_hash($connect, $accountId);   // The hash saved for the admin, or null when the account is gone.
-    if ($hash === null || !password_verify($sent, $hash)) {
-        return "Incorrect password.";
     }
     return "";
 }

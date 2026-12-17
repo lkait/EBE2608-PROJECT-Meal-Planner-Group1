@@ -2,7 +2,6 @@
 /* ========== Food checks: the text, name, category, & id sent, the delete's password, & the messages of a wrong name, a food in use, or a diet's only food ========== */
 
 require_once __DIR__ . "/food_read.php";     // Reads the food a name points to, & the diets a delete would empty.
-require_once __DIR__ . "/user_read.php";     // Reads the hash of the admin's password, which Units checks before a delete too.
 require_once __DIR__ . "/food_filter.php";   // Loads food_filter_query_parts(), which puts the Category & Excluded By filters into a list's address.
 
 // The server checks every value again, because a browser check can be switched off.
@@ -164,20 +163,6 @@ function check_food_deletable($connect, $food)
     }
     if ($food["only_diets"] > 0) {
         return food_only_diet_message($food["name"], read_diets_left_empty($connect, $food["id"]));
-    }
-    return "";
-}
-
-// On call with a connection, the logged-in admin's id, & the value sent as the password, checks it: Returns a message for no password or a wrong one, or an empty text when it is the admin's own.
-function check_food_delete_password($connect, $accountId, $sent)
-{
-    if (!is_string($sent) || $sent === "") {
-        return "Please enter your password.";   // A list sent as the password (password[]=x) counts as none.
-    }
-
-    $hash = read_password_hash($connect, $accountId);   // The hash saved for the admin, or null when the account is gone.
-    if ($hash === null || !password_verify($sent, $hash)) {
-        return "Incorrect password.";
     }
     return "";
 }

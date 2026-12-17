@@ -7,6 +7,7 @@ require_once "../includes/food_read.php";      // Reads the food an id points to
 require_once "../includes/food_checks.php";    // Reads the id sent, checks that the food can go, & checks the password.
 require_once "../includes/food_save.php";      // Deletes the food.
 require_once "../includes/food_filter.php";    // Reads the Excluded By filter of the list the popup came from.
+require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -43,7 +44,7 @@ if ($problem !== "") {
 }
 
 // A missing or wrong password: the message is kept for Foods, which opens this food's popup again, & nothing is deleted.
-$passwordProblem = check_food_delete_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
+$passwordProblem = check_password($connect, $account["id"], $_POST["password"] ?? "");   // The message for the password, or an empty text.
 if ($passwordProblem !== "") {
     go_back_with_problem("password", $food["id"], $passwordProblem, $search, $filter);
 }
