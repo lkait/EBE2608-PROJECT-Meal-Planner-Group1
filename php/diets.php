@@ -12,6 +12,7 @@ require_once "../includes/diet_read.php";      // Reads the diets with their cou
 require_once "../includes/diet_checks.php";    // Reads the filter sent, builds the addresses, & reads the delete's kept problem.
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
+require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

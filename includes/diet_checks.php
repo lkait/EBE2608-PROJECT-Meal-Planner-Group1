@@ -3,6 +3,7 @@
 
 require_once __DIR__ . "/diet_read.php";   // Reads the diet a name points to, & the foods that exist.
 require_once __DIR__ . "/unit_read.php";   // Reads the hash of the admin's password, which Foods & Units check before a delete too.
+require_once __DIR__ . "/food_read.php";   // Loads escape_like(), which makes the filter's % & _ plain characters.
 
 // The server checks every value again, because a browser check can be switched off.
 

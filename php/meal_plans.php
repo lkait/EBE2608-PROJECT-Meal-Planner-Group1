@@ -13,6 +13,7 @@ require_once "../includes/admin_names.php";      // Builds the lists of names fo
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/admin_links.php";           // Builds the summary boxes.
 require_once "../includes/admin_counts.php";          // Reads the counts for the summary boxes.
+require_once "../includes/escape.php";                // Loads esc_html(), which makes every printed value safe.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

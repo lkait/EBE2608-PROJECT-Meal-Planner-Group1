@@ -1,6 +1,8 @@
 <?php
 /* ========== Recipe checks: the basics, the image, the rows, the recipe id, who may change a recipe, & the delete's password & popup text ========== */
 
+require_once __DIR__ . "/recipe_read.php";   // Loads read_account_password_hash(), which reads the hash a delete checks the password against.
+
 // The server checks the same rules as the browser, because a browser check can be switched off.
 
 /* ========== Settings ========== */

@@ -1,6 +1,9 @@
 <?php
 /* ========== Recipe rows: ingredients & instructions ========== */
 
+require_once __DIR__ . "/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/recipe_checks.php";   // Loads remove_thousands_commas() & join_line_breaks(), which tidy the typed quantities & steps.
+
 // Each row's fields are sent as lists (food_id[], quantity[], instruction[]…), in the order the rows stand in the form. form_rows.js adds, moves, & removes the rows.
 
 const INGREDIENT_FIELDS = ["food_name", "food_id", "quantity", "unit_id", "state"];   // The fields of one ingredient row. food_name is only shown, never saved.

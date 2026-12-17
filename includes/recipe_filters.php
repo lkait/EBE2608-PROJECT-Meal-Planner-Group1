@@ -1,6 +1,8 @@
 <?php
 /* ========== Recipe filters: the Time & Foods filters of the recipe lists ========== */
 
+require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
+
 // The Time choices: the value sent in the address, the words in the menu, & the words of the closed field.
 const TIME_CHOICES = [
     "15" => ["menu" => "Up To 15 Minutes", "closed" => "Max 15m"],
@@ -28,6 +30,23 @@ function time_choice_limits($choice)
         return ["max" => 0, "over" => 120];   // Over 2 Hours: more than 120 minutes.
     }
     return ["max" => (int) $choice, "over" => 0];   // Up To: at most that many minutes, or no limit for Any Time.
+}
+
+// On a page that reads the diet ids from the address, keeps only the ticked ids that are whole numbers & belong to a known diet: returns them as a list of whole numbers, each once.
+// Anything else (letters, a list inside the list, an id no diet has) is left out, so the page never prints a warning for it.
+function recipe_list_read_diet_ids($sent, $allDiets)
+{
+    if (!is_array($sent)) {
+        return [];
+    }
+    $knownIds = array_map("intval", array_column($allDiets, "id"));   // The ids of the diets that exist, as whole numbers (the database may give them as text).
+    $ids = [];                                   // The ids kept, filled below.
+    foreach ($sent as $value) {
+        if (is_string($value) && ctype_digit($value) && in_array((int) $value, $knownIds, true)) {
+            $ids[] = (int) $value;
+        }
+    }
+    return array_values(array_unique($ids));
 }
 
 // On call with the ids sent for one food box & every food, keeps the ids of foods that exist: Returns them as whole numbers, each once.

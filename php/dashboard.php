@@ -14,6 +14,9 @@ require_once "../includes/user_popups.php";     // Builds the popups of the User
 require_once "../includes/profile_read.php";    // Reads one user's row.
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/account_checks.php";   // Reads & checks the values of the Add User form.
+require_once "../includes/popup.php";           // Builds the phone's full-screen Filters & the refused popup.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

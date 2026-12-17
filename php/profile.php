@@ -15,6 +15,11 @@ require_once "../includes/user_save.php";         // Deletes the account.
 require_once "../includes/user_popups.php";       // Builds the popup of Delete Account.
 require_once "../includes/recipe_list_view.php";  // Builds the filters & the rows of the recipe list.
 require_once "../includes/recipe_search.php";     // Checks the address values & reads the recipes that fit them.
+require_once "../includes/escape.php";            // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/account_checks.php";    // Reads & checks the new name, email, & password.
+require_once "../includes/food_read.php";         // Reads every diet for the Diets filter.
+require_once "../includes/popup.php";             // Builds the refused popup.
+require_once "../includes/recipe_filters.php";    // Reads the Time & Foods filters sent.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role (Admins pass too).

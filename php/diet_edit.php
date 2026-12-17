@@ -10,6 +10,7 @@ require_once "../includes/diet_read.php";      // Reads the diet an id points to
 require_once "../includes/diet_checks.php";    // Reads the values sent, & builds the addresses.
 require_once "../includes/diet_save.php";      // Adds & saves a diet with its foods.
 require_once "../includes/diet_form.php";      // Builds the foods table of the form.
+require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

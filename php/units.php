@@ -14,6 +14,7 @@ require_once "../includes/unit_checks.php";     // Reads the name & the id sent.
 require_once "../includes/unit_save.php";       // Adds & renames a unit.
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

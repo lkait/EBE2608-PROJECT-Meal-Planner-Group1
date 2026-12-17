@@ -7,6 +7,7 @@ require_once "../includes/layout.php";          // The header & footer of every 
 require_once "../includes/meal_checks.php";     // Checks the dates & the meal time.
 require_once "../includes/meal_read.php";       // Reads the meals of the week.
 require_once "../includes/week_view.php";       // Prints a week.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

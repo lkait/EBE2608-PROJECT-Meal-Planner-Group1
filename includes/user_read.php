@@ -1,6 +1,8 @@
 <?php
 /* ========== User read: the Users list & the counts of the admin rules ========== */
 
+require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
+
 // On call with a connection & the filters of read_user_filters(), reads the users that match: Returns each user's id, names, email, role, & status as a list, in the order they signed up.
 function read_users($connect, $filters)
 {

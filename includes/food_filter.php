@@ -3,6 +3,7 @@
 
 require_once __DIR__ . "/escape.php";           // Loads esc_html(), which makes every printed value safe.
 require_once __DIR__ . "/recipe_filters.php";   // Loads foods_filter_categories(), the category checklist of the Foods menu.
+require_once __DIR__ . "/name_menu.php";        // Loads name_menu_field(), the Food Name filter with its menu of names.
 
 // The filter is a list of categories & a list of diets with a mode: the ticked categories list only their foods (no category ticked lists no food), Any Diet lists the foods that any ticked diet excludes, Every Diet the foods that every ticked diet excludes. No Diets alone lists the foods that no diet excludes.
 

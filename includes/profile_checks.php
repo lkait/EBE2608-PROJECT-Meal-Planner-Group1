@@ -2,6 +2,7 @@
 /* ========== Profile checks: which account the page shows, & the email check for a change ========== */
 
 require_once __DIR__ . "/account_checks.php";   // Loads the Sign Up checks & messages, which the Profile uses too.
+require_once __DIR__ . "/account_read.php";     // Loads read_account_by_email(), which finds the account an email belongs to.
 
 // On call with the address values, the logged-in account's id, & whether it is an Admin, picks the account to show: Returns the own id for a User, or for an Admin with no "id" in the address, the id from the address for an Admin, or 0 when that id is not a whole number above 0.
 function read_profile_id($get, $ownId, $isAdmin)

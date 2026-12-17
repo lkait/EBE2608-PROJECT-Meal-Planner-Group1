@@ -1,7 +1,8 @@
 <?php
 /* ========== Diet read: the diets the Diets page shows, the diet a name or an id points to, the foods a diet can exclude, & the foods it excludes ========== */
 
-require_once __DIR__ . "/food_read.php";   // Loads escape_like(), which makes the filter's % & _ plain characters.
+require_once __DIR__ . "/food_read.php";     // Loads escape_like(), which makes the filter's % & _ plain characters.
+require_once __DIR__ . "/diet_checks.php";   // Loads diet_like_pattern(), which turns the typed filter into a pattern for LIKE.
 
 // A row of foods_diets means the diet EXCLUDES the food. Deleting a diet takes its rows, & the foods stay (ON DELETE CASCADE).
 

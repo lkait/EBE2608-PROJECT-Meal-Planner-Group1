@@ -1,7 +1,8 @@
 <?php
 /* ========== Week view: one week of the Planner, as the grid for a wide screen & the list for a phone, & the Meal page's week ========== */
 
-require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/escape.php";        // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/meal_checks.php";   // Loads add_days(), which counts days forward from a date.
 
 const WEEKS_BEFORE = 0;   // The weeks shown before the first week on opening: 0 starts on this week, 1 starts on last week.
 const WEEKS_AFTER = 2;    // The weeks shown after the first week on opening: with 0 before, this week & the next 2 make 3 weeks.

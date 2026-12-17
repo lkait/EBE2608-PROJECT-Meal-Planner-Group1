@@ -9,6 +9,10 @@ require_once "../includes/admin_counts.php";       // Reads the counts for the s
 require_once "../includes/recipe_list_view.php";   // Builds the filters of the recipe list.
 require_once "../includes/recipe_search.php";      // Checks the address values & reads the recipes that fit them.
 require_once "../includes/admin_recipe_rows.php";  // Reads the planned-meal counts & builds the delete popups.
+require_once "../includes/food_read.php";          // Reads every diet for the Diets filter.
+require_once "../includes/user_checks.php";        // Reads the typed text of a filter.
+require_once "../includes/recipe_filters.php";     // Reads the Time & Foods filters sent.
+require_once "../includes/recipe_checks.php";      // Reads the recipe id sent, & the delete's kept problem.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

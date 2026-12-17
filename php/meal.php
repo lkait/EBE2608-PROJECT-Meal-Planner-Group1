@@ -14,6 +14,10 @@ require_once "../includes/recipe_search.php";   // Reads the diets each recipe f
 require_once "../includes/recipe_list_view.php";   // Builds the recipe list, which loads the labels with "+ N" for the rest.
 require_once "../includes/week_view.php";       // Prints the week line & one week of the user's meals.
 require_once "../includes/servings_stepper.php";   // Builds Adjust Servings, the - & + buttons around the servings field.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/food_read.php";       // Reads every diet for the Diets filter.
+require_once "../includes/user_checks.php";     // Reads the typed text of a filter.
+require_once "../includes/recipe_filters.php";   // Reads the Time & Foods filters sent.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

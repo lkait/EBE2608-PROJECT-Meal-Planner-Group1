@@ -3,6 +3,7 @@
 
 require_once __DIR__ . "/escape.php";             // Loads esc_html(), which makes every recipe value safe to print.
 require_once __DIR__ . "/recipe_list_view.php";   // Loads the picture, the creator, & the chips of the recipe list, so a card shows them the same way.
+require_once __DIR__ . "/recipe_filters.php";     // Loads time_filter_label(), the words of the Time filter's label.
 
 /* ========== Settings ========== */
 

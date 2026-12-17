@@ -7,6 +7,9 @@ require_once "../includes/layout.php";             // The header & footer of eve
 require_once "../includes/recipe_list_view.php";   // Builds the filters & the rows of the recipe list.
 require_once "../includes/recipe_search.php";      // Checks the address values & reads the recipes that fit them.
 require_once "../includes/recipe_card.php";        // Builds the cards, the Cards & List buttons, & the labels of the filters in use.
+require_once "../includes/food_read.php";          // Reads every diet for the Diets filter.
+require_once "../includes/user_checks.php";        // Reads the typed text of a filter.
+require_once "../includes/recipe_filters.php";     // Reads the Time & Foods filters sent.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.

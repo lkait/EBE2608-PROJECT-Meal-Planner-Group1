@@ -19,6 +19,9 @@ require_once "../includes/popup.php";           // Builds the phone's full-scree
 require_once "../includes/meal_plan_filters.php";   // Builds the Meal Time filter, as Meal Plans does.
 require_once "../includes/servings_stepper.php";    // Builds Adjust Servings, which each row of the dates table holds.
 require_once "../includes/recipe_list_view.php";    // Gives recipe_list_image(), the picture rule every list uses.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/date_filter.php";     // Reads & builds the Date filter of the dates table.
+require_once "../includes/meal_change.php";     // Reads a meal's recipes & the row id sent.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

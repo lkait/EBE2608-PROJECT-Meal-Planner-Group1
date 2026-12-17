@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
+require_once __DIR__ . "/date_filter.php";   // Loads date_filter_bounds(), the first & last day of the Date filter.
 
 // On the Meal Plans page, reads the meal plans on the days of the Date filter that match the other filters: returns one row per recipe of a meal, by date, then meal time, then recipe title.
 function read_meal_plans($connect, $filters)

@@ -91,23 +91,6 @@ function recipe_list_diet_boxes($allDiets, $tickedIds, $idPrefix, $formId, $mode
     return $html . '</div></div>';
 }
 
-// On a page that reads the diet ids from the address, keeps only the ticked ids that are whole numbers & belong to a known diet: returns them as a list of whole numbers, each once.
-// Anything else (letters, a list inside the list, an id no diet has) is left out, so the page never prints a warning for it.
-function recipe_list_read_diet_ids($sent, $allDiets)
-{
-    if (!is_array($sent)) {
-        return [];
-    }
-    $knownIds = array_map("intval", array_column($allDiets, "id"));   // The ids of the diets that exist, as whole numbers (the database may give them as text).
-    $ids = [];                                   // The ids kept, filled below.
-    foreach ($sent as $value) {
-        if (is_string($value) && ctype_digit($value) && in_array((int) $value, $knownIds, true)) {
-            $ids[] = (int) $value;
-        }
-    }
-    return array_values(array_unique($ids));
-}
-
 // On every list, tells whether any filter is in use: returns true when a word, a serves number, a diet, a time, or a food is set.
 function recipe_list_is_filtered($filters)
 {

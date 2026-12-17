@@ -10,6 +10,7 @@ require_once "../includes/recipe_checks.php";   // The server checks of the reci
 require_once "../includes/recipe_save.php";     // Saves the image & the whole recipe.
 require_once "../includes/recipe_rows.php";     // Reads & shows the ingredient rows & the steps.
 require_once "../includes/recipe_read.php";     // Reads the recipe to edit, its ingredient rows, & its steps.
+require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");                                 // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
