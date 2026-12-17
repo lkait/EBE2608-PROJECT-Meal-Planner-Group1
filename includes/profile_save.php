@@ -1,7 +1,9 @@
 <?php
 /* ========== Profile save: the new details of one account ========== */
 
-// On call with a connection, an account's id, & the checked names & email, saves them: Returns true when saved, or false when another account got the email since the check.
+require_once __DIR__ . "/profile_read.php";   // Loads read_profile(), which tells whether the account still exists.
+
+// On call with a connection, an account's id, & the checked names & email, saves them: Returns "saved", "taken" when another account got the email since the check, or "gone" when the account was deleted since the page loaded.
 function update_profile($connect, $id, $firstName, $lastName, $email)
 {
     $sql = "UPDATE users SET first_name = ?, last_name = ?, email = ? WHERE id = ?";
@@ -13,10 +15,15 @@ function update_profile($connect, $id, $firstName, $lastName, $email)
         mysqli_stmt_execute($stmt);
     } catch (mysqli_sql_exception $e) {
         if ($e->getCode() === 1062) {
-            return false;
+            return "taken";
         }
         throw $e;
     }
 
-    return true;
+    // No row changed: a save of the same values also changes none, so the account is read to tell it from a deleted one.
+    if (mysqli_stmt_affected_rows($stmt) === 0 && read_profile($connect, $id) === null) {
+        return "gone";
+    }
+
+    return "saved";
 }

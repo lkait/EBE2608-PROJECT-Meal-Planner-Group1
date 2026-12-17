@@ -13,6 +13,8 @@ require_once "../includes/password_save.php";     // Saves the new password's ha
 require_once "../includes/user_checks.php";       // Checks the own account's delete & the password typed in its popup.
 require_once "../includes/user_save.php";         // Deletes the account.
 require_once "../includes/user_popups.php";       // Builds the popup of Delete Account.
+require_once "../includes/recipe_list_view.php";  // Builds the filters & the rows of the recipe list.
+require_once "../includes/recipe_search.php";     // Checks the address values & reads the recipes that fit them.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role (Admins pass too).
@@ -35,6 +37,7 @@ $firstName = $profile["first_name"];   // The first name shown in the form: the 
 $lastName = $profile["last_name"];     // The last name shown in the form.
 $email = $profile["email"];            // The email shown in the form.
 $errors = ["first_name" => "", "last_name" => "", "email" => ""];   // The message under each field, or an empty text for none.
+$isGone = false;   // True after a save finds the account deleted since the page loaded.
 
 // A save comes only as a form (POST): checks every value, & saves the details when all are right.
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
@@ -53,14 +56,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
 
     // Every value is right: saves the details & shows the page again with a message.
     if (implode("", $errors) === "") {
-        $isSaved = update_profile($connect, $profileId, $firstName, $lastName, $email);   // False when another account took the email a moment ago.
+        $saveResult = update_profile($connect, $profileId, $firstName, $lastName, $email);   // "saved", "taken" when another account took the email a moment ago, or "gone" when the account was deleted a moment ago.
+        $isGone = $saveResult === "gone";   // True when the account was deleted since the page loaded: nothing is saved or said as saved.
 
-        if ($isSaved) {
+        if ($saveResult === "saved") {
             $_SESSION["message"] = ["type" => "success", "text" => $isAdminView ? "✓ The details are saved." : "✓ Your details are saved."];   // The message the page shows once, without "Your" on another person's page.
             header("Location: " . $formAction);                                                      // Shows the saved details, & a reload sends nothing again.
             exit;                                                                                    // Stops the page, so nothing below runs.
         }
-        $errors["email"] = email_taken_message();
+        if ($saveResult === "taken") {
+            $errors["email"] = email_taken_message();
+        }
     }
 }
 
@@ -78,16 +84,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["change_password"]) &&
 
     // Every value is right: saves the new password, & shows the page again with a message.
     if (implode("", $passwordErrors) === "") {
-        update_password($connect, $ownId, $newPassword);
-        session_regenerate_id(true);   // Gives the logged-in user a new session id once the password changes.
-        $_SESSION["message"] = ["type" => "success", "text" => "✓ Your password is changed."];   // The message the page shows once.
-        header("Location: profile.php");                                                          // A reload sends nothing again.
-        exit;                                                                                     // Stops the page, so nothing below runs.
+        $isGone = !update_password($connect, $ownId, $newPassword);   // True when the own account was deleted since the page loaded.
+
+        if (!$isGone) {
+            session_regenerate_id(true);   // Gives the logged-in user a new session id once the password changes.
+            $_SESSION["message"] = ["type" => "success", "text" => "✓ Your password is changed."];   // The message the page shows once.
+            header("Location: profile.php");                                                          // A reload sends nothing again.
+            exit;                                                                                     // Stops the page, so nothing below runs.
+        }
     }
 }
 
+// A save found the account deleted: an Admin goes back to the Users list, the own login ends & goes to Log In, each with a message.
+if ($isGone) {
+    if (!$isAdminView) {
+        session_unset();       // Empties the session, so nobody stays logged in.
+        session_destroy();     // Deletes the session, so the login ends for good.
+        session_start();       // Opens an emptied session to carry the message.
+    }
+    $_SESSION["message"] = ["type" => "error", "text" => "This user does not exist."];   // The message shown once on the page that follows.
+    header("Location: " . ($isAdminView ? "dashboard.php" : "login.php"));               // Sends an Admin to the Users list & the own account to Log In.
+    exit;                                                                                // Stops the page, so nothing below runs.
+}
+
 $refused = "";         // The reason of the refused popup after a refused Delete Account, or an empty text.
+$deleteReason = $isAdminView ? "" : check_own_delete($connect, $profile);   // The reason the own account can't be deleted, or an empty text: the bin then opens the refused popup at once.
 $deleteError = "";     // The message under the Delete Account popup's password field, or an empty text.
+$userDeleteReason = $isAdminView ? check_user_delete($connect, $profile, $ownId) : "";   // In an Admin's view, the reason the user can't be deleted, or an empty text: the bin then opens the refused popup at once.
 
 // Delete Account comes only as its popup's form (POST) on the own Profile: refused for the last active admin, else done after the own password is right.
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"]) && !$isAdminView) {
@@ -117,13 +140,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"]) && !$isAdm
 $nameHint = "Up to " . NAME_MAX_LENGTH . " characters.";
 $emailHint = "Up to " . EMAIL_MAX_LENGTH . " characters.";
 
-$message = take_message();   // The message after a save, shown in the form's message place.
+$allDiets = read_diets($connect);          // Every diet, for the tick boxes of the recipe list.
+$allFoods = read_filter_foods($connect);   // Every food, for the Foods filter of the recipe list.
+
+// The filters sent in the address: texts are trimmed, the ticked diets & foods are only whole numbers of ones that exist, & the time is one of its choices.
+$filters = array_merge([
+    "search" => read_filter_text($_GET["search"] ?? ""),                       // Text typed in Recipe Name.
+    "creator" => read_filter_text($_GET["creator"] ?? ""),                     // Text typed in Creator.
+    "serves" => read_filter_text($_GET["serves"] ?? ""),                       // Text typed in Serves.
+    "diets" => recipe_list_read_diet_ids($_GET["diet"] ?? [], $allDiets),      // The ticked diets' ids.
+], read_time_and_food_filters($_GET, $allFoods));   // The Time choice, the included & excluded foods, & Any or Every Food & Diet.
+
+$recipes = read_recipe_search($connect, $filters, $allDiets, $allFoods, $profileId);   // The shown account's recipes that fit every filter, newest first.
+
+$tickedNames = ticked_diet_names($allDiets, $filters["diets"]);   // The ticked diets' names, to say what was checked.
+
+// The hint beside the count: what was checked when a diet is ticked, otherwise the wildcards of the typed filters.
+$hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames, $filters["diet_mode"]) : "* matches any letters, ? matches one letter.";
+
+$message = take_message();   // The message after a save, shown under the title only when there is one.
+$isAdvancedOpen = implode("", $passwordErrors) !== "" || $deleteError !== "" || $refused !== "";   // True after a refused password change or delete, so Advanced Options opens on load around its message.
 
 show_header("../", "Profile", $isAdminView ? "dashboard" : "profile", true, $account["is_admin"], $account["first_name"]);   // The Navbar marks Admin Panel on an Admin's view of another person.
 ?>
 
 <!-- The heading line: the page's name in the middle, & in the Admin's view the way back to Users on the left & the role & status on the right, which the Users list changes. -->
-<div class="row align-items-baseline mb-2">
+<div class="row align-items-baseline page-first-line">
     <div class="col">
         <?php if ($isAdminView): ?>
             <a href="dashboard.php" class="fw-bold text-decoration-none">&larr; Users</a>
@@ -141,11 +183,15 @@ show_header("../", "Profile", $isAdminView ? "dashboard" : "profile", true, $acc
 
 <div class="row">
     <div class="col-lg-6">
-        <!-- The message place: kept empty until a save, so the fields don't move. -->
-        <div class="message-place"><?php show_message($message); ?></div>
+        <!-- The message after a save: shown only when there is one, since it always comes with a freshly loaded page. -->
+        <?php show_message($message); ?>
+    </div>
+</div>
 
-        <!-- The form: sent as a POST, checked in the browser first, & checked again by the server. -->
-        <form method="POST" action="<?= esc_html($formAction) ?>" class="needs-validation" novalidate>
+<!-- The form: sent as a POST, checked in the browser first, & checked again by the server. -->
+<form method="POST" action="<?= esc_html($formAction) ?>" class="needs-validation" novalidate>
+    <div class="row">
+        <div class="col-lg-6">
             <div class="row">
                 <div class="col-md-6">
                     <?= form_field("First Name *", "first_name", "text", $firstName, name_rules("first name") . ' autocomplete="given-name"', $nameHint, $errors["first_name"]) ?>
@@ -155,54 +201,84 @@ show_header("../", "Profile", $isAdminView ? "dashboard" : "profile", true, $acc
                 </div>
             </div>
             <?= form_field("Email *", "email", "email", $email, email_rules() . ' autocomplete="email"', $emailHint, $errors["email"]) ?>
-
-            <div class="row">
-                <div class="col-12 col-md-4">
-                    <button type="submit" name="save" value="1" class="btn btn-primary w-100">Save</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-<?php // The recipe list of this person goes here, with the one recipe list include. ?>
-
-<?php // The Change Password form & Delete Account show on the own Profile only, & the line above them with them. ?>
-<?php if (!$isAdminView): ?>
-    <hr class="my-4">
-
-    <div class="row">
-        <div class="col-lg-6">
-            <h2 class="h5">Change Password</h2>
-
-            <!-- Change Password: apart from the other details, with its own button. -->
-            <form method="POST" action="profile.php" class="needs-validation" novalidate>
-                <?= form_field("Current Password *", "current_password", "password", "", 'required maxlength="' . PASSWORD_MAX_LENGTH . '" data-name="current password" data-empty-message="Please enter your current password." autocomplete="current-password"', "", $passwordErrors["current_password"]) ?>
-                <?= form_field("New Password *", "new_password", "password", "", new_password_rules("new password") . ' autocomplete="new-password"', password_rule_message(), $passwordErrors["new_password"]) ?>
-                <?= form_field("Confirm New Password *", "new_password_again", "password", "", password_again_rules("new_password") . ' autocomplete="new-password"', "", $passwordErrors["new_password_again"]) ?>
-
-                <div class="row">
-                    <div class="col-12 col-md-4">
-                        <button type="submit" name="change_password" value="1" class="btn btn-primary w-100">Change Password</button>
-                    </div>
-                </div>
-            </form>
         </div>
     </div>
 
+    <!-- The button line across the page: Save on the left, & on the own Profile Advanced Options in the middle, where Cancel sits on other forms, both the same width. -->
+    <div class="row g-2">
+        <div class="col-12 col-md-4 col-lg-2">
+            <button type="submit" name="save" value="1" class="btn btn-primary w-100">Save</button>
+        </div>
+        <?php if (!$isAdminView): ?>
+            <div class="col-12 col-md-4 col-lg-2 offset-lg-3">
+                <button type="button" class="btn btn-outline-secondary w-100 text-nowrap" data-bs-toggle="collapse" data-bs-target="#advanced" aria-controls="advanced" aria-expanded="<?= $isAdvancedOpen ? "true" : "false" ?>">Advanced Options</button>
+            </div>
+        <?php endif; ?>
+    </div>
+</form>
+
+<?php // Delete This User shows in an Admin's view only: the same popup & checks as the Users list, whose page does the delete. ?>
+<?php if ($isAdminView): ?>
     <hr class="my-4">
 
-    <!-- Delete Account: the bin at the far right, apart from every other button, opens the popup that asks for the own password. -->
-    <div class="text-end">
-        <button type="button" class="btn btn-outline-danger" title="Delete Account" aria-label="Delete Account" data-bs-toggle="modal" data-bs-target="#deleteAccount"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+    <!-- Delete This User: a title on the left, & the bin on its line at the far right, apart from every other button. -->
+    <div class="d-flex justify-content-between align-items-center gap-3">
+        <h2 class="h5 mb-0">Delete This User</h2>
+        <button type="button" class="btn btn-outline-danger" title="Delete User" aria-label="Delete <?= esc_html($profile["first_name"] . " " . $profile["last_name"]) ?>" data-bs-toggle="modal" data-bs-target="#delete_<?= esc_html($profile["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
     </div>
 
-    <?= delete_account_popup($deleteError) ?>
+    <?= $userDeleteReason !== "" ? refused_popup("delete_" . $profile["id"], "This Can't Be Done", $userDeleteReason, false) : delete_user_popup($profile, "") ?>
+<?php endif; ?>
+
+<?php // Advanced Options shows on the own Profile only: Change Password & Delete Account, closed on load unless one of them has a message. ?>
+<?php if (!$isAdminView): ?>
+    <div class="collapse<?= $isAdvancedOpen ? " show" : "" ?>" id="advanced">
+        <hr class="my-4">
+
+        <h2 class="h5">Change Password</h2>
+
+        <!-- Change Password: apart from the other details, with its own button, as wide as Save. -->
+        <form method="POST" action="profile.php" class="needs-validation" novalidate>
+            <div class="row">
+                <div class="col-lg-6">
+                    <?= form_field("Current Password *", "current_password", "password", "", 'required maxlength="' . PASSWORD_MAX_LENGTH . '" data-name="current password" data-empty-message="Please enter your current password." autocomplete="current-password"', "", $passwordErrors["current_password"]) ?>
+                    <?= form_field("New Password *", "new_password", "password", "", new_password_rules("new password") . ' autocomplete="new-password"', password_rule_message(), $passwordErrors["new_password"]) ?>
+                    <?= form_field("Confirm New Password *", "new_password_again", "password", "", password_again_rules("new_password") . ' autocomplete="new-password"', "", $passwordErrors["new_password_again"]) ?>
+                </div>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-12 col-md-4 col-lg-2">
+                    <button type="submit" name="change_password" value="1" class="btn btn-primary w-100 text-nowrap">Change Password</button>
+                </div>
+            </div>
+        </form>
+
+        <hr class="my-4">
+
+        <!-- Delete Your Account: a title like Change Password on the left, & the bin on its line at the far right, apart from every other button. The bin opens the popup that asks for the own password. -->
+        <div class="d-flex justify-content-between align-items-center gap-3">
+            <h2 class="h5 mb-0">Delete Your Account</h2>
+            <button type="button" class="btn btn-outline-danger" title="Delete Account" aria-label="Delete Account" data-bs-toggle="modal" data-bs-target="#<?= $deleteReason !== "" ? "deleteRefused" : "deleteAccount" ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+        </div>
+    </div>
+
+    <?= $deleteReason !== "" ? refused_popup("deleteRefused", "This Can't Be Done", $deleteReason, false) : delete_account_popup($deleteError) ?>
 
     <?php if ($refused !== ""): ?>
         <?= refused_popup("refused", "This Can't Be Done", $refused) ?>
     <?php endif; ?>
 <?php endif; ?>
+
+<hr class="my-4">
+
+<!-- The shown account's recipes: the filters above the list, then the rows or the note when nothing is found. -->
+<h2 class="h5 d-lg-none">Recipes</h2>   <!-- A phone shows the title here, & a wide screen on the list's title line. -->
+<link href="../css/recipe_filters.css" rel="stylesheet">   <!-- The look of the Time & Foods menus. -->
+<?= recipe_list_header($formAction, $filters, $allDiets, $allFoods, count($recipes), $hint, $isAdminView ? ["id" => $profileId] : [], "tall", ["title" => "Recipes", "names" => read_filter_names($connect, $filters, $allDiets, $allFoods, $profileId)]) ?>
+<?= recipe_list_rows("../", $recipes, $formAction, $filters, !$isAdminView) ?>
+<script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Time & Foods menus. -->
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the Recipe Name & Creator fields. -->
 
 <script src="../js/form_checks.js"></script>     <!-- Checks each field in the browser & shows its message. -->
 
