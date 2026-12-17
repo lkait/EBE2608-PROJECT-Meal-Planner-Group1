@@ -3951,3 +3951,99 @@ UPDATE diets SET name = 'Test diet', description = 'Only for a test.' WHERE id =
 
 -- On Edit Diet, takes out the old foods of diet 9999 (no such diet, so nothing is deleted), before the ticked foods are added.
 DELETE FROM foods_diets WHERE diet_id = 9999;
+
+-- On the Foods list, with the Any Diet filter, reads the foods in the Meat category that Dairy-free (6) or Celiac gluten-free (5) excludes, with their recipe counts.
+SELECT foods.id, foods.name, foods.category,
+       COUNT(DISTINCT ingredients.recipe_id) AS used_count,
+       (SELECT COUNT(*)
+        FROM foods_diets AS own
+        WHERE own.food_id = foods.id
+          AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets
+FROM foods
+LEFT JOIN ingredients ON ingredients.food_id = foods.id
+WHERE foods.name LIKE '%' ESCAPE '|' AND foods.category = 'Meat'
+AND EXISTS (SELECT 1 FROM foods_diets AS picked WHERE picked.food_id = foods.id AND picked.diet_id IN (5, 6))
+GROUP BY foods.id, foods.name, foods.category
+ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- On the Foods list, with the Every Diet filter, reads the foods that both Dairy-free (6) & Celiac gluten-free (5) exclude: a food counts when it matches 2 of the 2 ticked diets.
+SELECT foods.id, foods.name, foods.category,
+       COUNT(DISTINCT ingredients.recipe_id) AS used_count,
+       (SELECT COUNT(*)
+        FROM foods_diets AS own
+        WHERE own.food_id = foods.id
+          AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets
+FROM foods
+LEFT JOIN ingredients ON ingredients.food_id = foods.id
+WHERE foods.name LIKE '%' ESCAPE '|'
+AND (SELECT COUNT(DISTINCT picked.diet_id) FROM foods_diets AS picked WHERE picked.food_id = foods.id AND picked.diet_id IN (5, 6)) = 2
+GROUP BY foods.id, foods.name, foods.category
+ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- On the Admin Panel, counts the food categories in use, for the Foods summary box.
+SELECT COUNT(DISTINCT category) AS total FROM foods;
+
+-- On the Foods list, with the Category filter, reads the foods of the ticked categories Meat & Dairy & eggs, with their recipe counts (no search & no Excluded By filter set).
+SELECT foods.id, foods.name, foods.category,
+       COUNT(DISTINCT ingredients.recipe_id) AS used_count,
+       (SELECT COUNT(*)
+        FROM foods_diets AS own
+        WHERE own.food_id = foods.id
+          AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets
+FROM foods
+LEFT JOIN ingredients ON ingredients.food_id = foods.id
+WHERE foods.name LIKE '%' ESCAPE '|' AND foods.category IN ('Meat', 'Dairy & eggs')
+GROUP BY foods.id, foods.name, foods.category
+ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- On the Foods list, with no category ticked, reads no food: the filter adds a condition that is never true.
+SELECT foods.id, foods.name, foods.category,
+       COUNT(DISTINCT ingredients.recipe_id) AS used_count,
+       (SELECT COUNT(*)
+        FROM foods_diets AS own
+        WHERE own.food_id = foods.id
+          AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets
+FROM foods
+LEFT JOIN ingredients ON ingredients.food_id = foods.id
+WHERE foods.name LIKE '%' ESCAPE '|' AND 1 = 0
+GROUP BY foods.id, foods.name, foods.category
+ORDER BY CAST(foods.category AS CHAR), foods.name;
+
+-- On the Foods list, counts the foods of each category for the Category menu (every food, no filter set).
+SELECT category, COUNT(*) AS total FROM foods GROUP BY category ORDER BY CAST(category AS CHAR);
+
+-- On the Admin Panel, counts the foods, for the Foods box.
+SELECT COUNT(*) AS total FROM foods;
+
+-- On Foods, takes out the old diets of food 9999 (no such food, so nothing is deleted), before the ticked diets are added.
+DELETE FROM foods_diets WHERE food_id = 9999;
+
+-- On Foods, reads the diets that exclude foods 55 & 36, A to Z, for the labels of the rows.
+SELECT foods_diets.food_id, diets.name
+FROM foods_diets
+JOIN diets ON diets.id = foods_diets.diet_id
+WHERE foods_diets.food_id IN (55, 36)
+ORDER BY diets.name;
+
+-- On Foods, reads food 55 with its recipe count & its diet count.
+SELECT foods.id, foods.name, foods.category,
+       COUNT(DISTINCT ingredients.recipe_id) AS used_count,
+       (SELECT COUNT(*)
+        FROM foods_diets AS own
+        WHERE own.food_id = foods.id
+          AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = own.diet_id) = 1) AS only_diets
+FROM foods
+LEFT JOIN ingredients ON ingredients.food_id = foods.id
+WHERE foods.id = 55
+GROUP BY foods.id, foods.name, foods.category;
+
+-- On Delete Food & Foods, reads the diets that would be left with no food if food 55 goes: diets where it is the only food.
+SELECT diets.id, diets.name
+FROM foods_diets
+JOIN diets ON diets.id = foods_diets.diet_id
+WHERE foods_diets.food_id = 55
+AND (SELECT COUNT(*) FROM foods_diets AS others WHERE others.diet_id = foods_diets.diet_id) = 1
+ORDER BY diets.name;
+
+-- On Foods, reads the ids of the diets that exclude food 55, for the ticks.
+SELECT diet_id FROM foods_diets WHERE food_id = 55 ORDER BY diet_id;
