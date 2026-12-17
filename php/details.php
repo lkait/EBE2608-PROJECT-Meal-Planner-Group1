@@ -86,7 +86,10 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
         <?php endif; ?>
     </div>
     <div class="col-lg-6">
-        <img id="recipe-image" src="<?= esc_html($imageSrc) ?>" class="img-fluid rounded w-100" alt="<?= esc_html($recipe["title"]) ?>">
+        <!-- The picture is cut to 4:3 like the cards, so a tall photo never pushes the ingredients far down on a phone. -->
+        <div class="ratio ratio-4x3">
+            <img id="recipe-image" src="<?= esc_html($imageSrc) ?>" class="object-fit-cover rounded" alt="<?= esc_html($recipe["title"]) ?>">
+        </div>
     </div>
 </div>
 
