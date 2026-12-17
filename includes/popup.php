@@ -86,6 +86,21 @@ function label_more_button($hiddenCount, $names, $group, $subject, $extraClass =
     return '<button type="button" class="' . esc_html($classes) . '" data-bs-toggle="modal" data-bs-target="#labelsPopup" title="Show All ' . esc_html($group) . '" aria-label="' . esc_html($label) . '" data-group="' . esc_html($group) . '" data-subject="' . esc_html($subject) . '" data-labels="' . esc_html(json_encode($names)) . '">+ ' . esc_html($hiddenCount) . '</button>';
 }
 
+// On every list of labels, builds the list: returns a "chip-list" with every name as a chip, then the "+ N" button hidden. The script js/label_fit.js shows only the chips that fit $lines lines (1 for a row, 2 for a card) & writes N, so no list has a fixed count. $chipClass is the look of the chips.
+function fit_chips($names, $group, $subject, $chipClass = "diet-chip", $lines = 1)
+{
+    $html = '<div class="chip-list" data-fit-chips data-fit-lines="' . esc_html((int) $lines) . '">';
+    foreach ($names as $name) {
+        $html .= '<span class="' . esc_html($chipClass) . ' chip-item" title="' . esc_html($name) . '">' . esc_html($name) . '</span>';   // The title shows the whole name when the chip is cut.
+    }
+
+    // The button starts hidden: with the script off every chip shows, so no "+ N" is needed.
+    if (count($names) > 0) {
+        $html .= label_more_button(count($names), $names, $group, $subject, "d-none");
+    }
+    return $html . '</div>';
+}
+
 // On every page with "+ N" labels, returns the one popup that lists all labels of a group & the script that fills it from the button that opened it ($root is "" at the root & "../" in php/), or an empty text when the page has them already.
 function label_popup($root)
 {
@@ -105,6 +120,41 @@ function label_popup($root)
     $html .= '</div>';
     $html .= '</div>';
     $html .= '<script src="' . esc_html($root) . 'js/label_popup.js" defer></script>   <!-- Fills the popup with the labels of the "+ N" button that opened it. -->';
+    $html .= '<script src="' . esc_html($root) . 'js/label_fit.js" defer></script>   <!-- Shows the labels that fit each list & writes the count on its "+ N" button. -->';
+
+    return $html;
+}
+
+/* ========== Picture popup ========== */
+
+// On every enlargeable recipe picture, builds a button with the picture inside that opens the picture popup on a single click, like a link: the title is its alt text & the popup's title, the link ($link, or "" for none) is where the popup leads.
+function picture_button(string $title, string $src, string $classes = "", string $link = "", bool $newTab = false): string
+{
+    $html = '<button type="button" class="' . esc_html(trim("picture-button " . $classes)) . '" data-bs-target="#picturePopup" data-bs-toggle="modal" title="Show Larger Picture" aria-label="Show Larger Picture Of ' . esc_html($title) . '" data-title="' . esc_html($title) . '" data-src="' . esc_html($src) . '" data-link="' . esc_html($link) . '"' . ($newTab ? " data-new-tab" : "") . '>';
+    $html .= '<img src="' . esc_html($src) . '" alt="' . esc_html($title) . '">';
+    $html .= '</button>';
+    return $html;
+}
+
+// On every page with enlargeable pictures, returns the one popup that shows the larger picture & the script that fills it from the button that opened it ($root is "" at the root & "../" in php/), or an empty text when the page has them already.
+function picture_popup($root)
+{
+    static $written = false;   // True once the popup is on the page, so a page that asks twice still gets 1 popup.
+    if ($written) {
+        return "";
+    }
+    $written = true;
+
+    $html = '<div class="modal fade" id="picturePopup" tabindex="-1" aria-labelledby="picturePopup_title" aria-hidden="true">';
+    $html .= '<div class="modal-dialog modal-lg modal-dialog-centered">';
+    $html .= '<div class="modal-content">';
+    $html .= popup_top("picturePopup", "Picture");
+    $html .= '<div class="modal-body text-center"><a data-picture-link tabindex="-1" aria-hidden="true"><img src="" alt="" class="img-fluid rounded" data-picture-large></a></div>';   // A link only when the button gives an address: the title's link is the one a keyboard reaches.
+    $html .= popup_buttons("", "Close", "");
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '<script src="' . esc_html($root) . 'js/picture_popup.js" defer></script>   <!-- Fills the popup with the picture of the button that opened it. -->';
 
     return $html;
 }

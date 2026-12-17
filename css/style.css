@@ -17,6 +17,8 @@
     --color-field-border: #8A8378;   /* The edge of a form field. 3.8:1 on white (fields need 3:1). */
     --color-line: #E5E0D8;           /* Lines between parts & card edges (decoration only), & the filter header of a list. */
     --color-section: #F0EBE3;        /* The box that sets a section (like a recipe list) apart from the page: between the page & the line color. Text 11.9:1 & muted text 6.4:1 on it. */
+    --color-table-head: #CBD9C8;     /* The header of every table & the calendar's weekday headings (Search Recipes, Admin Recipes, Find Recipe, Users, Meal Plans, Foods, Diets, Units, the Planner): pale green. Text 10.0:1. */
+    --color-table-head-weekend: #B0C4AC;   /* The calendar's Saturday & Sunday headings: a darker step of the same green, so they stay apart from the weekdays & from today's dark box. Text 7.9:1. */
     --color-error: #B91C1C;          /* Error messages, wrong fields, & Delete. 6.5:1 on white. */
     --color-error-hover: #991B1B;    /* Delete under the mouse. White text 8.3:1. */
 
@@ -49,7 +51,8 @@
     --table-fill-min-height: 12rem;  /* The least height of a list's rows that reach down to the footer, so a short window still shows rows. */
     --col-picture: 5rem;             /* The width of a recipe list's Picture column: the picture, 64px, & the cell's padding. */
     --col-creator: 8.5rem;           /* The width of a recipe list's Creator column: it holds "Creator removed" on one line. */
-    --filter-gap: 0.5rem;            /* The one space between the controls of a recipe list's filter row (Clear, each filter, & Apply), also between its columns. */
+    --clear-button-width: 4rem;      /* The width of the Clear button in a table's filter row. */
+    --filter-gap: 0.5rem;           /* The one space between the controls of a recipe list's filter row (Clear, each filter, & Apply), also between its columns. */
     --col-time: 7.85rem;             /* The width of a recipe list's Time column: its filter holds the longest text, "Max 15m", whole (text 67.6px, field padding & edges 50px, cell padding 8px). */
     --col-serves: 3.95rem;           /* The width of a recipe list's Serves column: its filter holds "Any" or 3 digits whole (text 28.9px, field padding & edges 26px, cell padding 8px). */
     --col-diets: 9rem;               /* The width of a recipe list's Diets column on a narrow wide screen: 8rem, plus half of the 2.05rem the Serves column gave up, & 0.025rem for the rounding. */
@@ -68,9 +71,33 @@
     --focus-outline-gap: 2px;        /* The gap between that outline & the control's edge. */
     --check-label-gap: 0.5rem;       /* The space between a tick box & its label on a phone. */
     --check-size-phone: 1.5rem;      /* The width & height of a tick box on a phone, so it is easy to hit. */
+    --edit-icon-size: 1.75rem;       /* The width & height of the pencil of an Edit button: 28 px, inside the 44 px button. */
     --touch-size: 44px;              /* The least width & height of a button that is hard to hit, like a row's move parts & bin (WCAG 2.2, 2.5.5). */
+    --week-arrow-size: 2.5rem;       /* The size of the ‹ & › in the week line's buttons: 40 px, so the arrow fills most of the 44 px button. */
     --row-label-space: 2rem;         /* The height of a field's label & its gap, so a row's controls line up with its fields. */
     --menu-scroll-height: 16rem;     /* The height at which a menu under a field or a button starts to scroll. */
+    --menu-max-height: 30rem;        /* The most height of every dropdown menu: a menu with more items scrolls, one with fewer is only as tall as its items. */
+    --meal-row-picture: 5.5rem;      /* The width of a meal row's picture column: as wide as the row's inside is tall (88 px), so the picture is a square. */
+    --meal-row-name-width: 14rem;     /* The width of a meal row's title column on a wide screen: 72 of the 80 test titles stay on 1 line, a longer one wraps. */
+    --meal-row-label: 8rem;          /* The width of a meal row's "Diet-friendly:" & "Foods:" labels, so their chips start in one line. */
+    --meal-row-gap: 0.5rem;          /* The space between the stacked parts of a meal row under 992 px (the title & details, Adjust Servings, & the label lines). */
+    --meal-row-picture-phone: 3.3rem;   /* The width of a meal row's picture under 992 px: as wide as the title & its details are tall (title 24 px, details 21 px, & the 8 px gap), so the picture is a square there too. */
+    --card-glow-width: 0.25rem;      /* The width of the light glow round a recipe card that the mouse or the keyboard is on. */
+    --card-glow-color: rgba(var(--color-main-rgb), 0.2);   /* The color of that glow: the main color, light. */
+    --card-zoom: 1.06;               /* How far a card's picture grows inside its frame under the mouse. */
+    --card-hover-time: 0.2s;         /* How long a card's border & glow take to appear. */
+    --card-zoom-time: 0.3s;          /* How long a card's picture takes to grow. */
+    --grip-dot: 6px;                /* The width of one dot of the drag icon between a row's up & down buttons. */
+    --grip-pitch: 11px;              /* The space from one dot of the drag icon to the next: the icon is 3 dots wide & 2 high. */
+    --grip-gap: 0.125rem;            /* The space between the drag icon & the up & down buttons. */
+    --servings-field: 3.5rem;        /* The width of the Adjust Servings field between its - & + buttons: 3 digits whole. */
+    --meal-row-column-gap: 1rem;     /* The space between the columns of a meal row on a wide screen. */
+    --date-menu-width: 19rem;        /* The width of the Date filter's open menu: the switch of 4, a date field, & a month of 7 day columns. */
+    --date-menu-width-between: 37rem;   /* The width of the Date filter's open menu for Between: 2 months side by side, each as wide as the single month. */
+    --suggest-menu-width: 24rem;     /* The most width of the Recipe Name & Creator menus, & the width of the Recipe Name menu: wider than its field at any screen width (377 px at most). */
+    --recipe-details-width: 37rem;     /* The width of the Recipe page's details column & the Ingredients: the picture & the Instructions take the rest. */
+    --recipe-dates-height: 13rem;    /* The least height of the Recipe page's dates box on a wide screen: its header, 2 rows, & the count. The box grows to the height of the picture column. */
+    --recipe-gap: 1.5rem;            /* The space between the parts at the top of the Recipe page: the picture, the facts, & the dates table. */
 }
 
 /* ========== Bootstrap reads the site's variables ========== */
@@ -300,6 +327,11 @@ body > header {
     gap: 1rem;
 }
 
+/* The count at the right end of the title line ends level with the table's last column, which has the same space at its right. */
+.title-line .title-count {
+    padding-right: calc(var(--filter-gap) / 2);
+}
+
 /* Internal links have no underline. */
 .navbar .nav-link {
     text-decoration: none;
@@ -382,23 +414,67 @@ body > header {
     font-weight: var(--font-weight-bold);
 }
 
-/* A list row's or box's chips stay on one line: a name too long for its place is cut with "…" (its title shows it whole), & the "+ N" count always shows. */
+/* A list of labels takes the room of its line. With the script off, every label shows & the lines wrap. */
 .chip-list {
     display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
     min-width: 0;
 }
 
-.chip-list .diet-chip {
+.chip-list .chip-item {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+/* With the script on (it adds chip-fit), the labels stay on one line at their own width, & the script hides the ones that do not fit. */
+.chip-list.chip-fit {
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+/* A browser that runs scripts shows the same one line from the first paint, before the script has hidden any label, so nothing flashes & no height changes. A list that may fill several lines is not limited here. */
+@media (scripting: enabled) {
+    .chip-list[data-fit-lines="1"] {
+        flex-wrap: nowrap;
+        overflow: hidden;
+    }
+
+    .chip-list[data-fit-lines="1"] .chip-item {
+        flex-shrink: 0;
+    }
+}
+
+.chip-list.chip-fit .chip-item,
 .chip-list .chip-more {
     flex-shrink: 0;
+}
+
+/* In a table that sizes its columns by their content, a list of labels takes the cell's width & never widens the column. */
+.table-boxes .chip-list {
+    width: 0;
+    min-width: 100%;
+}
+
+/* On a wide screen, the column of a table's labels gets a share of the width, so more labels fit before "+ N". */
+@media (min-width: 992px) {
+    .table-boxes .labels-cell {
+        width: 45%;
+    }
+}
+
+/* A list that may fill several lines (data-fit-lines) keeps its wrap: the script hides the labels that do not fit the lines. */
+.chip-list.chip-fit-lines {
+    align-items: flex-start;
+}
+
+/* A first label wider than the whole line is cut with "…" (its title shows it whole). */
+.chip-list.chip-fit.chip-cut .chip-item:first-child {
+    flex-shrink: 1;
 }
 
 /* The "+ N" count is a button that opens the popup with every label: it looks like a chip & is underlined under the mouse. */
@@ -456,6 +532,56 @@ body > header {
 /* Turns the card's title bold under the mouse, like the Navbar links. */
 .recipe-card .card-title a:hover {
     font-weight: var(--font-weight-bold);
+}
+
+/* ========== Recipe card title ========== */
+
+/* Keeps the card's title on one line & cuts it with "…" when it is too long. */
+.recipe-card .card-title a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ========== Recipe card hover ========== */
+
+/* The picture's frame cuts the picture when it grows. */
+.recipe-card .card-img-link {
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+/* The card's border & glow take a moment to appear, & its picture takes a moment to grow. */
+.recipe-card {
+    transition: border-color var(--card-hover-time) ease, box-shadow var(--card-hover-time) ease;
+}
+
+.recipe-card .card-picture {
+    transition: transform var(--card-zoom-time) ease;
+}
+
+/* Shows the card is a link: its border turns main color with a light glow when the mouse is on its picture or title, or the keyboard is on its title. */
+.recipe-card:has(.card-title a:hover, .card-img-link:hover, .card-title a:focus-visible) {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 var(--card-glow-width) var(--card-glow-color);
+}
+
+/* Grows the picture a little inside its frame on the same events. */
+.recipe-card:has(.card-title a:hover, .card-img-link:hover, .card-title a:focus-visible) .card-picture {
+    transform: scale(var(--card-zoom));
+}
+
+/* For visitors who ask for less motion: no growing & no fading, the border & glow stay. */
+@media (prefers-reduced-motion: reduce) {
+    .recipe-card,
+    .recipe-card .card-picture {
+        transition: none;
+    }
+
+    .recipe-card:has(.card-title a:hover, .card-img-link:hover, .card-title a:focus-visible) .card-picture {
+        transform: none;
+    }
 }
 
 /* The card's byline, time, & servings line. */
@@ -642,6 +768,35 @@ body > header {
     display: inline;
 }
 
+/* The pencil of an Edit button, as large as the Styleguide says. */
+.edit-icon {
+    width: var(--edit-icon-size);
+    height: var(--edit-icon-size);
+    vertical-align: middle;
+}
+
+/* A button that holds only the pencil has no side space, so the pencil fits the touch size. */
+.btn:has(> .edit-icon) {
+    padding-inline: 0;
+}
+
+/* The white pencil stays hidden until the button is hovered or focused. */
+.edit-white {
+    display: none;
+}
+
+/* Under the mouse or keyboard focus, a button hides its grey pencil. */
+.btn:hover .edit-grey,
+.btn:focus-visible .edit-grey {
+    display: none;
+}
+
+/* Under the mouse or keyboard focus, a button shows its white pencil, which reads on the filled button. */
+.btn:hover .edit-white,
+.btn:focus-visible .edit-white {
+    display: inline;
+}
+
 /* A button or link as wide & as tall as the touch size, so it is easy to hit. */
 .touch-target {
     min-width: var(--touch-size);
@@ -762,9 +917,10 @@ body > header {
         padding-right: calc(var(--filter-gap) / 2);
     }
 
-    /* Recipe Name's filter starts with Clear, a filter gap away from the field. */
+    /* Recipe Name's filter starts with Clear, a filter gap away from the field, & both end level at the bottom under the field's title. */
     .recipe-table .filter-start {
         display: flex;
+        align-items: flex-end;
         gap: var(--filter-gap);
     }
 
@@ -815,12 +971,23 @@ body > header {
     }
 }
 
-/* Keeps the header, the filters with their titles, in view while the rows scroll. */
+/* Keeps the header, the filters with their titles, in view while the rows scroll. It lies over the rows' buttons (Bootstrap puts a button in a group at 2, & a focused one at 5). */
 .table-scroll thead th {
     position: sticky;
     top: 0;
-    z-index: 1;
-    background-color: var(--color-page);
+    z-index: 6;
+}
+
+/* A header cell with an open menu lies over the other cells & the rows, so the menu is never covered by their buttons. */
+.table-scroll thead th:has(.dropdown-menu.show) {
+    z-index: 20;
+}
+
+/* Every table's header (the recipe tables, the admin tables) has one shade. The recipe line also wins over the sticky bin column of Admin Recipes, so its header takes the shade too. */
+.table-scroll thead th,
+.table-scroll .recipe-table thead th,
+thead.table-head th {
+    background-color: var(--color-table-head);
 }
 
 /* The whole recipe list section on a wide screen (title line, filters, & rows) sits in one shaded box, so it is set apart from the page's other sections. */
@@ -831,9 +998,10 @@ body > header {
     padding: calc(var(--content-gap) / 2);
 }
 
-/* A recipe list's header, the titles with their filters, sits on a shaded band, as in the wireframe, so it is told apart from the rows. The sticky bin column of Admin Recipes takes the shade too. */
-.table-scroll .recipe-table thead th {
-    background-color: var(--color-line);
+/* Every dropdown menu is only as tall as its items, up to the same most height, then it scrolls. */
+.dropdown-menu {
+    max-height: var(--menu-max-height);
+    overflow-y: auto;
 }
 
 /* Every scrolling list has the same wide scroll bar: a light track & a darker thumb. */
@@ -900,6 +1068,18 @@ body > header {
     .table-boxes .action-cell {
         text-align: left;
     }
+}
+
+/* ========== Name menus ========== */
+
+/* A name that is wider than the menu is cut with "…", its tooltip shows it whole. */
+.suggest-menu {
+    max-width: var(--suggest-menu-width);
+}
+
+/* The Recipe Name field takes the table's spare width (up to 377 px), so its menu is always full width & never narrower than the field. */
+.filter-start .suggest-menu {
+    min-width: var(--suggest-menu-width);
 }
 
 /* ========== Touch size on a phone ========== */
@@ -997,10 +1177,17 @@ body > header {
     padding-top: var(--page-top-space);              /* The standard space under the Navbar, as the Admin Panel's boxes have. */
 }
 
-/* The arrows of the week line are at least as wide & tall as the touch size. */
+/* The arrows of the week line are at least as wide & tall as the touch size, with a large, bold ‹ & › centered inside, so they stand out. */
 .planner-arrow {
     min-width: var(--touch-size);
     min-height: var(--touch-size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: var(--week-arrow-size);
+    font-weight: 700;
+    line-height: 1;
 }
 
 /* The script adds weeks above & below the weeks & corrects the scroll position itself, so the browser's own correction is off on a page with weeks (it would follow the footer down). */
@@ -1053,4 +1240,477 @@ html:has(.planner-weeks) {
     .meal-slot-fields .form-select {
         width: auto;
     }
+}
+
+/* ========== Meal page: the recipe rows ========== */
+
+/* A recipe row of the meal in 2 lines side by side: the move part, the picture, the title over its details, Adjust Servings, the Diet-friendly line over the Foods line, & the bin. The columns stay the same from row to row. */
+.meal-row {
+    display: grid;
+    grid-template-columns: auto var(--meal-row-picture) var(--meal-row-name-width) auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "move image . servings . bin"
+        "move image title servings diets bin"
+        "move image details servings foods bin"
+        "move image . servings . bin";
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: var(--meal-row-column-gap);
+    align-items: start;
+}
+
+/* The move part at the left end of the row: the Up arrow, the grip turned on its side, & the Down arrow, one above the other. */
+.meal-row-move {
+    grid-area: move;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--grip-gap);
+}
+
+/* The grip is 3 columns of 2 dots drawn by the background, so its size is the same in every browser. */
+.meal-row-grip {
+    display: block;
+    width: calc(3 * var(--grip-pitch));
+    height: calc(2 * var(--grip-pitch));
+    background: radial-gradient(circle, var(--bs-secondary-color) calc(var(--grip-dot) / 2), transparent calc(var(--grip-dot) / 2 + 0.5px)) 0 0 / var(--grip-pitch) var(--grip-pitch);
+}
+
+/* A picture that opens the larger picture is a button without its own look: only the picture shows, & the mouse pointer says it can be pressed. */
+.picture-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* A recipe list's picture is the size of its column, 64px. A double click selects the button, never the picture's text. */
+.list-picture {
+    display: block;
+    user-select: none;
+}
+
+.list-picture img {
+    display: block;
+    width: 4rem;
+}
+
+/* The title in the picture popup leads to the recipe page: in the text color with no underline, bold under the mouse, like every internal link. */
+.picture-title-link {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.picture-title-link:hover {
+    font-weight: var(--font-weight-bold);
+}
+
+/* The picture fills the row's inside from top to bottom, cut to fit: its own size adds nothing to the row's height. */
+.meal-row-image {
+    grid-area: image;
+    align-self: stretch;
+    position: relative;
+    overflow: hidden;
+}
+
+.meal-row-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* A title longer than its column stays on one line & is cut with "…", its tooltip shows it whole. */
+.meal-row-title {
+    grid-area: title;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* In a recipe table, a title too long for its column stays on one line & is cut with "…" (its tooltip shows it whole). */
+.recipe-table .title-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.meal-row-details {
+    grid-area: details;
+}
+
+.meal-row-servings {
+    grid-area: servings;
+}
+
+.meal-row-diets {
+    grid-area: diets;
+}
+
+.meal-row-foods {
+    grid-area: foods;
+}
+
+.meal-row-bin {
+    grid-area: bin;
+}
+
+/* A meal row's "Diet-friendly:" & "Foods:" titles end at the same right edge, so their colons line up next to the labels they name. */
+.meal-row-label {
+    min-width: var(--meal-row-label);
+    text-align: right;
+}
+
+/* Under a wide screen, the row stacks: the picture, title, & bin on top, then Adjust Servings, then the 2 label lines, so nothing runs off the screen. */
+@media (max-width: 991.98px) {
+    .meal-row {
+        grid-template-columns: auto var(--meal-row-picture-phone) minmax(0, 1fr) auto;
+        grid-template-areas:
+            "move image title bin"
+            "move image details bin"
+            "move servings servings servings"
+            "move diets diets diets"
+            "move foods foods foods";
+        grid-template-rows: none;
+        row-gap: var(--meal-row-gap);
+    }
+}
+
+/* Adjust Servings: the group (-, number, +) is only as wide as its parts, & the number needs no browser arrows since the buttons do the job. */
+.servings-stepper {
+    width: fit-content;
+    flex-wrap: nowrap;
+}
+
+.servings-stepper .form-control {
+    width: var(--servings-field);
+    appearance: textfield;
+}
+
+.servings-stepper .form-control::-webkit-inner-spin-button,
+.servings-stepper .form-control::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+/* ========== The Planner calendar's heading: the day names & dates ========== */
+
+.calendar-head {
+    background-color: var(--color-table-head);
+    color: var(--color-text);
+}
+
+.calendar-head-weekend {
+    background-color: var(--color-table-head-weekend);
+    color: var(--color-text);
+}
+
+/* ========== Admin tables ========== */
+
+/* On a phone the admin tables are boxes of their own, so the shaded box of a wide screen has no frame there. */
+@media (max-width: 991.98px) {
+    .admin-box {
+        background-color: transparent;
+        border: 0;
+        padding: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    /* Every cell has the same space at its sides, so the gap between two filters is the filter gap, like the Recipes table. */
+    .admin-box .table > :not(caption) > * > * {
+        padding-left: calc(var(--filter-gap) / 2);
+        padding-right: calc(var(--filter-gap) / 2);
+    }
+
+    /* The first column's filter starts with Clear, a filter gap away from the field, & both end level at the bottom under the field's title. */
+    .admin-box .filter-start {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--filter-gap);
+    }
+
+    /* The Apply & Clear buttons of the filter row keep their width & stay on one line. */
+    .admin-box thead .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* Clear has one fixed width, so a table can start its first column's rows where the field after Clear starts. */
+    .admin-box .filter-start .btn {
+        width: var(--clear-button-width);
+    }
+
+    /* Meal Plans: the columns have fixed widths (Serves only fits 3 digits), so the User Name column takes the rest of the width. */
+    .meal-plan-list .table {
+        table-layout: fixed;
+    }
+
+    .meal-plan-list th:nth-child(2) { width: 14.3rem; }
+    .meal-plan-list th:nth-child(3) { width: 12.1rem; }
+    .meal-plan-list th:nth-child(4) { width: 10.5rem; }
+    .meal-plan-list th:nth-child(5) { width: 4.25rem; }
+    .meal-plan-list th:nth-child(6) { width: 4.8rem; }
+
+    /* Where Clear sits left of the first column's field, the first column's text starts where that field starts: after Clear & the filter gap. */
+    .clear-beside-title tbody td:first-child {
+        padding-left: calc(var(--filter-gap) / 2 + var(--clear-button-width) + var(--filter-gap));
+    }
+}
+
+/* From 1200 px the Recipe Name column gets more width, & from 1400 px as much as the longest recipe name needs. */
+@media (min-width: 1200px) {
+    .meal-plan-list th:nth-child(2) { width: 21.3rem; }
+}
+
+@media (min-width: 1400px) {
+    .meal-plan-list th:nth-child(2) { width: 28rem; }
+}
+
+/* ========== Recipe page & Recipe form ========== */
+
+/* The parts that the Recipe page's links jump to stop below the sticky Navbar (3.7 rem) & the page's top space, so the Navbar never covers their filters & fields. */
+#add-to-planner,
+#planner-week,
+#meal-dates {
+    scroll-margin-top: calc(3.7rem + var(--page-top-space));
+}
+
+/* The Add To Planner fields are only as wide as their longest value: the full date, & "Breakfast" with its arrow (as the Meal page's slot fields). */
+.planner-fields .form-control,
+.planner-fields .form-select {
+    width: auto;
+}
+
+/* The last row of the fields gives back its own bottom space, so the dates table sits one page gap (--recipe-gap) under the Add To Meal row. */
+.planner-fields {
+    margin-bottom: -1rem;
+}
+
+/* Adjust Servings has the same space under its label as the other fields (the Meal page's rows keep their tighter space). Bootstrap's mb-1 is !important, so this one must be too. */
+.planner-fields .planner-servings .form-label {
+    margin-bottom: 0.5rem !important;
+}
+
+/* From 992 to 1199 px the details column is as narrow as its Add To Meal row allows & the dates box is shorter (header & 1 row), so both columns end level. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    :root {
+        --recipe-details-width: 36rem;
+        --recipe-dates-height: 11rem;
+    }
+}
+
+/* The bottom of the Recipe page: the Instructions & the Ingredients, one above the other on a phone. */
+.recipe-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--recipe-gap);
+}
+
+/* The top of the Recipe page: the picture, the facts with Add To Planner, & under them the dates table. */
+.recipe-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--recipe-gap);
+}
+
+/* The left column holds the picture with the diet labels under it, the right column Serves & Time, Plan This Recipe, & the dates table. */
+.recipe-left,
+.recipe-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--recipe-gap);
+    min-width: 0;
+}
+
+.recipe-picture {
+    position: relative;
+    aspect-ratio: 4 / 3;
+}
+
+.recipe-picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* On a wide screen the picture column is as wide as the Instructions column below it & the details column as wide as the Ingredients column (the same split & gap in both rows). The details column holds the facts, Add To Planner, & under them the dates table, the picture beside both. */
+@media (min-width: 992px) {
+    .recipe-top,
+    .recipe-bottom {
+        grid-template-columns: minmax(0, 1fr) var(--recipe-details-width);
+    }
+
+    /* The dates box takes the height the right column has left under Plan This Recipe, so both columns end level, & the rows scroll inside it under the fixed header. */
+    .recipe-dates {
+        flex: 1 1 0;
+        min-height: var(--recipe-dates-height);
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dates-table {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+
+    .dates-table .table-scroll {
+        height: 100%;
+    }
+
+    /* Removes Bootstrap's bottom margin of the table, so with 4 rows the content is exactly as tall as the box & no row is cut under the header. */
+    .dates-table .table {
+        margin-bottom: 0;
+    }
+}
+
+/* The dates table's columns & filters are only as wide as their content needs, with less space around the cells & smaller controls, so 6 columns fit half the page. */
+@media (min-width: 992px) {
+    /* The cells have the same space at their sides as every filter row (the filter gap between two filters), & each filter fills its column. */
+    .dates-table .table > :not(caption) > * > * {
+        padding: 0.25rem calc(var(--filter-gap) / 2);
+        font-size: 0.8125rem;
+    }
+
+    .dates-table .filter-menu,
+    .dates-table .filter-menu-wide,
+    .dates-table .date-filter .form-select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dates-table .form-select,
+    .dates-table .form-control,
+    .dates-table .btn:not(.touch-target) {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8125rem;
+        min-height: 0;
+    }
+
+    .dates-table .form-select {
+        padding-left: 0.4rem;
+        padding-right: 1.4rem;
+        background-position: right 0.3rem center;
+        background-size: 12px 9px;
+    }
+
+    /* The columns have fixed widths, so the Date field is the widest & Adjusted Servings the narrowest that still holds its title & its stepper with Save. The Date takes what is left. */
+    .dates-table .table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .dates-table th:nth-child(1) { width: 3.75rem; }
+    .dates-table th:nth-child(2) { width: 5.75rem; }
+    .dates-table th:nth-child(4) { width: 8rem; }
+    .dates-table th:nth-child(5) { width: 7.5rem; }
+    .dates-table th:nth-child(6) { width: 4.25rem; }
+
+    /* Adjust Servings in a row has smaller buttons & a narrower field: 3 digits of the smaller text. */
+    .dates-table .servings-stepper .form-control {
+        width: 2.75rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* A slot of the Recipe page's week is clicked to fill the date & meal time, & holds the "+ Add" button at its bottom right once chosen. */
+.recipe-week [data-day] {
+    cursor: pointer;
+    position: relative;
+}
+
+.slot-with-add {
+    padding-bottom: 2.5rem !important;   /* Bootstrap's p-2 is !important, so this one must be too. It leaves room for the button under the titles. */
+}
+
+.slot-add {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+}
+
+/* ========== Date filter ========== */
+
+/* The open menu has the width of its switch, field, & month, or of 2 months side by side for Between (never wider than the screen). */
+.date-menu {
+    width: var(--date-menu-width);
+}
+
+.date-menu-between {
+    width: var(--date-menu-width-between);
+    max-width: calc(100vw - 2rem);
+}
+
+/* The Start Date & the End Date columns sit side by side & stack when the menu is too narrow for both. */
+.date-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.date-column {
+    flex: 1 1 15rem;
+    min-width: 0;
+}
+
+/* A day that can't be chosen is pale & shows no hover. */
+.date-day-off,
+.date-day-off:hover {
+    background: none;
+    color: var(--bs-secondary-color);
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* The calendar's top line: the arrow, the month's name, & the arrow. */
+.date-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+/* The weekdays & the days: 7 equal columns. */
+.date-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.125rem;
+    text-align: center;
+}
+
+.date-calendar-weekday {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+/* A day is a round button; a day of another month is paler, & the chosen day is dark. */
+.date-day {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--color-text);
+}
+
+.date-day:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+.date-day-other {
+    color: var(--bs-secondary-color);
+}
+
+.date-day-chosen,
+.date-day-chosen:hover {
+    background-color: var(--color-text);
+    color: var(--bs-body-bg);
+    font-weight: 600;
 }
