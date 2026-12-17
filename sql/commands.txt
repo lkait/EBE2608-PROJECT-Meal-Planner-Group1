@@ -4174,3 +4174,6 @@ UPDATE recipes SET image = 'c76b5f49ba155b258ce8fccb6d4fb0e9.jpg' WHERE id = 62 
 INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES (24, 55, 8, 0.5, 'red, sliced');
 INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES (24, 84, 1, 150, 'cherry, halved');
 UPDATE instructions SET description = 'Mix the chickpeas, the cucumber, the pepper, the onion, the tomatoes, and the parsley.' WHERE recipe_id = 24 AND sort_order = 1;
+
+-- Gives 1 more recipe its own picture in place of the default one, the file stored under a random name as an upload names it.
+UPDATE recipes SET image = '328219b5160c6e1e610cb74a6d848a2b.jpg' WHERE id = 80 AND image = 'default.jpg';
