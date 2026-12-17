@@ -122,9 +122,10 @@ function time_filter_phone($choice)
 // On call with the filters, every food, the id of the filter form ("" inside it), & a text that starts each id, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking.
 function foods_filter_menu($filters, $allFoods, $formId, $idStart)
 {
+    $offset = $idStart === "wide" ? ' data-bs-offset="84,2"' : "";   // In the table, moves the menu 84 px right (the Apply column's width) to the table's edge, & 2 px below the field.
     $html = '<div class="dropdown" data-foods-dropdown>';
-    $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-expanded="false" aria-label="Filter by foods" data-foods-label>' . esc_html(foods_filter_label($filters["food_in"], $filters["food_out"], $filters["food_mode"])) . '</button>';
-    $html .= '<div class="dropdown-menu p-3 fw-normal foods-menu" data-foods-menu>';
+    $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}"' . $offset . ' aria-expanded="false" aria-label="Filter by foods" data-foods-label>' . esc_html(foods_filter_label($filters["food_in"], $filters["food_out"], $filters["food_mode"])) . '</button>';
+    $html .= '<div class="dropdown-menu dropdown-menu-end p-3 fw-normal foods-menu" data-foods-menu>';   // The menu's right edge lines up with the field's, so the menu opens to the left & stays inside the table.
     $html .= '<div class="d-flex flex-column flex-lg-row gap-3 foods-menu-body">';   // The Category half at the left (above on a phone), the Foods half at the right.
     $html .= foods_filter_categories($allFoods, $idStart);
     $html .= '<div class="foods-half">' . foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart);
