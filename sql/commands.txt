@@ -3873,3 +3873,36 @@ AND NOT EXISTS (
     WHERE ingredients.recipe_id = 25 AND foods_diets.diet_id = diets.id
 )
 ORDER BY diets.name;
+
+-- On the Admin Panel, counts the units, for the Units box.
+SELECT COUNT(*) AS total FROM units;
+
+-- On the Admin Panel, counts the units that an ingredient uses, for the Units box.
+SELECT COUNT(DISTINCT unit_id) AS total FROM ingredients;
+
+-- On Units, reads the units whose name holds the typed text (here nothing typed), with the number of recipes that use each.
+SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count
+FROM units
+LEFT JOIN ingredients ON ingredients.unit_id = units.id
+WHERE units.name LIKE '%%'
+GROUP BY units.id, units.name
+ORDER BY units.name;
+
+-- On Units, reads unit 1 with the number of recipes that use it.
+SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count
+FROM units
+LEFT JOIN ingredients ON ingredients.unit_id = units.id
+WHERE units.id = 1
+GROUP BY units.id, units.name;
+
+-- On Add Unit & Edit Unit, looks for a unit with the typed name, to refuse a name that exists.
+SELECT id, name FROM units WHERE name = 'gram';
+
+-- On Add Unit, adds a unit (here a test unit).
+INSERT INTO units (name) VALUES ('test unit');
+
+-- On Edit Unit, saves the name of unit 1 (here its own name).
+UPDATE units SET name = 'gram' WHERE id = 1;
+
+-- On Delete Unit, deletes unit 9999 (no such unit, so nothing is deleted).
+DELETE FROM units WHERE id = 9999;
