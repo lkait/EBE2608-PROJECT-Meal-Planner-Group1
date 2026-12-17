@@ -2,7 +2,7 @@
 /* ========== Diet checks: the name, description, foods, id, & filters sent, the delete's password, the addresses, & the messages ========== */
 
 require_once __DIR__ . "/diet_read.php";   // Reads the diet a name points to, & the foods that exist.
-require_once __DIR__ . "/unit_read.php";   // Reads the hash of the admin's password, which Foods & Units check before a delete too.
+require_once __DIR__ . "/user_read.php";   // Reads the hash of the admin's password, which Foods & Units check before a delete too.
 require_once __DIR__ . "/food_read.php";   // Loads escape_like(), which makes the filter's % & _ plain characters.
 
 // The server checks every value again, because a browser check can be switched off.
@@ -218,7 +218,7 @@ function check_diet_delete_password($connect, $accountId, $sent)
         return "Please enter your password.";   // A list sent as the password (password[]=x) counts as none.
     }
 
-    $hash = read_admin_password_hash($connect, $accountId);   // The hash saved for the admin, or null when the account is gone.
+    $hash = read_password_hash($connect, $accountId);   // The hash saved for the admin, or null when the account is gone.
     if ($hash === null || !password_verify($sent, $hash)) {
         return "Incorrect password.";
     }

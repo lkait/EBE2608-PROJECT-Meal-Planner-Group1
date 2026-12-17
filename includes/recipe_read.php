@@ -1,5 +1,5 @@
 <?php
-/* ========== Recipe read: one recipe with its parts, its diets, & the password hash for a delete ========== */
+/* ========== Recipe read: one recipe with its parts, & its diets ========== */
 
 /* ========== One recipe ========== */
 
@@ -93,14 +93,4 @@ function read_recipe_diets($connect, $recipeId)
     mysqli_stmt_execute($stmt);                                              // Runs the query.
     $rows = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // One row for each diet the recipe fits.
     return array_column($rows, "name");                                      // The diets' names only.
-}
-
-// On call with a connection & an account id, reads the hash of the account's password: Returns the hash, or null when no account has this id.
-function read_account_password_hash($connect, $accountId)
-{
-    $stmt = mysqli_prepare($connect, "SELECT password FROM users WHERE id = ?");   // Prepares the query, with a placeholder (?) for the account id.
-    mysqli_stmt_bind_param($stmt, "i", $accountId);                                // Puts the account id into the placeholder, as a whole number.
-    mysqli_stmt_execute($stmt);                                                    // Runs the query.
-    $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));                      // The account's row, or null when no account has this id.
-    return $row === null ? null : $row["password"];                                // The hash, never the password as typed.
 }

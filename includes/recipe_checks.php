@@ -1,7 +1,7 @@
 <?php
 /* ========== Recipe checks: the basics, the image, the rows, the recipe id, who may change a recipe, & the delete's password & popup text ========== */
 
-require_once __DIR__ . "/recipe_read.php";   // Loads read_account_password_hash(), which reads the hash a delete checks the password against.
+require_once __DIR__ . "/user_read.php";   // Loads read_password_hash(), which reads the hash a delete checks the password against.
 
 // The server checks the same rules as the browser, because a browser check can be switched off.
 
@@ -268,7 +268,7 @@ function check_recipe_delete_password($connect, $accountId, $sent)
         return "Please enter your password.";   // A list sent as the password (password[]=x) counts as none.
     }
 
-    $hash = read_account_password_hash($connect, $accountId);   // The hash saved for the account, or null when the account is gone.
+    $hash = read_password_hash($connect, $accountId);   // The hash saved for the account, or null when the account is gone.
     if ($hash === null || !password_verify($sent, $hash)) {
         return "Incorrect password.";
     }
