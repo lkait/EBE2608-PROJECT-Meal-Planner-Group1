@@ -3539,3 +3539,9 @@ UPDATE recipes SET image = 'e7b32b2a9ff9b20c439f359db4fd21bf.jpg' WHERE id = 56 
 UPDATE recipes SET image = '05c88eaef483733049c8dabe054465a8.jpg' WHERE id = 76 AND image = 'default.jpg';
 UPDATE recipes SET image = '5bca4042c02498fb7eab10f8db0e007c.jpg' WHERE id = 78 AND image = 'default.jpg';
 UPDATE recipes SET image = 'a93994a1ba18d47a5bb28fb93cb8c831.jpg' WHERE id = 79 AND image = 'default.jpg';
+
+-- Adds the place of each recipe in its meal, so the recipes of a meal keep the order the user gives them.
+ALTER TABLE meals_recipes ADD COLUMN `position` SMALLINT UNSIGNED NOT NULL DEFAULT 0 AFTER servings;
+
+-- Numbers the recipes already in each meal 1, 2, 3, by title and then id.
+UPDATE meals_recipes JOIN (SELECT meals_recipes.meal_id, meals_recipes.recipe_id, ROW_NUMBER() OVER (PARTITION BY meals_recipes.meal_id ORDER BY recipes.title, recipes.id) AS number FROM meals_recipes JOIN recipes ON recipes.id = meals_recipes.recipe_id) AS numbered ON numbered.meal_id = meals_recipes.meal_id AND numbered.recipe_id = meals_recipes.recipe_id SET meals_recipes.`position` = numbered.number;
