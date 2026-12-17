@@ -7,8 +7,6 @@ require_once __DIR__ . "/meal_checks.php";   // Loads add_days(), which counts d
 const WEEKS_BEFORE = 0;   // The weeks shown before the first week on opening: 0 starts on this week, 1 starts on last week.
 const WEEKS_AFTER = 2;    // The weeks shown after the first week on opening: with 0 before, this week & the next 2 make 3 weeks.
 
-const MEAL_TIMES = ["Breakfast", "Lunch", "Dinner"];   // The 3 meal times, which are the 3 rows of a week's grid.
-
 const DAY_NAMES = [1 => "Monday", 2 => "Tuesday", 3 => "Wednesday", 4 => "Thursday", 5 => "Friday", 6 => "Saturday", 7 => "Sunday"];   // The weekday names, numbered as the week starts on Monday: the header's columns & the Day filter's choices.
 
 // On call with a week's Monday, returns the 7 days of the week, Monday first, like "2026-12-07".

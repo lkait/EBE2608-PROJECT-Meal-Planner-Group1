@@ -56,18 +56,17 @@ function read_next_free_slot($connect, $userId, $today, $hour)
         $taken[$row["meal_date"] . "|" . $row["meal_time"]] = true;
     }
 
-    $mealTimes = ["Breakfast", "Lunch", "Dinner"];
     $firstSlot = $hour < 11 ? 0 : ($hour < 16 ? 1 : 2);   // Today's search starts at the meal time the clock is in.
 
     for ($day = 0; $day <= 60; $day++) {
         $date = add_days($today, $day);
         for ($slot = ($day === 0 ? $firstSlot : 0); $slot < 3; $slot++) {
-            if (!isset($taken[$date . "|" . $mealTimes[$slot]])) {
-                return ["date" => $date, "time" => $mealTimes[$slot]];
+            if (!isset($taken[$date . "|" . MEAL_TIMES[$slot]])) {
+                return ["date" => $date, "time" => MEAL_TIMES[$slot]];
             }
         }
     }
-    return ["date" => $today, "time" => $mealTimes[$firstSlot]];   // Every slot is full: today's slot, which the Meal page then calls taken.
+    return ["date" => $today, "time" => MEAL_TIMES[$firstSlot]];   // Every slot is full: today's slot, which the Meal page then calls taken.
 }
 
 // On call with a connection & a search word, reads up to 20 recipes whose title holds the word, in title order. An empty word finds every recipe.

@@ -1,6 +1,8 @@
 <?php
 /* ========== Meal checks: the dates, the meal time, the servings, & the picked recipes ========== */
 
+const MEAL_TIMES = ["Breakfast", "Lunch", "Dinner"];   // The 3 meal times the meals table allows, in the order of a day: the rows of a week's grid & the choices of every Meal Time menu.
+
 // On call with a value sent in the address or a form, checks it as a date: Returns the date as "2026-12-10", or null when it is no text, no "year-month-day" shape, not a real day (like 2026-02-30), or a year before 2000 or after 2100.
 function read_date($sent)
 {
@@ -38,8 +40,7 @@ function add_days($date, $days)
 // On call with a value sent for the meal time, returns it when it is Breakfast, Lunch, or Dinner, & null for anything else.
 function read_meal_time($sent)
 {
-    $mealTimes = ["Breakfast", "Lunch", "Dinner"];   // The 3 meal times the meals table allows.
-    if (is_string($sent) && in_array($sent, $mealTimes, true)) {
+    if (is_string($sent) && in_array($sent, MEAL_TIMES, true)) {
         return $sent;
     }
     return null;

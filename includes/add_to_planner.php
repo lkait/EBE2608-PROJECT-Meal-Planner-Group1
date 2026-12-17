@@ -4,6 +4,7 @@
 require_once __DIR__ . "/escape.php";             // Loads esc_html(), which makes every value safe to print.
 require_once __DIR__ . "/form_field.php";         // Builds one form row: label, field, & message.
 require_once __DIR__ . "/servings_stepper.php";   // Builds Adjust Servings, the - & + buttons around the servings field.
+require_once __DIR__ . "/meal_checks.php";        // Loads MEAL_TIMES, the choices of the Meal Time menu.
 
 // On call with the recipe's row (id, title, servings), the slot to start on (date, time, & the servings to show), the address that shows today's week without the script, & today's date as text, builds the Plan This Recipe form.
 // Returns it as HTML: a date, a meal time, Adjust Servings (the recipe's own servings filled in), & the Add button, each only as wide as its text needs.
@@ -22,7 +23,7 @@ function add_to_planner_form($recipe, $slot, $todayLink, $todayText)
     $html .= '<input type="hidden" name="action" value="add_to_meal">';   // Tells the page which send this is.
     $html .= '<div class="d-flex flex-wrap align-items-end column-gap-3 planner-fields">';                   // The fields side by side, wrapping onto a 2nd line when the column is narrow.
     $html .= '<div>' . form_field("Date *", "date", "date", $slot["date"], "required", "", "") . '</div>';
-    $html .= '<div>' . form_field("Meal Time *", "meal_time", "select", $slot["time"], "required", "", "", ["Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"]) . '</div>';
+    $html .= '<div>' . form_field("Meal Time *", "meal_time", "select", $slot["time"], "required", "", "", array_combine(MEAL_TIMES, MEAL_TIMES)) . '</div>';
     $html .= '<div class="mb-3 planner-servings">' . servings_stepper($recipeId, $recipe["title"], $slot["servings"], "") . '</div>';
     $html .= '<div class="mb-3"><button type="submit" name="do" value="save" class="btn btn-primary">Add To Meal</button></div>';
     $html .= '</div>';

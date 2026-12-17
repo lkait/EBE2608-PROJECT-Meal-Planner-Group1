@@ -425,7 +425,7 @@ show_header("../", "Meal", $navPage, true, $account["is_admin"], $account["first
                     <?= form_field("Date *", "date", "date", $dateValue, 'required aria-label="Date"', "", $errors["date"]) ?>
                 </div>
                 <div class="col-md-6 col-lg-auto">
-                    <?= form_field("Meal Time *", "meal_time", "select", $timeValue, 'required aria-label="Meal Time"', "", $errors["meal_time"], ["Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"]) ?>
+                    <?= form_field("Meal Time *", "meal_time", "select", $timeValue, 'required aria-label="Meal Time"', "", $errors["meal_time"], array_combine(MEAL_TIMES, MEAL_TIMES)) ?>
                 </div>
 
                 <!-- Sets the meal's slot to the 2 fields without saving: the page reloads with every value kept, & Save saves the slot. -->

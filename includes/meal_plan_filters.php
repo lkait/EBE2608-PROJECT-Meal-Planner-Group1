@@ -17,7 +17,7 @@ function read_meal_plan_filters($get)
 
     // The meal time: only the 3 real values count, anything else means every meal time.
     $mealTime = $get["meal_time"] ?? "";
-    $filters["meal_time"] = in_array($mealTime, ["Breakfast", "Lunch", "Dinner"], true) ? $mealTime : "";
+    $filters["meal_time"] = in_array($mealTime, MEAL_TIMES, true) ? $mealTime : "";
 
     $filters["serves"] = read_serves_filter($get["serves"] ?? "");   // A whole number 1 to 255, or 0 for every servings.
 
@@ -33,7 +33,7 @@ function read_meal_plan_filters($get)
 /** @param array<string, mixed> $filters */
 function meal_time_field(array $filters, string $id, string $formId = "", string $allLabel = "Any Meal Time"): string
 {
-    $choices = ["" => $allLabel, "Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"];   // Value => label.
+    $choices = ["" => $allLabel] + array_combine(MEAL_TIMES, MEAL_TIMES);   // Value => label: the "all" choice, then each meal time as its own label.
 
     $html = '<select class="form-select filter-menu-wide" id="' . esc_html($id) . '_time" name="meal_time" aria-label="Meal Time"' . ($formId === "" ? "" : ' form="' . esc_html($formId) . '"') . '>';
     foreach ($choices as $value => $label) {
