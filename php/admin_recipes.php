@@ -8,7 +8,7 @@ require_once "../includes/admin_links.php";        // Builds the summary boxes.
 require_once "../includes/admin_counts.php";       // Reads the counts for the summary boxes.
 require_once "../includes/recipe_list_view.php";   // Builds the filters of the recipe list.
 require_once "../includes/recipe_search.php";      // Checks the address values & reads the recipes that fit them.
-require_once "../includes/admin_recipe_rows.php";  // Builds the admin's rows with the bin, & the delete popups.
+require_once "../includes/admin_recipe_rows.php";  // Reads the planned-meal counts & builds the delete popups.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -40,18 +40,17 @@ $tickedNames = ticked_diet_names($allDiets, $filters["diets"]);   // The ticked 
 // The hint beside the count: what was checked when a diet is ticked, otherwise the wildcards of the typed filters.
 $hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames) : "* matches any letters, ? matches one letter.";
 
-show_header("../", "Admin Recipes", "dashboard", true, $account["is_admin"], $account["first_name"], true);
+$listOptions = ["bin" => true];   // The list's last column holds each recipe's bin, & the creators show their full names.
+
+show_header("../", "Admin Recipes", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
 echo admin_boxes($counts, "recipes", "", "recipe_form.php");   // The summary boxes with Recipes marked: the "+ Add Recipe" box opens the recipe form.
 ?>
 
 <!-- The filters above the list, then the rows with their bins or the note when nothing is found, then the delete popups. -->
 <link href="../css/recipe_filters.css" rel="stylesheet">   <!-- The look of the Time & Foods menus. -->
-<link href="../css/admin_recipes.css" rel="stylesheet">    <!-- The bin column & the tighter cells of this list. -->
-<div class="admin-recipes">
-<?= admin_recipe_header(recipe_list_header("admin_recipes.php", $filters, $allDiets, $allFoods, $count, $hint)) ?>
-<?= admin_recipe_rows("../", $recipes, "admin_recipes.php", $filters) ?>
-</div>
+<?= recipe_list_header("admin_recipes.php", $filters, $allDiets, $allFoods, $count, $hint, [], "fill", $listOptions) ?>
+<?= recipe_list_rows("../", $recipes, "admin_recipes.php", $filters, false, $listOptions) ?>
 <?= admin_recipe_popups($recipes, $mealCounts, $reopenId, $passwordError) ?>
 <script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Time & Foods menus. -->
 

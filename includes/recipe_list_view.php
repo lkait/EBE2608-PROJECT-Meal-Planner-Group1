@@ -39,11 +39,33 @@ function recipe_list_creator($recipe)
     return $recipe["first_name"] . " " . mb_substr($recipe["last_name"] ?? "", 0, 1) . ".";
 }
 
-// On every row & box, returns the address of the picture: the uploaded file, or the default picture when the recipe has none.
+// On every row & box, builds the creator as HTML: returns the short name of recipe_list_creator(), or with $full true the full name like "Aylin Kaya" & "Creator removed" in grey italics once the account is deleted.
+function recipe_list_creator_html($recipe, $full = false)
+{
+    if (!$full) {
+        return esc_html(recipe_list_creator($recipe));
+    }
+    if ($recipe["first_name"] === null) {
+        return '<em class="text-body-secondary">Creator removed</em>';
+    }
+    return esc_html($recipe["first_name"] . " " . ($recipe["last_name"] ?? ""));
+}
+
+// On every row & box of an admin's list, builds the bin: returns a button that opens the recipe's own delete popup, the one with the id "deleteRecipe" & the recipe's id.
+function recipe_list_bin($root, $recipe)
+{
+    $html = '<button type="button" class="btn btn-outline-danger" title="Delete Recipe" aria-label="Delete ' . esc_html($recipe["title"]) . '" data-bs-toggle="modal" data-bs-target="#deleteRecipe' . esc_html($recipe["id"]) . '">';
+    $html .= '<img src="' . $root . 'images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="' . $root . 'images/site/bin_white.svg" class="bin-icon bin-white" alt="">';
+    return $html . '</button>';
+}
+
+// On every row & box, returns the address of the picture: the uploaded file, or the default picture when the recipe has none or its file is missing.
 function recipe_list_image($root, $recipe)
 {
     $image = $recipe["image"] ?? null;   // The file name of the uploaded picture, or null when there is none.
-    if ($image === null || $image === "") {
+    $isMissing = $image === null || $image === "" || basename($image) !== $image   // A name with a folder in it is not a picture of the list.
+        || !is_file(__DIR__ . "/../images/recipes/" . $image);                       // The file was deleted or never uploaded, so the browser would show a broken picture.
+    if ($isMissing) {
         return $root . "images/recipes/default.jpg";
     }
     return $root . "images/recipes/" . rawurlencode($image);   // The file name is made safe for an address, so a space or a "?" in it can't break the picture.
@@ -102,7 +124,7 @@ function recipe_list_header(
     $hint,              // The words in the middle of the title line.
     $keepFields = [],   // Address values the filters keep, like ["id" => 3] on another person's Profile: each is sent again as a hidden field.
     $height = "tall",   // The table's length, set by each page from its own need: "tall" (32 rem of rows), "short" (about 4 rows), or "fill" (rows down to the footer on a wide, tall window).
-    $options = []       // For a page that holds the list in its own form: "form" (that form's id: the filters belong to it, no form & no phone top here, Apply & Clear send it as do=apply & do=clear), "add" (a last column of "+ Add" buttons), & "title" (the words at the left of the title line).
+    $options = []       // For a page that holds the list in its own form: "form" (that form's id: the filters belong to it, no form & no phone top here, Apply & Clear send it as do=apply & do=clear), "add" (a last column of "+ Add" buttons), & "title" (the words at the left of the title line), & "views" (the HTML of the Cards & List buttons: at the left of the title line with the count after them, & on the phone's count line), & "bin" (a last column of bins, each opening the recipe's delete popup: Admin Recipes).
 )
 {
     $formId = $options["form"] ?? "recipe_filters";   // The form the filters belong to: the header's own, or the page's.
@@ -118,21 +140,22 @@ function recipe_list_header(
     $countText = $count . ($count === 1 ? " recipe." : " recipes.");                           // Like "58 recipes.".
     $dietCount = count($filters["diets"]);                                                     // How many diets are ticked.
     $dietTitle = $dietCount > 0 ? "Diets (" . $dietCount . ")" : "Diets";                      // The Diets button names how many are ticked.
-    $phoneOtherUsed = recipe_list_is_filtered(array_merge($filters, ["search" => ""]));       // True when a filter behind the Filters button is in use.
 
     /* ---------- Phone: one search box & a Filters button ---------- */
 
     // The phone top is its own small form, shown below 992 px only (d-lg-none).
-    $html = '<form method="get" action="' . $action . '" class="d-lg-none page-first-line">';
+    $html = '<form method="get" action="' . $action . '" id="recipe_filters_phone" class="d-lg-none page-first-line">';
     $html .= $keepHtml;   // The kept values, like the Profile's id.
     $html .= '<div class="d-flex gap-2 mb-2">';
     $html .= '<input type="search" name="search" class="form-control" aria-label="Recipe Name" placeholder="Search Recipe Names" value="' . esc_html($filters["search"]) . '">';
-    $html .= '<button type="button" class="btn btn-outline-secondary flex-shrink-0" data-bs-toggle="collapse" data-bs-target="#phone_filters" aria-controls="phone_filters">Filters</button>';   // Never narrower than its word.
+    $html .= phone_filters_button("phone_filters");   // The shared Filters button, never narrower than its word.
     $html .= '</div>';
     $html .= '<p class="form-text mt-0 mb-2">' . esc_html($hint) . '</p>';   // The hint right under the search box.
 
-    // The other filters open under the button, like the Navbar's menu, & stay open when one is in use.
-    $html .= '<div class="collapse' . ($phoneOtherUsed ? " show" : "") . '" id="phone_filters">';
+    // The other filters open on their own full screen (the shared phone Filters), with Apply & Clear at the bottom.
+    $backNames = ["recipes.php" => "Search Recipes", "admin_recipes.php" => "Admin Recipes", "profile.php" => "Profile"];   // The words after the arrow at the top of the phone's Filters, by page.
+    $backName = $backNames[explode("?", basename($pageUrl))[0]] ?? "Back";                                                  // The page's name without its address values, like "Profile", else "Back".
+    $html .= phone_filters_start("phone_filters", $backName);
     $html .= '<div class="mb-2"><label for="phone_creator" class="form-label">Creator</label>';
     $html .= '<input type="text" class="form-control" id="phone_creator" name="creator" value="' . esc_html($filters["creator"]) . '"></div>';
     $html .= '<div class="mb-2"><label for="phone_serves" class="form-label">Serves</label>';
@@ -141,12 +164,13 @@ function recipe_list_header(
     $html .= recipe_list_diet_boxes($allDiets, $filters["diets"], "phone", "");
     $html .= '<div class="mb-2 mt-2"><label for="phone_time" class="form-label">Time</label>' . time_filter_phone($filters["time"]) . '</div>';
     $html .= '<p class="form-label mb-1">Foods</p>' . foods_filter_menu($filters, $allFoods, "", "phone");
-    $html .= '<div class="d-flex justify-content-between mt-3">';
-    $html .= '<button type="submit" class="btn btn-primary">Apply</button>';
-    $html .= '<a class="btn btn-outline-secondary" href="' . $action . '">Clear</a>';
-    $html .= '</div>';
-    $html .= '</div>';
-    $html .= '<p class="mt-2 mb-0">' . esc_html($countText) . '</p>';
+    $html .= phone_filters_end(table_filter_buttons("recipe_filters_phone", $pageUrl));
+    // The count, with the Cards & List buttons at its right where the page has them.
+    if (isset($options["views"])) {
+        $html .= '<div class="d-flex justify-content-between align-items-center gap-2 mt-2"><p class="mb-0">' . esc_html($countText) . '</p>' . $options["views"] . '</div>';
+    } else {
+        $html .= '<p class="mt-2 mb-0">' . esc_html($countText) . '</p>';
+    }
     $html .= '</form>';
 
     // A page that holds the list in its own form has no phone top here: its phone shows its own list.
@@ -161,10 +185,19 @@ function recipe_list_header(
 
     // The title line, shown from 992 px up: the title at the left (empty where the page has none), the hint in the center, & the count at the right.
     $titleHtml = isset($options["title"]) ? '<h2 class="h5 mb-0">' . esc_html($options["title"]) . '</h2>' : "";
+    $leftStart = '<div>';                            // The left part of the title line.
+    $countRight = esc_html($countText);              // The count at the right end.
+
+    // With the Cards & List buttons, the left part holds them & the count after them, & the right end stays empty.
+    if (isset($options["views"])) {
+        $leftStart = '<div class="d-flex align-items-center gap-3">';
+        $titleHtml = $options["views"] . '<span>' . esc_html($countText) . '</span>';
+        $countRight = "";
+    }
     $html .= '<div class="d-none d-lg-grid title-line page-first-line">';
-    $html .= '<div>' . $titleHtml . '</div>';
+    $html .= $leftStart . $titleHtml . '</div>';
     $html .= '<span class="small text-body-secondary text-center">' . esc_html($hint) . '</span>';
-    $html .= '<span class="text-end">' . esc_html($countText) . '</span>';
+    $html .= '<span class="text-end">' . $countRight . '</span>';
     $html .= '</div>';
 
     // Apply & Clear, written by the one function that every table uses. Inside the page's form they send that form (Apply reloads the page with the filters, Clear with none, everything else in the form is kept).
@@ -210,7 +243,8 @@ function recipe_list_header(
     $html .= '<th scope="col"><span class="form-label d-block mb-2">Foods</span>' . foods_filter_menu($filters, $allFoods, $formId, "wide") . '</th>';
 
     // The last column holds Apply at its right end, above each row's "+ Add" or bin. The invisible word keeps Apply level with the other filters.
-    $html .= '<th scope="col" class="last-cell"><span class="form-label d-block mb-2 invisible">Add</span>' . $buttons["apply"] . '</th>';
+    $lastTitle = ($options["bin"] ?? false) ? "Delete" : "Add";   // The invisible word of the last column: its rows' button.
+    $html .= '<th scope="col" class="last-cell"><span class="form-label d-block mb-2 invisible">' . $lastTitle . '</span>' . $buttons["apply"] . '</th>';
 
     $html .= '</tr></thead>';
     $html .= '<tbody>';
@@ -230,14 +264,17 @@ function recipe_list_table_end()
 // $recipes lists the recipes to show, each with "id", "title", "servings", "minutes", "image", "first_name", "last_name", "diets" (names), & "foods" (names).
 // $showAddLink is false where the viewer can't add a recipe for the list's person, like an admin on another person's Profile: then the empty box has no "+ Add Recipe" link.
 // $options is the same list as the header's: "form" (the list is inside the page's form: "Show Every Recipe" sends that form as do=clear, the titles open in a new tab so the page's unsaved changes stay, & only the wide screen's rows are written) & "add" (each row ends with "+ Add", which sends the form with add=<the recipe's id>).
+// Admin Recipes adds "bin" (each row & phone box has a bin that opens the recipe's delete popup, & the creators show their full names).
+// Search Recipes' Cards view adds "labels" (the HTML of the labels of the filters in use, put under the filters) & "cards" (the HTML of the cards, put in place of the rows & the phone's boxes).
 function recipe_list_rows($root, $recipes, $pageUrl, $filters, $showAddLink = true, $options = [])
 {
     $html = "";
     $hasOwnForm = !isset($options["form"]);   // True for every page that does not hold the list in its own form.
+    $hasBin = $options["bin"] ?? false;       // True on Admin Recipes: a bin on each row & box, & the creators' full names.
 
     // Nothing to show: the grey box says why & offers the way on, in place of rows.
     if (count($recipes) === 0) {
-        $html .= recipe_list_table_end();
+        $html .= recipe_list_table_end() . ($options["labels"] ?? "");   // The labels of the filters in use, in the Cards view only.
         $html .= '<div class="bg-body-tertiary border rounded p-4 text-center">';
         if (recipe_list_is_filtered($filters)) {
             $html .= '<p class="fw-semibold">No recipe matches these filters.</p>';
@@ -255,6 +292,11 @@ function recipe_list_rows($root, $recipes, $pageUrl, $filters, $showAddLink = tr
         return $html;
     }
 
+    // The Cards view: the labels & the cards in place of the rows & the boxes, on every screen.
+    if (isset($options["cards"])) {
+        return recipe_list_table_end() . ($options["labels"] ?? "") . $options["cards"] . label_popup($root);
+    }
+
     // One table row for each recipe, for a wide screen.
     foreach ($recipes as $recipe) {
         $link = $root . "php/details.php?id=" . urlencode($recipe["id"]);   // The address of the recipe page.
@@ -263,14 +305,18 @@ function recipe_list_rows($root, $recipes, $pageUrl, $filters, $showAddLink = tr
         $html .= '<td><img src="' . esc_html(recipe_list_image($root, $recipe)) . '" class="rounded" width="64" alt=""></td>';   // Empty alt: the title next to the picture already names it.
         $newTab = $hasOwnForm ? "" : ' target="_blank" rel="noopener" title="Opens in a new tab"';   // Inside the page's form the title opens in a new tab, so the unsaved changes stay.
         $html .= '<td><a class="fw-bold text-body text-decoration-none" href="' . esc_html($link) . '"' . $newTab . '>' . esc_html($recipe["title"]) . '</a></td>';
-        $html .= '<td class="text-nowrap">' . esc_html(recipe_list_creator($recipe)) . '</td>';
+        $creatorClass = $hasBin ? "text-break" : "text-nowrap";   // A full name may be long, so it wraps inside its column. A short name stays on 1 line.
+        $html .= '<td class="' . $creatorClass . '">' . recipe_list_creator_html($recipe, $hasBin) . '</td>';
         $html .= '<td class="text-nowrap">' . esc_html($recipe["minutes"]) . ' min</td>';
         $html .= '<td>' . esc_html($recipe["servings"]) . '</td>';
         $html .= '<td><div class="chip-list">' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN, "Diets", $recipe["title"]) . '</div></td>';   // The chips stay on 1 line, then "+ N".
-        $foodsSpan = ($options["add"] ?? false) ? "" : ' colspan="2"';   // With no column after Foods, the Foods cell runs to the table's end, under Apply.
+        $foodsSpan = (($options["add"] ?? false) || $hasBin) ? "" : ' colspan="2"';   // With no column after Foods, the Foods cell runs to the table's end, under Apply.
         $html .= '<td' . $foodsSpan . '><div class="chip-list">' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN, "Foods", $recipe["title"]) . '</div></td>';
         if ($options["add"] ?? false) {
             $html .= '<td class="text-end add-cell"><button type="submit" name="add" value="' . esc_html($recipe["id"]) . '" class="btn btn-outline-secondary">+ Add</button></td>';
+        }
+        if ($hasBin) {
+            $html .= '<td class="text-end add-cell">' . recipe_list_bin($root, $recipe) . '</td>';
         }
         $html .= '</tr>';
     }
@@ -290,11 +336,14 @@ function recipe_list_rows($root, $recipes, $pageUrl, $filters, $showAddLink = tr
         $html .= '<div class="border rounded p-3 mb-3">';
         $html .= '<div class="d-flex gap-3 mb-1">';
         $html .= '<img src="' . esc_html(recipe_list_image($root, $recipe)) . '" class="rounded align-self-start" width="64" alt="">';
-        $html .= '<div>';
+        $html .= $hasBin ? '<div class="flex-grow-1">' : '<div>';   // With the bin beside it, the text takes the spare width.
         $html .= '<a class="fw-bold text-body text-decoration-none d-inline-flex align-items-center touch-link text-break" href="' . esc_html($link) . '">' . esc_html($recipe["title"]) . '</a>';   // On a phone, the title link is as tall as the touch size.
-        $html .= '<p class="mb-1">Creator: ' . esc_html(recipe_list_creator($recipe)) . '</p>';
+        $html .= '<p class="mb-1">Creator: ' . recipe_list_creator_html($recipe, $hasBin) . '</p>';
         $html .= '<p class="mb-0">' . esc_html($recipe["minutes"]) . ' min &middot; Serves ' . esc_html($recipe["servings"]) . '</p>';
         $html .= '</div>';
+        if ($hasBin) {
+            $html .= '<div class="align-self-start">' . recipe_list_bin($root, $recipe) . '</div>';   // The bin at the top right of the box.
+        }
         $html .= '</div>';
         $html .= '<div class="chip-line mb-1"><strong>Diets:</strong><div class="chip-list">' . recipe_list_chips($recipe["diets"], LIST_DIETS_SHOWN, "Diets", $recipe["title"]) . '</div></div>';   // The chips stay on 1 line, then "+ N".
         $html .= '<div class="chip-line"><strong>Foods:</strong><div class="chip-list">' . recipe_list_chips($recipe["foods"], LIST_FOODS_SHOWN, "Foods", $recipe["title"]) . '</div></div>';
