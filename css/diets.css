@@ -86,7 +86,7 @@
     }
 }
 
-/* Save on the left, Cancel in the middle, & the bin on the right (rule 10.5). */
+/* Save on the left, Cancel in the middle, & the bin on the right. */
 .diet-save-line {
     display: grid;
     grid-template-columns: 1fr auto 1fr;

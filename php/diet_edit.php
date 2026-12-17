@@ -80,7 +80,7 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 
     <?= diet_foods_field($foods, $tickedIds, $errors["foods"] ?? "") ?>
 
-    <!-- The Save line of every form (rule 10.5): Save Diet on the left, Cancel in the middle, & the bin on the right, which opens the delete popup (switched off on Add Diet). -->
+    <!-- The Save line of every form: Save Diet on the left, Cancel in the middle, & the bin on the right, which opens the delete popup (switched off on Add Diet). -->
     <div class="diet-save-line mt-4">
         <div><button type="submit" class="btn btn-primary">Save Diet</button></div>
         <a href="<?= esc_html(diets_list_address($filter)) ?>" class="btn btn-outline-secondary">Cancel</a>

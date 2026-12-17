@@ -21,7 +21,7 @@ function go_back_with_problem($kind, $dietId, $text, $page)
     exit;
 }
 
-// Anything but the popup's form with Delete Diet (a GET, or a POST without Delete Diet) deletes nothing & goes back to Diets (rule 7.7).
+// Anything but the popup's form with Delete Diet (a GET, or a POST without Delete Diet) deletes nothing & goes back to Diets.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     header("Location: " . diets_list_address($filter));
     exit;

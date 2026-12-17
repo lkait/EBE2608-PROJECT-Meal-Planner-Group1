@@ -10,6 +10,8 @@ require_once "../includes/popup.php";          // Builds the confirm popup & the
 require_once "../includes/table.php";          // Builds the start & the end of an admin list's table, & Apply & Clear for the filter row.
 require_once "../includes/diet_read.php";      // Reads the diets with their counts.
 require_once "../includes/diet_checks.php";    // Reads the filter sent, builds the addresses, & reads the delete's kept problem.
+require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
+require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -17,6 +19,8 @@ $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log I
 $filter = read_diet_filter($_GET);            // The typed filter, or the filter of no text.
 $diets = read_diet_list($connect, $filter);   // The diets that match the filter, with the number of foods each excludes.
 $allCount = count_all_diets($connect);        // Every diet, for the count line.
+$dietNames = distinct_names(array_column(read_diet_list($connect, array_merge($filter, ["name" => ""])), "name"));                  // The diets the Description filter leaves.
+$descriptions = distinct_names(array_column(read_diet_list($connect, array_merge($filter, ["description" => ""])), "description"));   // The descriptions the Diet filter leaves.
 $problem = take_diet_delete_problem();        // The refused delete or wrong password that diet_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);        // The counts of the summary boxes.
 
@@ -37,10 +41,8 @@ echo admin_boxes($counts, "diets", "", "diet_edit.php");   // The summary boxes 
 <!-- The filters read the list only, so they are one GET form: the Diet & Description boxes & Apply & Clear sit in the table's header & belong to it, & Apply or Enter in a filter box sends it. -->
 <form method="GET" action="diets.php" id="dietFilters"></form>
 
-<!-- The message place: the hint for the wide view's filters, or the message after a change on every screen. -->
-<?php if ($message === null): ?>
-    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box, then press Apply. * matches any letters, ? matches one letter.</p>
-<?php else: ?>
+<!-- The message after a change, on every screen. The hint is in the table's box. -->
+<?php if ($message !== null): ?>
     <?php show_message($message); ?>
 <?php endif; ?>
 
@@ -58,17 +60,16 @@ echo admin_boxes($counts, "diets", "", "diet_edit.php");   // The summary boxes 
 </form>
 
 <?php
-// The filter row: Clear at the left of the Diet box, the Description box, & Apply above the bin column, written from fixed text & escaped values. The invisible word keeps Apply level with the boxes.
+// The filter row: the Diet box (Clear is at its left), the Description box, & Apply above the bin column, written from fixed text & escaped values.
 $filterBoxes = [
-    '<div class="d-flex gap-2">' . $buttons["clear"] . '<input type="text" class="form-control" form="dietFilters" name="diet" value="' . esc_html($filter["name"]) . '" maxlength="' . DIET_FILTER_MAX_LENGTH . '" placeholder="Diet" aria-label="Filter by Diet"></div>',
-    '<input type="text" class="form-control" form="dietFilters" name="description" value="' . esc_html($filter["description"]) . '" maxlength="' . DIET_FILTER_MAX_LENGTH . '" placeholder="Description" aria-label="Filter by Description">',
-    '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>',
+    name_menu_field("diet", "Diet", $filter["name"], "dietFilters", $dietNames),
+    name_menu_field("description", "Description", $filter["description"], "dietFilters", $descriptions),
+    $buttons["apply"],
 ];
 ?>
 
 <!-- The diets: each row has the diet's name (a link to Edit Diet), its description cut after one line, & Delete (a button that opens the popup). A phone shows each row as a card. -->
-<div class="diet-list">
-<?= table_start(["Diet", "Description", ""], $filterBoxes, true) ?>
+<?= admin_table_start("Type in a column's box, then press Apply. * matches any letters, ? matches one letter.", admin_total_text(count($diets), (int) $allCount, "diet", "diets"), ["Diet", "Description", ""], $filterBoxes, ["clear" => $buttons["clear"], "class" => "diet-list"]) ?>
 <?php foreach ($diets as $diet): ?>
     <tr class="align-middle">
         <td data-label="Diet"><a href="<?= esc_html(diet_edit_address($diet["id"], $filter)) ?>" class="fw-bold text-body text-decoration-none"><?= esc_html($diet["name"]) ?></a></td>
@@ -79,15 +80,14 @@ $filterBoxes = [
         </td>
     </tr>
 <?php endforeach; ?>
-<?= table_end() ?>
-</div>
+<?= admin_table_end() ?>
 
-<!-- Under the list: the count, or a note when nothing matches. -->
+<!-- Under the list: a note when nothing matches. -->
 <?php if ($diets === []): ?>
     <p>No diet found.</p>
-<?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= count($diets) === $allCount ? esc_html(count_text($allCount, "diet", "diets")) . ", alphabetical." : esc_html(count($diets)) . " of " . esc_html(count_text($allCount, "diet", "diets")) . ", alphabetical." ?></p>
 <?php endif; ?>
+
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the names in the text filters. -->
 
 <?php
 show_footer();
