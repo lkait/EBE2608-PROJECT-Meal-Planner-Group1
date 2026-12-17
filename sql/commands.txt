@@ -4144,3 +4144,10 @@ UPDATE users SET first_name = 'Daniel', last_name = 'Huber', email = 'daniel.hub
 
 -- On every popup that asks for the user's own password, reads the password hash of the logged-in user 1, to check the typed password.
 SELECT password FROM users WHERE id = 1;
+
+-- Gives 5 more recipes their own picture in place of the default one, each file stored under a random name as an upload names it.
+UPDATE recipes SET image = '67949f0949912d90daf69962baf2dc12.jpg' WHERE id = 54 AND image = 'default.jpg';
+UPDATE recipes SET image = '272632030b1dbe2dd054b9088bfbf5f7.jpg' WHERE id = 77 AND image = 'default.jpg';
+UPDATE recipes SET image = 'e2db715403470edc60bee0d32efc12e9.jpg' WHERE id = 66 AND image = 'default.jpg';
+UPDATE recipes SET image = '132f6579366317e9b3cb671f21c9ff0b.jpg' WHERE id = 72 AND image = 'default.jpg';
+UPDATE recipes SET image = 'f0ea273cb1840f758a22aa10e77dbfc3.jpg' WHERE id = 74 AND image = 'default.jpg';
