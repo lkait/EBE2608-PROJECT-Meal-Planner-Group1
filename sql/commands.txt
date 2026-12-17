@@ -3849,3 +3849,27 @@ UPDATE recipes SET image = '155ceb620e497d9c8b385cb7533ef17f.jpg' WHERE id = 27 
 
 -- Gives recipe 76 a new picture in place of the one it had.
 UPDATE recipes SET image = '8096f2352460f48ad3b8e416e6d1a52c.jpg' WHERE id = 76 AND image = '05c88eaef483733049c8dabe054465a8.jpg';
+
+-- On the Recipe page, counts the meals of user 3 that hold recipe 25 with no filter, for the note shown when the table is empty.
+SELECT COUNT(*) AS total FROM meals_recipes INNER JOIN meals ON meals.id = meals_recipes.meal_id WHERE meals.user_id = 3 AND meals_recipes.recipe_id = 25;
+
+-- On the Recipe page, reads the filled slots of user 3 from 17.12.2026 to 16.02.2027, to find the next free slot.
+SELECT meal_date, meal_time FROM meals WHERE user_id = 3 AND meal_date BETWEEN '2026-12-17' AND '2027-02-16';
+
+-- On the Recipe page, reads the ingredients of recipe 25 in their saved order.
+SELECT TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM ingredients.quantity)) AS quantity, units.name AS unit, foods.name AS food, ingredients.state
+FROM ingredients
+JOIN units ON units.id = ingredients.unit_id
+JOIN foods ON foods.id = ingredients.food_id
+WHERE ingredients.recipe_id = 25
+ORDER BY ingredients.id;
+
+-- On the Recipe page, reads the diets recipe 25 fits, A to Z.
+SELECT diets.name FROM diets
+WHERE EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = 25)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+    WHERE ingredients.recipe_id = 25 AND foods_diets.diet_id = diets.id
+)
+ORDER BY diets.name;

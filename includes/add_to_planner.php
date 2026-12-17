@@ -1,29 +1,31 @@
 <?php
-/* ========== Add To Planner: the form of the recipe page ========== */
+/* ========== Plan This Recipe: the form of the recipe page ========== */
 
-require_once __DIR__ . "/escape.php";        // Loads esc_html(), which makes every value safe to print.
-require_once __DIR__ . "/form_field.php";    // Builds one form row: label, field, & message.
-require_once __DIR__ . "/meal_checks.php";   // Loads add_days(), used to find the next free slot.
-require_once __DIR__ . "/meal_read.php";     // Loads read_next_free_slot().
+require_once __DIR__ . "/escape.php";             // Loads esc_html(), which makes every value safe to print.
+require_once __DIR__ . "/form_field.php";         // Builds one form row: label, field, & message.
+require_once __DIR__ . "/servings_stepper.php";   // Builds Adjust Servings, the - & + buttons around the servings field.
 
-// On call with a connection, the recipe's row (id, servings), & the logged-in account (id), builds the Add To Planner form.
-// Returns it as HTML: a date, a meal time, & servings (the recipe's own filled in), starting on the user's next free slot.
-// The form posts to the Meal page (meal.php), which checks everything again, plans the recipe in the slot, & lets it join a meal the slot has already.
-function add_to_planner_form($connect, $recipe, $account)
+// On call with the recipe's row (id, title, servings), the slot to start on (date, time, & the servings to show), the address that shows today's week without the script, & today's date as text, builds the Plan This Recipe form.
+// Returns it as HTML: a date, a meal time, Adjust Servings (the recipe's own servings filled in), & the Add button, each only as wide as its text needs.
+// The form posts to the Recipe page itself, which checks everything again, plans the recipe in the slot, lets it join a meal the slot has already, & refuses a meal that holds the recipe.
+// A slot clicked in the calendar sends the same form with its "+ Add" button.
+function add_to_planner_form($recipe, $slot, $todayLink, $todayText)
 {
-    date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
-    $slot = read_next_free_slot($connect, (int) $account["id"], date("Y-m-d"), (int) date("G"));   // The next slot with no meal.
     $recipeId = (int) $recipe["id"];
 
-    $html = '<h2 class="h4">Add To Planner</h2>';
-    $html .= '<form method="POST" action="meal.php">';
-    $html .= '<input type="hidden" name="picked[]" value="' . esc_html($recipeId) . '">';   // The recipe, already picked on the Meal page.
-    $html .= '<div class="row">';
-    $html .= '<div class="col-md-4">' . form_field("Date *", "date", "date", $slot["date"], "required", "", "") . '</div>';
-    $html .= '<div class="col-md-4">' . form_field("Meal Time *", "meal_time", "select", $slot["time"], "required", "", "", ["Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"]) . '</div>';
-    $html .= '<div class="col-md-4">' . form_field("Servings *", "servings_" . $recipeId, "number", $recipe["servings"], 'required min="1" max="255"', "Please adjust the serving size for your meal.", "") . '</div>';
+    // The title with the Today button opposite it: the button shows today's week in the calendar again. A phone has no calendar, so no button.
+    $html = '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">';
+    $html .= '<h2 class="h4 mb-0">Plan This Recipe</h2>';
+    $html .= '<a href="' . esc_html($todayLink) . '" class="btn btn-outline-secondary d-none d-lg-inline-flex text-nowrap" data-week-reset>Today: ' . esc_html($todayText) . '</a>';
     $html .= '</div>';
-    $html .= '<button type="submit" name="do" value="save" class="btn btn-primary">Add To Planner</button>';
+    $html .= '<form method="POST" action="details.php?id=' . esc_html(urlencode((string) $recipeId)) . '" id="addToMeal">';
+    $html .= '<input type="hidden" name="action" value="add_to_meal">';   // Tells the page which send this is.
+    $html .= '<div class="d-flex flex-wrap align-items-end column-gap-3 planner-fields">';                   // The fields side by side, wrapping onto a 2nd line when the column is narrow.
+    $html .= '<div>' . form_field("Date *", "date", "date", $slot["date"], "required", "", "") . '</div>';
+    $html .= '<div>' . form_field("Meal Time *", "meal_time", "select", $slot["time"], "required", "", "", ["Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"]) . '</div>';
+    $html .= '<div class="mb-3 planner-servings">' . servings_stepper($recipeId, $recipe["title"], $slot["servings"], "") . '</div>';
+    $html .= '<div class="mb-3"><button type="submit" name="do" value="save" class="btn btn-primary">Add To Meal</button></div>';
+    $html .= '</div>';
     $html .= '</form>';
 
     return $html;
