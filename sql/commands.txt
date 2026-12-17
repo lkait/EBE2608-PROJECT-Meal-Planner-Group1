@@ -3791,3 +3791,39 @@ SELECT id FROM meals WHERE user_id = 3 AND meal_date = '2026-12-05' AND meal_tim
 
 -- On the Meal page, finds up to 20 recipes whose title holds the typed word "ban", in title order.
 SELECT id, title, servings, minutes FROM recipes WHERE title LIKE '%ban%' ORDER BY title LIMIT 20;
+
+-- On the Admin Panel, counts the users, for the Users box.
+SELECT COUNT(*) AS total FROM users;
+
+-- On the Admin Panel, counts the admins, for the Users box.
+SELECT COUNT(*) AS total FROM users WHERE role = 'admin';
+
+-- On the Admin Panel, counts the blocked users, for the Users box.
+SELECT COUNT(*) AS total FROM users WHERE status = 'blocked';
+
+-- On the Admin Panel, counts the recipes, for the Recipes box.
+SELECT COUNT(*) AS total FROM recipes;
+
+-- On the Admin Panel, counts the recipes saved this week, for the Recipes box.
+SELECT COUNT(*) AS total FROM recipes WHERE YEARWEEK(created_at, 3) = YEARWEEK(CURDATE(), 3);
+
+-- On the Admin Panel, reads the users that fit the filters (here none typed or chosen), by id.
+SELECT id, first_name, last_name, email, role, status FROM users
+WHERE first_name LIKE '%%' AND last_name LIKE '%%' AND email LIKE '%%' AND CONCAT(first_name, ' ', last_name) LIKE '%%'
+AND (role = '' OR '' = '') AND (status = '' OR '' = '')
+ORDER BY id;
+
+-- On the Admin Panel's Role & Status changes & user delete, holds the active admins until the commit, so the last admin can't be removed by 2 saves at once.
+SELECT id FROM users WHERE role = 'admin' AND status = 'active' FOR UPDATE;
+
+-- On the Admin Panel, adds a user with a role (here a test user, with the hash of the test password).
+INSERT INTO users (first_name, last_name, email, password, role, status) VALUES ('Test', 'Admin', 'test.admin@example.com', '$2y$12$ZkZbKiH66YlXEKEwK0AAc.WBe6.biAaI2h3mv/HKUBJ0XE4rhRqOa', 'user', 'active');
+
+-- On the Admin Panel, saves the role of user 3 (here its own role).
+UPDATE users SET role = 'user' WHERE id = 3;
+
+-- On the Admin Panel, saves the status of user 3 (here its own status).
+UPDATE users SET status = 'active' WHERE id = 3;
+
+-- On the Admin Panel, deletes user 9999 (no such user, so nothing is deleted).
+DELETE FROM users WHERE id = 9999;
