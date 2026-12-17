@@ -3736,3 +3736,58 @@ FROM ingredients
 JOIN foods ON foods.id = ingredients.food_id
 GROUP BY ingredients.recipe_id, foods.id, foods.name
 ORDER BY ingredients.recipe_id, MIN(ingredients.id);
+
+-- On Add To Meal, checks that meal 12 is the logged-in user's own (user 3) & holds it until the commit.
+SELECT id FROM meals WHERE id = 12 AND user_id = 3 FOR UPDATE;
+
+-- On Add To Meal, reads the last position of meal 12, so the new recipe goes after the recipes already there.
+SELECT COALESCE(MAX(position), 0) AS last FROM meals_recipes WHERE meal_id = 12;
+
+-- On Add To Meal, adds recipe 25 with 4 servings to meal 12 at the next position (the last position 2 plus 1).
+INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (12, 25, 4, 3);
+
+-- On the Planner, the Meal page, & the Recipe page's calendar, reads the recipes of user 3's meals from Monday 14.12.2026 to Sunday 20.12.2026, in each meal's saved order (position, then title, then recipe id).
+SELECT meals.meal_date, meals.meal_time, recipes.title, meals_recipes.servings
+FROM meals
+JOIN meals_recipes ON meals_recipes.meal_id = meals.id
+JOIN recipes ON recipes.id = meals_recipes.recipe_id
+WHERE meals.user_id = 3 AND meals.meal_date BETWEEN '2026-12-14' AND '2026-12-20'
+ORDER BY meals.meal_date, meals_recipes.position, recipes.title, recipes.id;
+
+-- On the Meal page, reads recipe 25 with its title, servings, minutes, & picture file name, for its row in the meal.
+SELECT id, title, servings, minutes, image FROM recipes WHERE id = 25;
+
+-- On the Meal page, reads meal 12 of user 3 to open it for a change: the id in the address must belong to the logged-in user.
+SELECT id, meal_date, meal_time FROM meals WHERE id = 12 AND user_id = 3;
+
+-- On the Meal page, reads the recipes of meal 12 with their planned servings, in the saved order (position, then title, then recipe id).
+SELECT meals_recipes.recipe_id, meals_recipes.servings AS planned
+FROM meals_recipes
+JOIN recipes ON recipes.id = meals_recipes.recipe_id
+WHERE meals_recipes.meal_id = 12
+ORDER BY meals_recipes.position, recipes.title, recipes.id;
+
+-- On Save of a changed meal, sets the day & meal time of meal 12 of user 3 (here its own values), inside one transaction.
+UPDATE meals SET meal_date = '2026-12-05', meal_time = 'Dinner' WHERE id = 12 AND user_id = 3;
+
+-- On Save of a changed meal, takes out the old recipe rows of meal 12, so the new list can take their place.
+DELETE FROM meals_recipes WHERE meal_id = 12;
+
+-- On Save of a changed meal, puts the recipes of meal 12 back in the shown order, with position 1, 2, 3 (here recipes 21 & 50, 4 servings each).
+INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (12, 21, 4, 1);
+INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (12, 50, 4, 2);
+
+-- On Save of a new meal, saves the meal of user 3 on 01.03.2027 at Dinner.
+INSERT INTO meals (user_id, meal_date, meal_time) VALUES (3, '2027-03-01', 'Dinner');
+
+-- On Save of a new meal, saves its recipe (here recipe 25 with 4 servings) at position 1, in the meal just saved.
+INSERT INTO meals_recipes (meal_id, recipe_id, servings, position) VALUES (LAST_INSERT_ID(), 25, 4, 1);
+
+-- On the Meal page, deletes meal 9999 of user 3 (no such meal, so nothing is deleted).
+DELETE FROM meals WHERE id = 9999 AND user_id = 3;
+
+-- On the Meal page & the Recipe page, looks for the meal of user 3 in a slot: on 05.12.2026 at Dinner.
+SELECT id FROM meals WHERE user_id = 3 AND meal_date = '2026-12-05' AND meal_time = 'Dinner';
+
+-- On the Meal page, finds up to 20 recipes whose title holds the typed word "ban", in title order.
+SELECT id, title, servings, minutes FROM recipes WHERE title LIKE '%ban%' ORDER BY title LIMIT 20;
