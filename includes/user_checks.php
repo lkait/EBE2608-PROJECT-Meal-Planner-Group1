@@ -24,15 +24,6 @@ function read_user_filters($get)
     return $filters;
 }
 
-// On call with a typed filter text, builds the pattern for LIKE: Returns the text with "%" & "_" made plain letters, "*" turned into any letters, "?" into one letter, & a "%" at both ends.
-function like_pattern($text)
-{
-    $plain = str_replace(["\\", "%", "_"], ["\\\\", "\\%", "\\_"], $text);   // Makes the characters that mean something in LIKE plain letters.
-    $pattern = str_replace(["*", "?"], ["%", "_"], $plain);                  // The filter's own wildcards.
-
-    return "%" . $pattern . "%";
-}
-
 /* ========== The ids in the address ========== */
 
 // On call with a value from the address, reads a user's id: Returns the whole number above 0, or 0 for anything else ("abc", "-1", "0", "1.5", a list, nothing).

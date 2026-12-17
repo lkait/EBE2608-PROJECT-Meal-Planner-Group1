@@ -1,7 +1,7 @@
 <?php
 /* ========== Unit read: the units the Units page shows, & the unit a name or an id points to ========== */
 
-require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
 
 // On call with a connection & a search text (empty for every unit), reads the units whose name holds the text, with the number of recipes that use each: Returns rows with the id, the name, & the count, in the order of their names.
 function read_units($connect, $search)
@@ -10,7 +10,7 @@ function read_units($connect, $search)
     $sql = "SELECT units.id, units.name, COUNT(DISTINCT ingredients.recipe_id) AS used_count
             FROM units
             LEFT JOIN ingredients ON ingredients.unit_id = units.id
-            WHERE units.name LIKE ?
+            WHERE units.name LIKE ? ESCAPE '|'
             GROUP BY units.id, units.name
             ORDER BY units.name";
     $pattern = like_pattern($search);                                       // "%cup%", or "%%" (every unit) when nothing is typed.

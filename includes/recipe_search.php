@@ -1,7 +1,7 @@
 <?php
 /* ========== Recipe search: the search, the Creator & Serves filters, the Diets filter, & the Time & Foods filters ========== */
 
-require_once __DIR__ . "/user_checks.php";        // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
 require_once __DIR__ . "/food_read.php";        // Loads read_diets(), which reads every diet for the tick boxes.
 require_once __DIR__ . "/recipe_filters.php";   // Loads time_choice_limits(), which turns the Time choice into minutes.
 
@@ -75,8 +75,8 @@ function read_recipe_search($connect, $filters, $allDiets, $allFoods, $userId)
     $sql = "SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
             FROM recipes
             LEFT JOIN users ON users.id = recipes.user_id
-            WHERE recipes.title LIKE ?
-            AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE ?
+            WHERE recipes.title LIKE ? ESCAPE '|'
+            AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE ? ESCAPE '|'
             AND (? = 0 OR recipes.servings = ?)
             AND (? = 0 OR recipes.user_id = ?)
             AND (? = '' OR (

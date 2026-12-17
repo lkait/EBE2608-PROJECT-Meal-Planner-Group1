@@ -1,15 +1,10 @@
 <?php
 /* ========== Food read: the foods the lookup & the Foods page show, the food a name or an id points to, & the diets a delete would empty ========== */
 
-require_once __DIR__ . "/food_filter.php";   // Puts the Excluded By filter into the list's queries.
+require_once __DIR__ . "/food_filter.php";      // Puts the Excluded By filter into the list's queries.
+require_once __DIR__ . "/search_pattern.php";   // Loads escape_like() & like_pattern(), which make the typed text a pattern for LIKE.
 
 /* ========== The lookup ========== */
-
-// On call with a text, makes its % & _ plain characters for LIKE: Returns the text with a | in front of each |, %, & _ (the query's ESCAPE '|' reads them as themselves).
-function escape_like($text)
-{
-    return str_replace(["|", "%", "_"], ["||", "|%", "|_"], $text);
-}
 
 // On call with a connection & a typed text, finds the foods the ingredient row offers: Returns every matching row with the id & the name, the names that start with the text first, then the names that hold it, each from A to Z.
 function find_foods($connect, $text)
@@ -47,7 +42,7 @@ function food_select_sql()
 // On call with a connection, a search text, & the filter read by read_food_filter(), reads every food the list shows: Returns rows with the id, name, category, recipe count, & diet count, by category A to Z, then by name.
 function read_foods($connect, $search, $filter)
 {
-    $holds = "%" . str_replace(["*", "?"], ["%", "_"], escape_like($search)) . "%";   // A name that holds the text, * standing for any letters & ? for one letter.
+    $holds = like_pattern($search);   // A name that holds the text, * standing for any letters & ? for one letter.
     $part = food_filter_sql($filter);            // The filter's SQL, its types, & its values.
 
     // A food that no ingredient uses still comes back, with a count of 0 (LEFT JOIN). The category is a list of fixed words, so CAST sorts it by its letters, not by its place in the list.

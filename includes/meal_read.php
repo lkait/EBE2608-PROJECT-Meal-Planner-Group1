@@ -1,8 +1,9 @@
 <?php
 /* ========== Meal read: the meals of a week, the free slots, & the recipes to pick ========== */
 
-require_once __DIR__ . "/meal_checks.php";   // Loads MEAL_TIMES, the 3 meal times in the order of a day.
-require_once __DIR__ . "/dates.php";         // Loads add_days(), which counts days forward from a date.
+require_once __DIR__ . "/meal_checks.php";      // Loads MEAL_TIMES, the 3 meal times in the order of a day.
+require_once __DIR__ . "/dates.php";            // Loads add_days(), which counts days forward from a date.
+require_once __DIR__ . "/search_pattern.php";   // Loads escape_like(), which makes % & _ in the search word plain characters.
 
 // On call with a connection, a user id, & a Monday, reads the user's meals of that week: Returns recipes by day & meal time, like $week["2026-12-07"]["Lunch"] = list of ["title", "servings"].
 function read_week_meals($connect, $userId, $monday)
@@ -73,8 +74,8 @@ function read_next_free_slot($connect, $userId, $today, $hour)
 // On call with a connection & a search word, reads up to 20 recipes whose title holds the word, in title order. An empty word finds every recipe.
 function search_recipes($connect, $word)
 {
-    $sql = "SELECT id, title, servings, minutes FROM recipes WHERE title LIKE ? ORDER BY title LIMIT 20";
-    $pattern = "%" . addcslashes($word, "\\%_") . "%";                       // The word inside 2 wildcards, with a backslash before %, _, & \ so they are searched as typed.
+    $sql = "SELECT id, title, servings, minutes FROM recipes WHERE title LIKE ? ESCAPE '|' ORDER BY title LIMIT 20";
+    $pattern = "%" . escape_like($word) . "%";                              // The word inside 2 wildcards, with a | before %, _, & | so they are searched as typed.
     $stmt = mysqli_prepare($connect, $sql);
     mysqli_stmt_bind_param($stmt, "s", $pattern);
     mysqli_stmt_execute($stmt);

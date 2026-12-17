@@ -2,7 +2,6 @@
 /* ========== Diet checks: the name, description, foods, id, & filters sent, the delete's password, the addresses, & the messages ========== */
 
 require_once __DIR__ . "/diet_read.php";     // Reads the diet a name points to, & the foods that exist.
-require_once __DIR__ . "/food_read.php";     // Loads escape_like(), which makes the filter's % & _ plain characters.
 require_once __DIR__ . "/form_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
 
 // The server checks every value again, because a browser check can be switched off.
@@ -75,13 +74,6 @@ function read_diet_filter($get)
 function read_diet_delete_from($get)
 {
     return ($get["from"] ?? "") === "edit" ? "edit" : "list";
-}
-
-// On call with a filter text, builds the pattern for LIKE: Returns the text with % & _ made plain characters, * turned into any letters, ? into one letter, & a % at both ends.
-function diet_like_pattern($text)
-{
-    $plain = escape_like($text);                                      // The characters that mean something in LIKE become plain letters.
-    return "%" . str_replace(["*", "?"], ["%", "_"], $plain) . "%";   // The filter's own wildcards.
 }
 
 /* ========== The page's addresses ========== */

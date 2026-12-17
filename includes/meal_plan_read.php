@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
-require_once __DIR__ . "/date_filter.php";   // Loads date_filter_bounds(), the first & last day of the Date filter.
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
+require_once __DIR__ . "/date_filter.php";      // Loads date_filter_bounds(), the first & last day of the Date filter.
 
 // On the Meal Plans page, reads the meal plans on the days of the Date filter that match the other filters: returns one row per recipe of a meal, by date, then meal time, then recipe title.
 function read_meal_plans($connect, $filters)
@@ -11,10 +11,10 @@ function read_meal_plans($connect, $filters)
             INNER JOIN meals ON meals_recipes.meal_id = meals.id
             INNER JOIN users ON meals.user_id = users.id
             INNER JOIN recipes ON meals_recipes.recipe_id = recipes.id
-            WHERE CONCAT(users.first_name, ' ', users.last_name) LIKE ?
-            AND recipes.title LIKE ?
+            WHERE CONCAT(users.first_name, ' ', users.last_name) LIKE ? ESCAPE '|'
+            AND recipes.title LIKE ? ESCAPE '|'
             AND meals.meal_date BETWEEN ? AND ?
-            AND meals.meal_time LIKE ?
+            AND meals.meal_time LIKE ? ESCAPE '|'
             AND (? = 0 OR meals_recipes.servings = ?)
             ORDER BY meals.meal_date, meals.meal_time, recipes.title, users.last_name, users.first_name, meals_recipes.position";
 

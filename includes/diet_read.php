@@ -1,8 +1,7 @@
 <?php
 /* ========== Diet read: the diets the Diets page shows, the diet a name or an id points to, the foods a diet can exclude, & the foods it excludes ========== */
 
-require_once __DIR__ . "/food_read.php";     // Loads escape_like(), which makes the filter's % & _ plain characters.
-require_once __DIR__ . "/diet_checks.php";   // Loads diet_like_pattern(), which turns the typed filter into a pattern for LIKE.
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
 
 // A row of foods_diets means the diet EXCLUDES the food. Deleting a diet takes its rows, & the foods stay (ON DELETE CASCADE).
 
@@ -11,8 +10,8 @@ require_once __DIR__ . "/diet_checks.php";   // Loads diet_like_pattern(), which
 // On call with a connection & the filter (the name part & the description part, each an empty text for none), reads the diets: Returns rows with the id, name, description, & the number of foods the diet excludes, A to Z.
 function read_diet_list($connect, $filter)
 {
-    $nameHolds = diet_like_pattern($filter["name"]);                 // The pattern of the name filter, "%%" for none.
-    $descriptionHolds = diet_like_pattern($filter["description"]);   // The pattern of the description filter, "%%" for none.
+    $nameHolds = like_pattern($filter["name"]);                 // The pattern of the name filter, "%%" for none.
+    $descriptionHolds = like_pattern($filter["description"]);   // The pattern of the description filter, "%%" for none.
 
     // A diet with no description holds an empty text for the filter, & a diet that excludes no food still comes back with a count of 0 (LEFT JOIN).
     $sql = "SELECT diets.id, diets.name, diets.description, COUNT(foods_diets.food_id) AS food_count

@@ -1,13 +1,13 @@
 <?php
 /* ========== User read: the Users list & the counts of the admin rules ========== */
 
-require_once __DIR__ . "/user_checks.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which turns a typed filter into a pattern for LIKE, with * & ? as wildcards.
 
 // On call with a connection & the filters of read_user_filters(), reads the users that match: Returns each user's id, names, email, role, & status as a list, in the order they signed up.
 function read_users($connect, $filters)
 {
     $sql = "SELECT id, first_name, last_name, email, role, status FROM users
-            WHERE first_name LIKE ? AND last_name LIKE ? AND email LIKE ? AND CONCAT(first_name, ' ', last_name) LIKE ?
+            WHERE first_name LIKE ? ESCAPE '|' AND last_name LIKE ? ESCAPE '|' AND email LIKE ? ESCAPE '|' AND CONCAT(first_name, ' ', last_name) LIKE ? ESCAPE '|'
             AND (role = ? OR ? = '') AND (status = ? OR ? = '')
             ORDER BY id";
     $stmt = mysqli_prepare($connect, $sql);   // Prepares the query, with a placeholder (?) for each filter value.
