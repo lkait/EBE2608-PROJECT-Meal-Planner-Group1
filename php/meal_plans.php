@@ -5,6 +5,7 @@ require_once "../includes/db_connect.php";            // Opens the database conn
 require_once "../includes/access_check.php";          // The access check: who is logged in, checked against the database.
 require_once "../includes/layout.php";                // The header & footer of every page.
 require_once "../includes/table.php";                 // Builds Apply & Clear for the filter row.
+require_once "../includes/popup.php";                 // Builds the phone's full-screen Filters.
 require_once "../includes/meal_plan_filters.php";     // Reads the filters from the address & builds the filter fields.
 require_once "../includes/meal_plan_read.php";        // Reads the meal plans & counts them.
 require_once "../includes/admin_links.php";           // Builds the summary boxes.
@@ -30,7 +31,7 @@ $todayLink = meal_plan_link($filters, find_week_monday(date("Y-m-d")), true);   
 $buttons = table_filter_buttons("meal_plan_filters", $clearLink);               // Clear (left) & Apply (right) of the wide filter row, the same on every table.
 $phoneButtons = table_filter_buttons("meal_plan_phone", $clearLink);            // The same 2 buttons for the phone's form.
 
-show_header("../", "Meal Plans", "dashboard", true, $account["is_admin"], $account["first_name"], true);
+show_header("../", "Meal Plans", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
 echo admin_boxes($counts, "meal_plans", "");   // The summary boxes with Meal Plans marked, & the + Add box empty, since users plan their own meals.
 ?>
@@ -44,7 +45,7 @@ echo admin_boxes($counts, "meal_plans", "");   // The summary boxes with Meal Pl
 </div>
 
 <!-- Desktop: one form (GET) around the whole table, so the filters in the header are sent when Apply is pressed. -->
-<form method="GET" action="meal_plans.php" id="meal_plan_filters" class="d-none d-md-block">
+<form method="GET" action="meal_plans.php" id="meal_plan_filters" class="d-none d-lg-block">
     <input type="hidden" name="week" value="<?= esc_html($filters["week_start"]) ?>">   <!-- Keeps the open week when Apply is pressed. -->
     <!-- The line above the filters: the hint on the left, the badge on the right. Apply & Clear sit in the filter row. -->
     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -84,7 +85,7 @@ echo admin_boxes($counts, "meal_plans", "");   // The summary boxes with Meal Pl
                     <tr>
                         <td><?= esc_html($plan["first_name"]) ?> <?= esc_html($plan["last_name"]) ?></td>
                         <td><?= esc_html($plan["title"]) ?></td>
-                        <td><?= esc_html(format_meal_date($plan["meal_date"])) ?></td>
+                        <td class="text-nowrap"><?= esc_html(format_meal_date($plan["meal_date"])) ?></td>   <!-- The date stays on 1 line. -->
                         <td><?= esc_html($plan["meal_time"]) ?></td>
                         <td><?= esc_html($plan["servings"]) ?></td>
                     </tr>
@@ -95,34 +96,29 @@ echo admin_boxes($counts, "meal_plans", "");   // The summary boxes with Meal Pl
 </form>
 
 <!-- Phone: one search box for the user's name & a Filters button that opens the other filters. -->
-<form method="GET" action="meal_plans.php" id="meal_plan_phone" class="d-md-none mb-3">
+<form method="GET" action="meal_plans.php" id="meal_plan_phone" class="d-lg-none mb-3">
     <span class="badge text-bg-secondary mb-2">Read Only</span>                       <!-- Admins only read the meal plans here. -->
     <input type="hidden" name="week" value="<?= esc_html($filters["week_start"]) ?>">   <!-- Keeps the open week when Apply is pressed. -->
     <div class="d-flex gap-2 mb-2">
         <input type="search" class="form-control" id="p_user_name" name="user_name" value="<?= esc_html($filters["user_name"]) ?>" maxlength="100" placeholder="Search Names" aria-label="Search Names">
-        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#phoneFilters" aria-expanded="false" aria-controls="phoneFilters">Filters</button>
+        <?= phone_filters_button("phoneFilters") ?>
     </div>
 
-    <!-- The other filters stay folded until Filters is pressed. -->
-    <div class="collapse" id="phoneFilters">
-        <div class="mb-2">
-            <label class="form-label" for="p_recipe_name">Recipe Name</label>
-            <input type="text" class="form-control" id="p_recipe_name" name="recipe_name" value="<?= esc_html($filters["recipe_name"]) ?>" maxlength="100">
-        </div>
-        <div class="mb-2">
-            <label class="form-label" for="p_time">Meal Time</label>
-            <?php show_meal_time_field($filters, "p"); ?>
-        </div>
+    <!-- The other filters open on their own full screen, with Apply & Clear at the bottom. -->
+    <?= phone_filters_start("phoneFilters", "Meal Plans") ?>
+    <div class="mb-2">
+        <label class="form-label" for="p_recipe_name">Recipe Name</label>
+        <input type="text" class="form-control" id="p_recipe_name" name="recipe_name" value="<?= esc_html($filters["recipe_name"]) ?>" maxlength="100">
     </div>
-
-    <div class="d-flex gap-2">   <!-- Apply & Clear of the phone's filters. -->
-        <?= $phoneButtons["apply"] ?>
-        <?= $phoneButtons["clear"] ?>
+    <div class="mb-2">
+        <label class="form-label" for="p_time">Meal Time</label>
+        <?php show_meal_time_field($filters, "p"); ?>
     </div>
+    <?= phone_filters_end($phoneButtons) ?>
 </form>
 
 <!-- Phone: the meals under a gray bar for each date, one line per recipe. -->
-<div class="d-md-none">
+<div class="d-lg-none">
     <?php $lastDate = ""; ?>
     <?php foreach ($mealPlans as $plan): ?>
         <?php if ($plan["meal_date"] !== $lastDate): ?>
