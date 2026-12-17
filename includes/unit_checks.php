@@ -30,16 +30,34 @@ function read_unit_search($sent)
     return is_string($sent) ? mb_substr(trim($sent), 0, UNIT_NAME_MAX_LENGTH) : "";   // A list sent as the search gives an empty text.
 }
 
+// On call with the value sent as "add", reads it: Returns true only for the text "1" (the Add Unit box's address), so any other value or a list reads as no add row.
+function read_unit_add($sent)
+{
+    return $sent === "1";   // "abc", "0", an empty text, & a list (add[]=1) all give false.
+}
+
 // On call with a search text, builds the address of the Units list: Returns "units.php" with the search, left out when empty.
 function units_list_address($search)
 {
     return "units.php" . ($search === "" ? "" : "?search=" . rawurlencode($search));
 }
 
+// On call with a unit id & a search text, builds the address a Delete popup sends to: Returns "unit_delete.php" with the id & the search (left out when empty), so the delete goes back to the same list.
+function unit_delete_address($id, $search)
+{
+    return "unit_delete.php?id=" . $id . ($search === "" ? "" : "&search=" . rawurlencode($search));
+}
+
 // On call with a unit id & a search text, builds the address of the list with that unit's row in edit mode: Returns "units.php" with the search, the id, & the row's anchor.
 function unit_edit_address($id, $search)
 {
     return "units.php?" . ($search === "" ? "" : "search=" . rawurlencode($search) . "&") . "edit=" . $id . "#unit" . $id;
+}
+
+// On call with a search text, builds the address of the list with the empty Add row in edit mode: Returns "units.php" with the search, add=1, & the row's anchor, so a refused add comes back to its row.
+function unit_add_address($search)
+{
+    return "units.php?" . ($search === "" ? "" : "search=" . rawurlencode($search) . "&") . "add=1#unitadd";
 }
 
 /* ========== The checks ========== */
@@ -91,9 +109,9 @@ function check_unit_delete_password($connect, $accountId, $sent)
     return "";
 }
 
-/* ========== A refused rename, kept for the row it goes back to ========== */
+/* ========== A refused add or rename, kept for the row it goes back to ========== */
 
-// On call with the unit's id, the name sent, & the message, keeps them in the session: Units opens the row again with them, once.
+// On call with the unit's id ("add" for the empty Add row), the name sent, & the message, keeps them in the session: Units opens the row again with them, once.
 function keep_unit_row_problem($unitId, $name, $text)
 {
     $_SESSION["unit_row_problem"] = ["id" => $unitId, "name" => $name, "text" => $text];

@@ -1,5 +1,5 @@
 <?php
-/* ========== Units: the admin's list of the units a quantity can be in, with Add, Rename, & Delete, which opens a popup ========== */
+/* ========== Units: the admin's list of the units a quantity can be in, with Add (an empty row in edit mode), Rename, & Delete, which opens a popup ========== */
 
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
@@ -7,8 +7,7 @@ require_once "../includes/layout.php";          // The header & footer of every 
 require_once "../includes/admin_links.php";     // Builds the summary boxes.
 require_once "../includes/admin_counts.php";    // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";           // Builds the confirm popup & the refused popup.
-require_once "../includes/form_field.php";      // Builds one form row: label, field, server message, & hint.
-require_once "../includes/table.php";           // Builds the start & the end of an admin list's table.
+require_once "../includes/table.php";           // Builds the start & the end of an admin list's table, & Apply & Clear for the filter row.
 require_once "../includes/unit_read.php";       // Reads the units with their counts, & the unit an id points to.
 require_once "../includes/unit_checks.php";     // Reads the name & the id sent.
 require_once "../includes/unit_save.php";       // Adds & renames a unit.
@@ -25,7 +24,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $unit = read_unit($connect, read_unit_id($_POST["id"] ?? ""));   // The unit the id points to, or null for no id or a wrong id.
 
     if ($action === "add") {
-        $_SESSION["message"] = add_unit($connect, $name);
+        $result = add_unit($connect, $name);   // The message to show, with its type.
+
+        // A refused add goes back to the Add row, with the name sent & the message under it.
+        if ($result["type"] !== "success") {
+            keep_unit_row_problem("add", $name, $result["text"]);
+            header("Location: " . unit_add_address($search));
+            exit;
+        }
+        $_SESSION["message"] = $result;
     } elseif ($action === "rename") {
         $result = rename_unit($connect, $unit, $name);   // The message to show, with its type.
 
@@ -43,15 +50,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $units = read_units($connect, $search);         // The units the filter finds, with the number of recipes that use each.
-$editId = read_unit_id($_GET["edit"] ?? "");    // The id of the unit whose row shows in edit mode, or null for none.
-$rowProblem = take_unit_row_problem();          // The refused rename that the row shows again, or null: shown once.
+$isAdding = read_unit_add($_GET["add"] ?? null);                                  // True when the empty Add row shows at the top of the list.
+
+// The id of the unit whose row shows in edit mode, or null for none (the Add row is the only row in edit mode while it is open).
+$editId = $isAdding ? null : read_unit_id($_GET["edit"] ?? "");
+$rowProblem = take_unit_row_problem();          // The refused add or rename that the row shows again, or null: shown once.
 $problem = take_unit_delete_problem();  // The refused delete or wrong password that unit_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);  // The counts of the summary boxes.
 $message = take_message();              // The message after a change, shown in the list's message place instead of the hint.
 
+$buttons = table_filter_buttons("unitFilters", "units.php");   // Clear (left) & Apply (right) of the wide filter row, the same on every table.
+
 show_header("../", "Units", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
-echo admin_boxes($counts, "units", "");   // The summary boxes with Units marked.
+echo admin_boxes($counts, "units", "", "units.php?add=1");   // The summary boxes with Units marked: the "+ Add Unit" box opens the Add row.
 ?>
 <link href="../css/units.css" rel="stylesheet">   <!-- The style of the phone's unit cards. -->
 
@@ -59,21 +71,12 @@ echo admin_boxes($counts, "units", "");   // The summary boxes with Units marked
     <?= refused_popup("refusedUnit", "Can't Delete This Unit", $problem["text"]) ?>
 <?php endif; ?>
 
-<!-- The Add form: one field & its button, sent as a form (POST). -->
-<form method="POST" action="units.php" class="mb-4">
-    <input type="hidden" name="action" value="add">
-    <?= form_field("New Unit", "name", "text", "", 'required maxlength="' . UNIT_NAME_MAX_LENGTH . '"', "", "") ?>
-    <button type="submit" class="btn btn-primary">+ Add Unit</button>
-</form>
-
-<!-- The filter reads the list only, so it is a GET form: its box sits in the table's header, & Enter sends it. -->
-<form method="GET" action="units.php" id="unitFilters">
-    <button type="submit" class="visually-hidden" tabindex="-1">Apply</button>   <!-- Lets Enter in the Unit box send the form. -->
-</form>
+<!-- The filter reads the list only, so it is a GET form: its box & its Apply & Clear sit in the table's header, & Apply or Enter in the Unit box sends it. -->
+<form method="GET" action="units.php" id="unitFilters"></form>
 
 <!-- The message place: the hint for the wide view's filter, or the message after a change on every screen. -->
 <?php if ($message === null): ?>
-    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box to filter the list. * matches any letters, ? matches one letter.</p>
+    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box, then press Apply. * matches any letters, ? matches one letter.</p>
 <?php else: ?>
     <?php show_message($message); ?>
 <?php endif; ?>
@@ -84,36 +87,46 @@ echo admin_boxes($counts, "units", "");   // The summary boxes with Units marked
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
 </form>
 
-<!-- The units: each row has the pencil first, which opens the row for editing, then the name, & Delete last. A phone shows each row as a one-line card. -->
+<!-- The units: each row has the pencil first, which opens the row for editing, then the name, & Delete last. The empty Add row, when open, comes first. A phone shows each row as a one-line card. -->
 <div class="unit-list">
 <?php $unitFilter = '<input type="search" class="form-control" name="search" value="' . esc_html($search) . '" maxlength="' . UNIT_NAME_MAX_LENGTH . '" placeholder="Unit" aria-label="Filter by unit" form="unitFilters">'; ?>   <!-- The Unit filter, in the Unit column's header. -->
-<?= table_start(["Edit", "Unit", ""], ["", $unitFilter, ""]) ?>
-<?php foreach ($units as $unit): ?>
-    <?php if ((string) $unit["id"] === $editId): ?>   <!-- The unit whose pencil was pressed shows its edit row. -->
+
+<!-- Clear in the Edit column & Apply in the bin column: the filter row's ends. The invisible word keeps Apply level with the Unit box. -->
+<?= table_start(["Edit", "Unit", ""], [$buttons["clear"], $unitFilter, '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>'], true) ?>
+<?php
+// The empty Add row, when open, comes before the units.
+$rows = $isAdding ? array_merge([["id" => null, "name" => ""]], $units) : $units;
+?>
+<?php foreach ($rows as $unit): ?>
+    <?php $isAddRow = $unit["id"] === null; ?>   <!-- True for the empty Add row. -->
+    <?php if ($isAddRow || (string) $unit["id"] === $editId): ?>   <!-- The Add row, or the unit whose pencil was pressed, shows its edit row. -->
         <?php
-        $formId = "saveUnit" . $unit["id"];                                                     // The id of the row's form, which the name box belongs to.
-        $isKept = $rowProblem !== null && (string) $rowProblem["id"] === (string) $unit["id"];   // True when the row comes back from a refused rename.
-        $rowName = $isKept ? $rowProblem["name"] : $unit["name"];                                // The name the box shows: the one sent, or the saved one.
+        $rowKey = $isAddRow ? "add" : (string) $unit["id"];                                      // The key of the row: "add" for the Add row, else the unit's id.
+        $formId = $isAddRow ? "addUnit" : "saveUnit" . $unit["id"];                              // The id of the row's form, which the name box belongs to.
+        $isKept = $rowProblem !== null && (string) $rowProblem["id"] === $rowKey;                // True when the row comes back from a refused add or rename.
+        $rowName = $isKept ? $rowProblem["name"] : $unit["name"];                                // The name the box shows: the one sent, or the saved one (empty for the Add row).
         ?>
         <!-- The row in edit mode: ✓ saves & ✕ cancels in the Edit column, then the name box, & the bin greyed. -->
-        <tr class="align-top" id="unit<?= esc_html($unit["id"]) ?>">
+        <tr class="align-top" id="unit<?= esc_html($rowKey) ?>">
             <td class="text-nowrap">
                 <form method="POST" action="<?= esc_html(units_list_address($search)) ?>" id="<?= esc_html($formId) ?>" class="d-flex gap-1">
-                    <input type="hidden" name="action" value="rename">
-                    <input type="hidden" name="id" value="<?= esc_html($unit["id"]) ?>">
-                    <button type="submit" class="btn btn-outline-success touch-target" title="Save" aria-label="Save the unit <?= esc_html($unit["name"]) ?>">&#10003;</button>
-                    <a href="<?= esc_html(units_list_address($search)) ?>" class="btn btn-outline-danger touch-target" title="Cancel" aria-label="Cancel the changes">&#10005;</a>
+                    <input type="hidden" name="action" value="<?= $isAddRow ? "add" : "rename" ?>">
+                    <?php if (!$isAddRow): ?>
+                        <input type="hidden" name="id" value="<?= esc_html($unit["id"]) ?>">
+                    <?php endif; ?>
+                    <button type="submit" class="btn btn-outline-success touch-target" title="Save" aria-label="<?= $isAddRow ? "Save the new unit" : "Save the unit " . esc_html($unit["name"]) ?>">&#10003;</button>
+                    <a href="<?= esc_html(units_list_address($search)) ?>" class="btn btn-outline-danger touch-target" title="Cancel" aria-label="<?= $isAddRow ? "Cancel the new unit" : "Cancel the changes" ?>">&#10005;</a>
                 </form>
             </td>
             <td data-label="Unit">
-                <input type="text" class="form-control<?= $isKept ? " is-invalid" : "" ?>" name="name" value="<?= esc_html($rowName) ?>" required maxlength="<?= UNIT_NAME_MAX_LENGTH ?>" form="<?= esc_html($formId) ?>" aria-label="Name of the unit" aria-describedby="<?= esc_html($formId) ?>Hint">
+                <input type="text" class="form-control<?= $isKept ? " is-invalid" : "" ?>"<?= $isAddRow ? " autofocus" : "" ?> name="name" value="<?= esc_html($rowName) ?>" required maxlength="<?= UNIT_NAME_MAX_LENGTH ?>" form="<?= esc_html($formId) ?>" aria-label="Name of the unit" aria-describedby="<?= esc_html($formId) ?>Hint">
                 <?php if ($isKept): ?>
                     <div id="<?= esc_html($formId) ?>Hint" class="invalid-feedback d-block fw-bold">&#9888; <?= esc_html($rowProblem["text"]) ?></div>
                 <?php else: ?>
                     <div id="<?= esc_html($formId) ?>Hint" class="form-text">Up to <?= UNIT_NAME_MAX_LENGTH ?> characters.</div>
                 <?php endif; ?>
             </td>
-            <td class="text-end"><button type="button" class="btn btn-outline-danger" disabled aria-label="Delete Unit"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button></td>
+            <td class="text-end"><button type="button" class="btn btn-outline-danger touch-target" disabled aria-label="Delete Unit"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button></td>
         </tr>
     <?php else: ?>
     <tr class="align-middle" id="unit<?= esc_html($unit["id"]) ?>">
@@ -121,11 +134,11 @@ echo admin_boxes($counts, "units", "");   // The summary boxes with Units marked
         <td data-label="Unit" class="fw-bold"><?= esc_html($unit["name"]) ?></td>
         <td class="text-end text-nowrap">
             <!-- The bin opens the unit's popup: the refused popup with the reason for a unit in use, else the password popup. -->
-            <button type="button" class="btn btn-outline-danger" title="Delete Unit" aria-label="Delete <?= esc_html($unit["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteUnit<?= esc_html($unit["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+            <button type="button" class="btn btn-outline-danger touch-target" title="Delete Unit" aria-label="Delete <?= esc_html($unit["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteUnit<?= esc_html($unit["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
             <?php if ($unit["used_count"] > 0): ?>
                 <?= refused_popup("deleteUnit" . $unit["id"], "Can't Delete This Unit", check_unit_unused($unit), false) ?>
             <?php else: ?>
-                <?= confirm_popup("deleteUnit" . $unit["id"], "Confirmation: Delete This Unit?", "\"" . $unit["name"] . "\" is deleted. No recipe uses it.", "Delete Unit", "delete", "unit_delete.php?id=" . $unit["id"], true, unit_password_error($problem, $unit["id"])) ?>
+                <?= confirm_popup("deleteUnit" . $unit["id"], "Confirmation: Delete This Unit?", "\"" . $unit["name"] . "\" is deleted. No recipe uses it.", "Delete Unit", "delete", unit_delete_address($unit["id"], $search), true, unit_password_error($problem, $unit["id"])) ?>
             <?php endif; ?>
         </td>
     </tr>
@@ -138,7 +151,7 @@ echo admin_boxes($counts, "units", "");   // The summary boxes with Units marked
 <?php if ($units === []): ?>
     <p>No unit found.</p>
 <?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= $search !== "" ? esc_html(count($units) . " of " . $counts["units"] . " units match") : esc_html($counts["units"] . " units") ?></p>
+    <p class="text-body-secondary small mt-3"><?= $search !== "" ? esc_html(count($units) . " of " . count_text($counts["units"], "unit", "units") . " match") : esc_html(count_text($counts["units"], "unit", "units")) ?></p>
 <?php endif; ?>
 
 <?php
