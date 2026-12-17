@@ -3906,3 +3906,48 @@ UPDATE units SET name = 'gram' WHERE id = 1;
 
 -- On Delete Unit, deletes unit 9999 (no such unit, so nothing is deleted).
 DELETE FROM units WHERE id = 9999;
+
+-- On the Edit Diet page, reads every food with its category, A to Z by category & then by name, for the category menu & the food list.
+SELECT id, name, category FROM foods ORDER BY CAST(category AS CHAR), name;
+
+-- On the Admin Panel, counts the diets, for the Diets box.
+SELECT COUNT(*) AS total FROM diets;
+
+-- On the Admin Panel, counts the foods that some diet excludes, for the Diets box.
+SELECT COUNT(DISTINCT food_id) AS total FROM foods_diets;
+
+-- On Diets, reads the diets whose name & description hold the typed texts (here nothing typed), with the number of foods each excludes.
+SELECT diets.id, diets.name, diets.description, COUNT(foods_diets.food_id) AS food_count
+FROM diets
+LEFT JOIN foods_diets ON foods_diets.diet_id = diets.id
+WHERE diets.name LIKE '%%' ESCAPE '|' AND IFNULL(diets.description, '') LIKE '%%' ESCAPE '|'
+GROUP BY diets.id, diets.name, diets.description
+ORDER BY diets.name;
+
+-- On Diets, counts every diet, for the count line.
+SELECT COUNT(*) AS total FROM diets;
+
+-- On Edit Diet, reads diet 1 with the number of foods it excludes.
+SELECT diets.id, diets.name, diets.description, COUNT(foods_diets.food_id) AS food_count
+FROM diets
+LEFT JOIN foods_diets ON foods_diets.diet_id = diets.id
+WHERE diets.id = 1
+GROUP BY diets.id, diets.name, diets.description;
+
+-- On Add Diet & Edit Diet, looks for a diet with the typed name, to refuse a name that exists.
+SELECT id, name FROM diets WHERE name = 'Vegetarian';
+
+-- On Edit Diet, reads the ids of the foods diet 1 excludes, for the ticks.
+SELECT food_id FROM foods_diets WHERE diet_id = 1 ORDER BY food_id;
+
+-- On Add Diet, adds a diet with a name & a description (here a test diet).
+INSERT INTO diets (name, description) VALUES ('Test diet', 'Only for a test.');
+
+-- On Edit Diet, holds diet 1 until the commit, so 2 saves can't change it at once.
+SELECT id FROM diets WHERE id = 1 FOR UPDATE;
+
+-- On Edit Diet, saves the name & the description of diet 9999 (no such diet, so nothing changes).
+UPDATE diets SET name = 'Test diet', description = 'Only for a test.' WHERE id = 9999;
+
+-- On Edit Diet, takes out the old foods of diet 9999 (no such diet, so nothing is deleted), before the ticked foods are added.
+DELETE FROM foods_diets WHERE diet_id = 9999;
