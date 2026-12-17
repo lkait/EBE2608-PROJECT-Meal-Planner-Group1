@@ -12,6 +12,8 @@ require_once "../includes/user_read.php";       // Reads the users & counts them
 require_once "../includes/user_save.php";       // Saves a new user, a role, & a status, & deletes an account.
 require_once "../includes/user_popups.php";     // Builds the popups of the Users list.
 require_once "../includes/profile_read.php";    // Reads one user's row.
+require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
+require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -146,6 +148,9 @@ $filters = read_user_filters($_GET);         // The typed filters from the addre
 $users = read_users($connect, $filters);     // The users that match the filters.
 $totalUsers = count_users($connect);         // Every user, for the count line.
 $shownUsers = count($users);                 // The users that match.
+$firstNames = distinct_names(array_column(read_users($connect, array_merge($filters, ["first_name" => ""])), "first_name"));   // The first names the other filters leave.
+$lastNames = distinct_names(array_column(read_users($connect, array_merge($filters, ["last_name" => ""])), "last_name"));      // The last names the other filters leave.
+$emails = distinct_names(array_column(read_users($connect, array_merge($filters, ["email" => ""])), "email"));                // The emails the other filters leave.
 $isFiltered = implode("", $filters) !== "";  // True when any filter holds a value.
 $counts = read_admin_counts($connect);       // The counts of the summary boxes.
 
@@ -162,57 +167,36 @@ show_header("../", "Admin Panel", "dashboard", true, $account["is_admin"], $acco
 echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users marked, & "+ Add User", which opens the Add User popup.
 ?>
 
-<!-- The wide view: one form (GET) around the whole table, sent when Apply is pressed or Enter is pressed in a filter. -->
-<form method="GET" action="dashboard.php" id="user_filters" class="d-none d-lg-block">
-    <!-- The message place: the hint for the filters, or the message after a change. -->
-    <?php if ($message === null): ?>
-        <p class="text-body-secondary small mb-2">Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.</p>
-    <?php else: ?>
-        <?php show_message($message); ?>
-    <?php endif; ?>
+<!-- The message after a change, over the wide view (the phone shows it in its own form). -->
+<?php if ($message !== null): ?>
+    <div class="d-none d-lg-block"><?php show_message($message); ?></div>
+<?php endif; ?>
 
-    <table class="table align-middle">
-        <!-- The filters are the header, each under its column's title: the header stays at the top while the rows scroll. -->
-        <thead class="sticky-top table-light">
-            <tr class="align-top">
-                <th scope="col">
-                    <label class="form-label small fw-bold mb-1" for="d_first_name">First Name</label>
-                    <div class="d-flex gap-2">
-                        <?= $buttons["clear"] ?>   <!-- Clear, at the left end of the filter row. -->
-                        <input type="text" class="form-control" id="d_first_name" name="first_name" value="<?= esc_html($filters["first_name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="First Name">
-                    </div>
-                </th>
-                <th scope="col">
-                    <label class="form-label small fw-bold mb-1" for="d_last_name">Last Name</label>
-                    <input type="text" class="form-control" id="d_last_name" name="last_name" value="<?= esc_html($filters["last_name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Last Name">
-                </th>
-                <th scope="col">
-                    <label class="form-label small fw-bold mb-1" for="d_email">Email</label>
-                    <input type="text" class="form-control" id="d_email" name="email" value="<?= esc_html($filters["email"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Email">
-                </th>
-                <th scope="col">
-                    <label class="form-label small fw-bold mb-1" for="d_role">Role</label>
-                    <select class="form-select filter-menu" id="d_role" name="role">
-                        <?php foreach ($roleChoices as $value => $label): ?>
-                            <option value="<?= esc_html($value) ?>"<?= $filters["role"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </th>
-                <th scope="col">
-                    <label class="form-label small fw-bold mb-1" for="d_status">Status</label>
-                    <select class="form-select filter-menu" id="d_status" name="status">
-                        <?php foreach ($statusChoices as $value => $label): ?>
-                            <option value="<?= esc_html($value) ?>"<?= $filters["status"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </th>
-                <th scope="col" class="text-end">
-                    <span class="form-label small fw-bold mb-1 d-block invisible">Delete</span>
-                    <?= $buttons["apply"] ?>   <!-- Apply, at the right end of the filter row, above the bins. -->
-                </th>
-            </tr>
-        </thead>
-        <tbody>
+<!-- The filters read the list only, so they are one GET form: the controls in the table's header belong to it, & Apply or Enter in a box sends it. -->
+<form method="GET" action="dashboard.php" id="user_filters"></form>
+
+<?php
+// The filter row, one filter under each column's title: the boxes, the 2 choice lists, & Apply above the bins.
+$userFilters = [
+    name_menu_field("first_name", "First Name", $filters["first_name"], "user_filters", $firstNames),
+    name_menu_field("last_name", "Last Name", $filters["last_name"], "user_filters", $lastNames),
+    name_menu_field("email", "Email", $filters["email"], "user_filters", $emails),
+    '<select class="form-select filter-menu" id="d_role" name="role" form="user_filters" aria-label="Role">',
+    '<select class="form-select filter-menu" id="d_status" name="status" form="user_filters" aria-label="Status">',
+    $buttons["apply"],
+];
+foreach ($roleChoices as $value => $label) {
+    $userFilters[3] .= '<option value="' . esc_html($value) . '"' . ($filters["role"] === (string) $value ? " selected" : "") . '>' . esc_html($label) . '</option>';
+}
+foreach ($statusChoices as $value => $label) {
+    $userFilters[4] .= '<option value="' . esc_html($value) . '"' . ($filters["status"] === (string) $value ? " selected" : "") . '>' . esc_html($label) . '</option>';
+}
+$userFilters[3] .= '</select>';
+$userFilters[4] .= '</select>';
+?>
+
+<!-- The wide view: the shaded box with the hint & the total over the table, which holds the filters as its header. -->
+<?= admin_table_start("Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.", admin_total_text($shownUsers, $totalUsers, "user", "users"), ["First Name", "Last Name", "Email", "Role", "Status", ""], $userFilters, ["clear" => $buttons["clear"], "wide" => true]) ?>
             <?php foreach ($users as $user): ?>
                 <?php $isOwn = (int) $user["id"] === $ownId; ?>   <!-- True for the logged-in admin's own row. -->
                 <tr>
@@ -241,9 +225,7 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
                     </td>
                 </tr>
             <?php endforeach; ?>
-        </tbody>
-    </table>
-</form>
+<?= admin_table_end() ?>
 
 <!-- The phone view: the message, then one search box for the names & a Filters button that opens the other filters. -->
 <form method="GET" action="dashboard.php" id="user_filters_phone" class="d-lg-none mb-3">
@@ -307,14 +289,14 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
     <?php endforeach; ?>
 </div>
 
-<!-- Under the list, for both views: the count, or the gray box when nothing matches. -->
+<!-- Under the list: the gray box when nothing matches, & on a phone the count (the wide view has its total in the box). -->
 <?php if ($shownUsers === 0): ?>
     <div class="bg-body-secondary rounded text-center p-4 mt-3">
         <p>No user matches these filters.</p>
         <a class="btn btn-outline-secondary" href="dashboard.php">Show Every User</a>
     </div>
 <?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= $isFiltered ? esc_html($shownUsers . " of " . $totalUsers . " users") : esc_html($totalUsers . " users") ?></p>
+    <p class="text-body-secondary small mt-3 d-lg-none"><?= $isFiltered ? esc_html($shownUsers . " of " . $totalUsers . " users") : esc_html($totalUsers . " users") ?></p>
 <?php endif; ?>
 
 <?php
@@ -340,6 +322,7 @@ echo add_user_popup($addValues, $addErrors, $addIsOpen);
 ?>
 
 <script src="../js/form_checks.js"></script>     <!-- Checks each Add User field in the browser & shows its message. -->
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the names in the text filters. -->
 <script src="../js/user_rows.js"></script>       <!-- Opens a row's popup when its Role menu or Blocked box changes. -->
 
 <?php
