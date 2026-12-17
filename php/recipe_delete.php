@@ -31,7 +31,7 @@ $recipe = read_recipe($connect, read_recipe_id($_GET["id"] ?? ""));   // The rec
 $fromAdminRecipes = $account["is_admin"] && ($_GET["from"] ?? "") === "admin_recipes";
 $listPage = $fromAdminRecipes ? "admin_recipes.php" : "recipes.php";   // Where a delete or a missing recipe leads.
 
-// Anything but the popup's form with Delete Recipe (a GET, or a POST without Delete Recipe) deletes nothing & goes back (rule 7.7).
+// Anything but the popup's form with Delete Recipe (a GET, or a POST without Delete Recipe) deletes nothing & goes back.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     go_back($recipe === null ? $listPage : "details.php?id=" . $recipe["id"]);
 }

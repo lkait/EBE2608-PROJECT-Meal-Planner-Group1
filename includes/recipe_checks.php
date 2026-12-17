@@ -22,7 +22,7 @@ const QUANTITY_MIN = 0.001;                                     // The smallest 
 const QUANTITY_MAX = 99999.999;                                 // The largest quantity the column (DECIMAL(8,3)) holds.
 const QUANTITY_DECIMALS = 3;                                    // The most decimals of a quantity, as the column keeps them.
 const STATE_MAX_LENGTH = 50;                                    // The most characters in an ingredient's state, as the column allows.
-const INSTRUCTION_MAX_LENGTH = 2000;                            // The most characters in one step (US10 AC3).
+const INSTRUCTION_MAX_LENGTH = 2000;                            // The most characters in one step.
 const INGREDIENTS_MAX = 99;                                     // The most ingredient rows in a recipe.
 const INSTRUCTIONS_MAX = 250;                                   // The most steps in a recipe, within what a step's number (TINYINT) allows.
 
@@ -195,7 +195,7 @@ function check_instruction($instruction)
         return "Please enter the instruction.";
     }
     if (mb_strlen($instruction) > INSTRUCTION_MAX_LENGTH) {
-        return "A step can have up to " . number_format(INSTRUCTION_MAX_LENGTH) . " characters.";   // US10 AC3's message, with the comma: 2,000.
+        return "A step can have up to " . number_format(INSTRUCTION_MAX_LENGTH) . " characters.";   // Message with the comma: 2,000.
     }
     return "";
 }
@@ -273,7 +273,7 @@ function check_recipe_delete_password($connect, $accountId, $sent)
     return "";
 }
 
-// On call with a recipe & the number of planned meals that hold it, builds the popup's text: Returns what goes with the recipe & what the planner does (US12 AC6).
+// On call with a recipe & the number of planned meals that hold it, builds the popup's text: Returns what goes with the recipe & what the planner does.
 function recipe_delete_text($recipe, $mealCount)
 {
     // What goes with the recipe: the image too, when the recipe has one.

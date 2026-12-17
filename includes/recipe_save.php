@@ -82,7 +82,7 @@ function insert_instructions($connect, $recipeId, $instructions)
 // On call with a connection, the author's user id, the checked basics, ingredient rows, & steps, saves the whole recipe in one go: Returns its new id, or false when any part fails, & then nothing is saved.
 function save_recipe($connect, $userId, $recipe, $ingredients, $instructions)
 {
-    // One transaction: the database keeps all the rows together, or none of them (US8 AC5).
+    // One transaction: the database keeps all the rows together, or none of them.
     mysqli_begin_transaction($connect);
     try {
         $recipeId = insert_recipe($connect, $userId, $recipe);
