@@ -4169,3 +4169,8 @@ UPDATE recipes SET image = 'cfc33396ae081eadddfaf4faee72634a.jpg' WHERE id = 46 
 UPDATE recipes SET image = 'c0a73ba84b8658c9f3cc53362b56278a.jpg' WHERE id = 59 AND image = 'default.jpg';
 UPDATE recipes SET image = '70abf57df38df307258f2cf7be9c8f38.jpg' WHERE id = 60 AND image = 'default.jpg';
 UPDATE recipes SET image = 'c76b5f49ba155b258ce8fccb6d4fb0e9.jpg' WHERE id = 62 AND image = 'default.jpg';
+
+-- Adds red onion and cherry tomatoes to the chickpea salad, and names both in its first step, so the recipe lists what its picture shows.
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES (24, 55, 8, 0.5, 'red, sliced');
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES (24, 84, 1, 150, 'cherry, halved');
+UPDATE instructions SET description = 'Mix the chickpeas, the cucumber, the pepper, the onion, the tomatoes, and the parsley.' WHERE recipe_id = 24 AND sort_order = 1;
