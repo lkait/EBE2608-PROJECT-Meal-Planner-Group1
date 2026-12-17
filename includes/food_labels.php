@@ -4,8 +4,6 @@
 require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
 require_once __DIR__ . "/popup.php";    // Loads label_more_button(), the "+ N" button that opens the labels popup.
 
-const FOOD_LABELS_SHOWN = 3;   // The labels a row shows before the "+ N" button.
-
 // On call with a connection & the ids of the foods on the page, reads the diets that exclude them: Returns each food id with the names of its diets, A to Z, in one query. A food no diet excludes has no entry.
 function read_food_diet_names($connect, $foodIds)
 {
@@ -31,19 +29,12 @@ function read_food_diet_names($connect, $foodIds)
     return $namesByFood;
 }
 
-// On call with the names of the diets that exclude a food & the food's name, builds the labels cell: Returns the first 3 labels & the "+ N" button that opens the popup with every diet, or "No Diets" for a food no diet excludes.
+// On call with the names of the diets that exclude a food & the food's name, builds the labels cell: Returns the labels that fit the cell & the "+ N" button that opens the popup with every diet, or "No Diets" for a food no diet excludes.
 function food_diet_labels($names, $foodName)
 {
     if ($names === []) {
         return '<span class="text-body-secondary">No Diets</span>';
     }
 
-    $html = '<div class="food-labels d-flex flex-wrap align-items-center gap-1">';
-    foreach (array_slice($names, 0, FOOD_LABELS_SHOWN) as $name) {
-        $html .= '<span class="badge rounded-pill text-bg-light border fw-normal">' . esc_html($name) . '</span>';
-    }
-    if (count($names) > FOOD_LABELS_SHOWN) {
-        $html .= label_more_button(count($names) - FOOD_LABELS_SHOWN, $names, "Diets", $foodName);
-    }
-    return $html . '</div>';
+    return fit_chips($names, "Diets", $foodName, "badge rounded-pill text-bg-light border fw-normal");
 }

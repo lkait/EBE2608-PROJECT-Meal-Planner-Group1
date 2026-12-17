@@ -1,18 +1,27 @@
 <?php
 /* ========== Food filter: the Category & Excluded By filters of the Foods list, read from the address, put into the query, & shown in the list's header ========== */
 
-require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/escape.php";           // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/recipe_filters.php";   // Loads foods_filter_categories(), the category checklist of the Foods menu.
 
-// The filter is a category & a list of diets with a mode: the category lists only its foods, Any Diet lists the foods that any ticked diet excludes, Every Diet the foods that every ticked diet excludes. No Diets alone lists the foods that no diet excludes.
+// The filter is a list of categories & a list of diets with a mode: the ticked categories list only their foods (no category ticked lists no food), Any Diet lists the foods that any ticked diet excludes, Every Diet the foods that every ticked diet excludes. No Diets alone lists the foods that no diet excludes.
 
-const FOOD_NO_FILTER = ["category" => "", "mode" => "any", "ids" => [], "none" => false];   // The filter of a list with nothing set: every food.
+const FOOD_NO_FILTER = ["categories" => [], "no_category" => false, "mode" => "any", "ids" => [], "none" => false];   // The filter of a list with nothing set: every food.
 
 /* ========== The filter read ========== */
 
-// On call with the address's values ($_GET) & the diets read by read_diets(), reads the filter: Returns the category (one of the 14, or an empty text for all), the mode ("any" or "every"), the ids of the diets ticked (whole numbers of existing diets, no repeats, from the lowest), & whether No Diets is ticked. Anything odd is read as not sent.
+// On call with the address's values ($_GET) & the diets read by read_diets(), reads the filter: Returns the categories ticked (some of the 14 real ones, no repeats, or an empty list for all), whether no category is ticked, the mode ("any" or "every"), the ids of the diets ticked (whole numbers of existing diets, no repeats, from the lowest), & whether No Diets is ticked. Anything odd is read as not sent.
 function read_food_filter($sent, $diets)
 {
-    $category = in_array($sent["category"] ?? "", FOOD_CATEGORIES, true) ? $sent["category"] : "";   // Any other text, or a list, reads as every category.
+    $sentCategories = is_array($sent["category"] ?? null) ? $sent["category"] : [];   // A text sent as the list reads as every category.
+    $categories = [];                                                                  // The ticked categories read so far.
+    foreach (FOOD_CATEGORIES as $name) {
+        if (in_array($name, $sentCategories, true)) {
+            $categories[] = $name;   // Only a real category is kept, whatever else is sent.
+        }
+    }
+    $categories = count($categories) === count(FOOD_CATEGORIES) ? [] : $categories;   // Every category ticked is the same as no category filter.
+    $noCategory = ($sent["category_none"] ?? "") === "1" && $categories === [];       // No category ticked counts only alone: a ticked category wins over it.
     $mode = ($sent["mode"] ?? "") === "every" ? "every" : "any";                // Any other text, or a list, reads as Any Diet.
     $known = array_map("intval", array_column($diets, "id"));                   // The ids of the diets that exist.
     $ids = [];                                                                  // The ticked diets read so far.
@@ -28,16 +37,18 @@ function read_food_filter($sent, $diets)
 
     // No Diets counts only alone: a ticked diet wins over it.
     $none = ($sent["excl_none"] ?? "") === "1" && $ids === [];
-    return ["category" => $category, "mode" => $mode, "ids" => $ids, "none" => $none];
+    return ["categories" => $categories, "no_category" => $noCategory, "mode" => $mode, "ids" => $ids, "none" => $none];
 }
 
-// On call with a filter, builds its part of an address: Returns the values the address carries (the category when one is chosen, the mode only for Every Diet), or an empty list for a filter with nothing set.
+// On call with a filter, builds its part of an address: Returns the values the address carries (the ticked categories, or category_none when none is ticked, the mode only for Every Diet), or an empty list for a filter with nothing set.
 function food_filter_query_parts($filter)
 {
     $parts = [];   // The values the address carries.
 
-    if ($filter["category"] !== "") {
-        $parts["category"] = $filter["category"];
+    if ($filter["categories"] !== []) {
+        $parts["category"] = $filter["categories"];
+    } elseif ($filter["no_category"]) {
+        $parts["category_none"] = "1";
     }
     if ($filter["ids"] !== []) {
         if ($filter["mode"] === "every") {
@@ -57,10 +68,14 @@ function food_filter_sql($filter)
 {
     $part = food_excluded_sql($filter);   // The Excluded By part.
 
-    if ($filter["category"] === "") {
+    if ($filter["no_category"]) {
+        return ["sql" => " AND 1 = 0" . $part["sql"], "types" => $part["types"], "values" => $part["values"]];   // No category ticked: no food.
+    }
+    if ($filter["categories"] === []) {
         return $part;
     }
-    return ["sql" => " AND foods.category = ?" . $part["sql"], "types" => "s" . $part["types"], "values" => array_merge([$filter["category"]], $part["values"])];
+    $marks = implode(", ", array_fill(0, count($filter["categories"]), "?"));   // One question mark for each ticked category.
+    return ["sql" => " AND foods.category IN (" . $marks . ")" . $part["sql"], "types" => str_repeat("s", count($filter["categories"])) . $part["types"], "values" => array_merge($filter["categories"], $part["values"])];
 }
 
 // On call with a filter, builds the Excluded By part of the list's WHERE: Returns the SQL (empty for no diet ticked & no No Diets), the types of its placeholders, & their values.
@@ -99,22 +114,41 @@ function food_filter_label($filter, $diets)
     return $names === [] ? "Excluded By: All" : implode($filter["mode"] === "every" ? " and " : " or ", $names);
 }
 
-// On call with a filter, the diets read by read_diets(), the search text, & the id of the filter form, builds the filters of the list's header: Returns the HTML of each column's filter (none for Edit & Delete), every control sent with that form.
-function food_filter_header($filter, $diets, $search, $formId)
+// On call with the filter, the diets, the search text, the form id, the food names, & every food (for the category counts), returns the HTML of each header filter, all sent with that form.
+/**
+ * @param list<string> $names
+ * @param list<array<string, mixed>> $allFoods
+ */
+function food_filter_header($filter, $diets, $search, $formId, array $names, array $allFoods)
 {
-    $searchBox = '<input type="search" class="form-control" name="search" value="' . esc_html($search) . '" maxlength="' . FOOD_NAME_MAX_LENGTH . '" placeholder="Food" aria-label="Filter by food" form="' . esc_html($formId) . '">';
-    return ["", $searchBox, food_category_filter($filter, $formId), food_filter_menu($filter, $diets, $formId, "wide"), ""];
+    $searchBox = name_menu_field("search", "Food", $search, $formId, $names);
+    return ["", $searchBox, food_category_filter($filter, $formId, "wide", $allFoods), food_filter_menu($filter, $diets, $formId, "wide"), ""];
 }
 
-// On call with a filter & the id of the filter form, builds the Category filter: Returns a menu with Category: All & the 14 categories A to Z, the filter's category chosen.
-function food_category_filter($filter, $formId)
+// On call with a filter, words the closed Category field: Returns "Category: All" for no filter, "No Categories", or the ticked categories A to Z, joined with commas.
+/** @param array{categories: list<string>, no_category: bool} $filter */
+function food_category_label($filter): string
 {
-    $html = '<select class="form-select" name="category" aria-label="Filter by category" form="' . esc_html($formId) . '"><option value="">Category: All</option>';
-    foreach (food_categories_a_to_z() as $category) {
-        $chosen = $category === $filter["category"] ? " selected" : "";   // Marks the category of the filter.
-        $html .= '<option value="' . esc_html($category) . '"' . $chosen . '>' . esc_html($category) . '</option>';
+    if ($filter["no_category"]) {
+        return "No Categories";
     }
-    return $html . '</select>';
+    $names = $filter["categories"];   // The ticked categories.
+    sort($names);                     // A to Z, as the boxes are.
+    return $names === [] ? "Category: All" : implode(", ", $names);
+}
+
+// On call with a filter, the id of the filter form, a text that starts each box's id, & every food, builds the Category filter: Returns a field that opens the same checklist as the Foods menu of Search Recipes (an All box, then each category A to Z with its number of foods), sent with the filter form, & stays open while ticking.
+/**
+ * @param array{categories: list<string>, no_category: bool} $filter
+ * @param list<array<string, mixed>> $allFoods
+ */
+function food_category_filter($filter, $formId, string $idStart, array $allFoods)
+{
+    $label = food_category_label($filter);   // The closed field's words, which the script writes again after each tick.
+    $html = '<div class="dropdown" data-category-dropdown>';
+    $html .= '<button class="form-select text-start text-truncate" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-expanded="false" aria-label="Filter by category" title="' . esc_html($label) . '" data-category-label>' . esc_html($label) . '</button>';
+    $html .= '<div class="dropdown-menu p-3 fw-normal">' . foods_filter_categories($allFoods, $idStart, ["form" => $formId, "categories" => $filter["categories"], "none" => $filter["no_category"]]) . '</div>';
+    return $html . '</div>';
 }
 
 // On call with a filter, the diets read by read_diets(), the id of the filter form, & a text that starts each box's id, builds the Excluded By menu: Returns a field that opens the menu (Any Diet or Every Diet, Show Checked & Unchecked, a search that is not sent, No Diets, & a box for each diet), which stays open while ticking.

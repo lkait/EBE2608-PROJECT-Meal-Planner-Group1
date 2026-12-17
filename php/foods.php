@@ -4,6 +4,7 @@
 require_once "../includes/db_connect.php";     // Opens the database connection.
 require_once "../includes/access_check.php";   // The access check: who is logged in, checked against the database.
 require_once "../includes/layout.php";         // The header & footer of every page.
+require_once "../includes/edit_icon.php";      // Builds the pencil of the Edit Food buttons.
 require_once "../includes/admin_links.php";    // Builds the summary boxes.
 require_once "../includes/admin_counts.php";   // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";          // Builds the confirm popup & the refused popup.
@@ -14,6 +15,8 @@ require_once "../includes/food_save.php";      // Adds & saves a food.
 require_once "../includes/food_diets.php";     // Reads the diet ticks sent & builds the diet menu of a row in edit mode.
 require_once "../includes/food_filter.php";    // Reads the Excluded By filter & builds the filters of the list's header.
 require_once "../includes/food_labels.php";    // Reads the diets that exclude each food & builds their labels.
+require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
+require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -77,7 +80,9 @@ $isAdding = read_food_add($_GET["add"] ?? null);                        // True 
 $editId = $isAdding ? null : read_food_id($_GET["edit"] ?? "");
 $rowProblem = take_food_row_problem();                                  // The refused add or save that the row shows again, or null: shown once.
 
-$foods = read_foods($connect, $search, $filter);                                         // Every food the search & the filter find, with their counts, on one page.
+$foodNames = distinct_names(array_column(read_foods($connect, "", $filter), "name"));   // The foods the Category & Excluded By filters leave, for the Food menu.
+$allFoods = read_foods($connect, "", FOOD_NO_FILTER);   // Every food with no filter, for the number of foods of each category in the Category menu.
+$foods = read_foods($connect, $search, $filter);                                        // Every food the search & the filter find, with their counts, on one page.
 $dietNames = read_food_diet_names($connect, array_map("intval", array_column($foods, "id")));   // The names of the diets that exclude each food of the list.
 $problem = take_food_delete_problem();                                                    // The refused delete or wrong password that food_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);                                                    // The counts of the summary boxes.
@@ -85,10 +90,10 @@ $isFiltered = $search !== "" || $filter !== FOOD_NO_FILTER;                     
 
 $buttons = table_filter_buttons("foodFilters", "foods.php");             // Clear (left) & Apply (right) of the wide filter row, the same on every table.
 
-// The filter row's ends: Clear in the Edit column & Apply, right-aligned under an invisible title, in the bin column. The invisible word keeps Apply level with the other filters.
-$headerFilters = array_replace(food_filter_header($filter, $diets, $search, "foodFilters"), [
+// The filter row's ends: Clear in the Edit column & Apply in the bin column.
+$headerFilters = array_replace(food_filter_header($filter, $diets, $search, "foodFilters", $foodNames, $allFoods), [
     0 => $buttons["clear"],
-    4 => '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>',
+    4 => $buttons["apply"],
 ]);
 
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.
@@ -106,10 +111,8 @@ echo admin_boxes($counts, "foods", "", food_add_address($search, $filter));   //
 <!-- The filters read the list only, so they are one GET form: its controls & its Apply & Clear sit in the table's header, & Apply or Enter in the Food box sends it. -->
 <form method="GET" action="foods.php" id="foodFilters"></form>
 
-<!-- The message place: the hint for the wide view's filters, or the message after a change on every screen. -->
-<?php if ($message === null): ?>
-    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.</p>
-<?php else: ?>
+<!-- The message after a change, on every screen. The hint is in the table's box. -->
+<?php if ($message !== null): ?>
     <?php show_message($message); ?>
 <?php endif; ?>
 
@@ -122,15 +125,14 @@ echo admin_boxes($counts, "foods", "", food_add_address($search, $filter));   //
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
     <?= phone_filters_start("phoneFilters", "Foods") ?>
     <span class="form-label d-block">Category</span>
-    <div class="mb-2"><?= food_category_filter($filter, "foodPhoneFilters") ?></div>
+    <div class="mb-2"><?= food_category_filter($filter, "foodPhoneFilters", "phone", $allFoods) ?></div>
     <span class="form-label d-block">Excluded By</span>
     <div class="mb-3"><?= food_filter_menu($filter, $diets, "foodPhoneFilters", "phone") ?></div>
     <?= phone_filters_end(table_filter_buttons("foodPhoneFilters", "foods.php")) ?>
 </form>
 
 <!-- The foods: the filters are the header, each under its column's title. Each row has the pencil first, which opens the food for editing, then the name, the category, the diets that exclude the food, & Delete last. The empty Add row, when open, comes first. A phone shows each row as a card. -->
-<div class="food-list">
-<?= table_start(["Edit", "Food", "Category", "Excluded By", ""], $headerFilters, true) ?>
+<?= admin_table_start("Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.", admin_total_text(count($foods), (int) $counts["foods"], "food", "foods"), ["", "Food", "Category", "Excluded By", ""], $headerFilters, ["emptyNames" => [0 => "Edit"], "class" => "food-list"]) ?>
 <?php
 // The empty Add row, when open, comes before the foods.
 $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]], $foods) : $foods;
@@ -174,10 +176,10 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]]
         </tr>
     <?php else: ?>
     <tr class="align-middle" id="food<?= esc_html($food["id"]) ?>">
-        <td><a href="<?= esc_html(food_edit_address($food["id"], $search, $filter)) ?>" class="btn btn-outline-secondary touch-target" title="Edit Food" aria-label="Edit the food <?= esc_html($food["name"]) ?> and its diets">&#9998;</a></td>
+        <td><a href="<?= esc_html(food_edit_address($food["id"], $search, $filter)) ?>" class="btn btn-outline-secondary touch-target" title="Edit Food" aria-label="Edit the food <?= esc_html($food["name"]) ?> and its diets"><?= edit_icon("../") ?></a></td>
         <td data-label="Food" class="fw-bold"><?= esc_html($food["name"]) ?></td>
         <td data-label="Category"><?= esc_html($food["category"]) ?></td>
-        <td data-label="Excluded By"><?= food_diet_labels($dietNames[(int) $food["id"]] ?? [], $food["name"]) ?></td>
+        <td data-label="Excluded By" class="labels-cell"><?= food_diet_labels($dietNames[(int) $food["id"]] ?? [], $food["name"]) ?></td>
         <td class="text-end">
             <?php $deleteReason = check_food_deletable($connect, $food); ?>   <!-- The reason the food can't be deleted (a recipe uses it, or a diet has no other food), or an empty text. -->
             <button type="button" class="btn btn-outline-danger touch-target" title="Delete Food" aria-label="Delete <?= esc_html($food["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteFood<?= esc_html($food["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
@@ -190,18 +192,17 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]]
     </tr>
     <?php endif; ?>
 <?php endforeach; ?>
-<?= table_end() ?>
-</div>
+<?= admin_table_end() ?>
 
-<!-- Under the list: the count, or a note when nothing matches. -->
+<!-- Under the list: a note when nothing matches. -->
 <?php if ($foods === []): ?>
     <p>No food found.</p>
-<?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= $isFiltered ? esc_html(count($foods) . " of " . count_text($counts["foods"], "food", "foods") . " match") : esc_html(count_text($counts["foods"], "food", "foods")) ?></p>
 <?php endif; ?>
 
 <?= label_popup("../") ?>   <!-- The popup that a "+ N" button opens. -->
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the names in the text filters. -->
 <script src="../js/food_diets.js" defer></script>   <!-- Runs the Excluded By menu. -->
+<script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Category menu, the same checklist as the Foods menu of Search Recipes. -->
 
 <?php
 show_footer();

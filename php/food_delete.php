@@ -22,7 +22,7 @@ function go_back_with_problem($kind, $foodId, $text, $search, $filter)
     exit;
 }
 
-// Anything but the popup's form with Delete Food (a GET, or a POST without Delete Food) deletes nothing & goes back to Foods (rule 7.7).
+// Anything but the popup's form with Delete Food (a GET, or a POST without Delete Food) deletes nothing & goes back to Foods.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     header("Location: " . foods_list_address($search, $filter));
     exit;
