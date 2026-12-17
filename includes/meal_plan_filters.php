@@ -85,7 +85,7 @@ function show_meal_time_field($filters, $id)
 {
     $choices = ["" => "Any Meal Time", "Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"];   // Value => label.
 
-    echo '<select class="form-select" id="' . esc_html($id) . '_time" name="meal_time" aria-label="Meal Time">';
+    echo '<select class="form-select filter-menu-wide" id="' . esc_html($id) . '_time" name="meal_time" aria-label="Meal Time">';
     foreach ($choices as $value => $label) {
         // The saved choice gets the word "selected".
         if ($value === $filters["meal_time"]) {
