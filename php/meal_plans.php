@@ -14,6 +14,7 @@ require_once "../includes/name_menu.php";         // Builds the text filters wit
 require_once "../includes/admin_links.php";           // Builds the summary boxes.
 require_once "../includes/admin_counts.php";          // Reads the counts for the summary boxes.
 require_once "../includes/escape.php";                // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/dates.php";                 // Writes a date as "14 Dec 2026".
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 
@@ -59,7 +60,7 @@ $planFilters = [
                     <tr>
                         <td><?= esc_html($plan["first_name"]) ?> <?= esc_html($plan["last_name"]) ?></td>
                         <td><?= esc_html($plan["title"]) ?></td>
-                        <td class="text-nowrap"><?= esc_html(format_meal_date($plan["meal_date"])) ?></td>   <!-- The date stays on 1 line. -->
+                        <td class="text-nowrap"><?= esc_html(format_date($plan["meal_date"])) ?></td>   <!-- The date stays on 1 line. -->
                         <td><?= esc_html($plan["meal_time"]) ?></td>
                         <td><?= esc_html($plan["servings"]) ?></td>
                         <td></td>
@@ -101,7 +102,7 @@ $planFilters = [
     <?php $lastDate = ""; ?>
     <?php foreach ($mealPlans as $plan): ?>
         <?php if ($plan["meal_date"] !== $lastDate): ?>
-            <div class="bg-body-secondary fw-semibold rounded px-3 py-2 mt-3"><?= esc_html(format_meal_date($plan["meal_date"])) ?></div>
+            <div class="bg-body-secondary fw-semibold rounded px-3 py-2 mt-3"><?= esc_html(format_date($plan["meal_date"])) ?></div>
             <?php $lastDate = $plan["meal_date"]; ?>
         <?php endif; ?>
         <div class="d-flex gap-3 px-3 py-2 border-bottom">

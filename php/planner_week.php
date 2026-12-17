@@ -3,9 +3,10 @@
 
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
-require_once "../includes/meal_checks.php";     // Reads the date & finds the Monday.
+require_once "../includes/meal_checks.php";     // Reads the date & the meal time sent.
 require_once "../includes/meal_read.php";       // Reads the meals of the week.
 require_once "../includes/week_view.php";       // Prints the week.
+require_once "../includes/dates.php";           // Finds the Monday of a week.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

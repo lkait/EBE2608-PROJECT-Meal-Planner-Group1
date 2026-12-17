@@ -27,18 +27,6 @@ function read_date($sent)
     return $sent;
 }
 
-// On call with a date, finds the Monday of its week: Returns that Monday as "2026-12-07". A Sunday belongs to the week that ends on it.
-function find_monday($date)
-{
-    return date("Y-m-d", strtotime("monday this week", strtotime($date)));
-}
-
-// On call with a date & a number of days (negative goes back), returns the date that many days later or earlier.
-function add_days($date, $days)
-{
-    return date("Y-m-d", strtotime($date . " " . $days . " days"));
-}
-
 // On call with a value sent for the meal time, returns it when it is Breakfast, Lunch, or Dinner, & null for anything else.
 function read_meal_time($sent)
 {

@@ -1,7 +1,8 @@
 <?php
 /* ========== Meal read: the meals of a week, the free slots, & the recipes to pick ========== */
 
-require_once __DIR__ . "/meal_checks.php";   // Loads add_days(), which counts days forward from a date.
+require_once __DIR__ . "/meal_checks.php";   // Loads MEAL_TIMES, the 3 meal times in the order of a day.
+require_once __DIR__ . "/dates.php";         // Loads add_days(), which counts days forward from a date.
 
 // On call with a connection, a user id, & a Monday, reads the user's meals of that week: Returns recipes by day & meal time, like $week["2026-12-07"]["Lunch"] = list of ["title", "servings"].
 function read_week_meals($connect, $userId, $monday)

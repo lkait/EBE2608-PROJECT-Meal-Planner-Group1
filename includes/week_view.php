@@ -2,7 +2,8 @@
 /* ========== Week view: one week of the Planner, as the grid for a wide screen & the list for a phone, & the Meal page's week ========== */
 
 require_once __DIR__ . "/escape.php";        // Loads esc_html(), which makes every printed value safe.
-require_once __DIR__ . "/meal_checks.php";   // Loads add_days(), which counts days forward from a date.
+require_once __DIR__ . "/meal_checks.php";   // Loads MEAL_TIMES, the 3 meal times in the order of a day.
+require_once __DIR__ . "/dates.php";         // Loads add_days() & format_date(), which count days & write a date as "14 Dec 2026".
 
 const WEEKS_BEFORE = 0;   // The weeks shown before the first week on opening: 0 starts on this week, 1 starts on last week.
 const WEEKS_AFTER = 2;    // The weeks shown after the first week on opening: with 0 before, this week & the next 2 make 3 weeks.
@@ -22,7 +23,7 @@ function week_days($monday)
 // On call with a week's Monday, returns the week line's text, like "07 Dec 2026 – 13 Dec 2026".
 function week_text($monday)
 {
-    return date("d M Y", strtotime($monday)) . " – " . date("d M Y", strtotime(add_days($monday, 6)));
+    return format_date($monday) . " – " . format_date(add_days($monday, 6));
 }
 
 // On call with the number of recipes in a slot, returns how many titles show & how many are counted as "+ N more": Up to 3 titles show, & from 4 recipes on, 2 show & the rest are counted.
@@ -79,7 +80,7 @@ function show_week_days($days, $today)
             ?>
             <div class="col overflow-hidden">
                 <div class="rounded p-2 text-center <?= esc_html($headClass) ?>">
-                    <div class="small"><?= esc_html(date("d M Y", strtotime($day))) ?><?= $isToday ? " · Today" : "" ?></div>
+                    <div class="small"><?= esc_html(format_date($day)) ?><?= $isToday ? " · Today" : "" ?></div>
                 </div>
             </div>
         <?php endforeach; ?>
@@ -149,7 +150,7 @@ function show_week($week, $monday, $today, $options = [])
                 ?>
                 <div class="col overflow-hidden">
                     <!-- <?= $options["links"] ? "The whole slot is the link: it opens the Meal page for this date & meal time." : "One slot: its recipe titles, its empty text, or Picked on the marked slot." ?> -->
-                    <<?= $tag ?><?= $options["links"] ? ' href="' . esc_html($slotLink) . '"' : "" ?> class="<?= esc_html($slotClass) ?>"<?= $options["links"] ? ' aria-label="' . esc_html($mealTime . " " . date("d M Y", strtotime($day))) . '"' : "" ?><?= $options["pick"] ? ' data-day="' . esc_html($day) . '" data-time="' . esc_html($mealTime) . '"' . ($count > 0 ? ' data-meal title="Click to select. Double click to open the meal."' : ' title="Click to select."') : "" ?>>
+                    <<?= $tag ?><?= $options["links"] ? ' href="' . esc_html($slotLink) . '"' : "" ?> class="<?= esc_html($slotClass) ?>"<?= $options["links"] ? ' aria-label="' . esc_html($mealTime . " " . format_date($day)) . '"' : "" ?><?= $options["pick"] ? ' data-day="' . esc_html($day) . '" data-time="' . esc_html($mealTime) . '"' . ($count > 0 ? ' data-meal title="Click to select. Double click to open the meal."' : ' title="Click to select."') : "" ?>>
                         <?php for ($i = 0; $i < $titles["shown"]; $i++): ?>
                             <!-- The whole title shows & wraps onto more lines when it is long, with the servings after it, like "Lentil soup · 2". -->
                             <div class="small text-break"><?= esc_html($recipes[$i]["title"]) ?><?php if ($options["servings"]): ?><span class="text-nowrap">&nbsp;· <?= esc_html($recipes[$i]["servings"]) ?></span><?php endif; ?></div>
@@ -190,7 +191,7 @@ function show_week($week, $monday, $today, $options = [])
             <div class="row g-2 mb-2">
                 <div class="col-3 fw-semibold small pt-2"><?= esc_html($mealTime) ?></div>
                 <div class="col-9">
-                    <a href="<?= esc_html($slotLink) ?>" class="d-block touch-link text-break border rounded p-2 text-decoration-none text-body <?= count($recipes) > 0 ? "bg-body-secondary" : "" ?>" aria-label="<?= esc_html($mealTime . " " . date("d M Y", strtotime($day))) ?>">
+                    <a href="<?= esc_html($slotLink) ?>" class="d-block touch-link text-break border rounded p-2 text-decoration-none text-body <?= count($recipes) > 0 ? "bg-body-secondary" : "" ?>" aria-label="<?= esc_html($mealTime . " " . format_date($day)) ?>">
                         <?php foreach ($recipes as $recipe): ?>
                             <div><?= esc_html($recipe["title"]) ?></div>
                             <div class="small text-body-secondary">Serves <?= esc_html($recipe["servings"]) ?></div>

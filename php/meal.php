@@ -19,6 +19,7 @@ require_once "../includes/food_read.php";       // Reads every diet for the Diet
 require_once "../includes/user_checks.php";     // Reads the typed text of a filter.
 require_once "../includes/recipe_filters.php";   // Reads the Time & Foods filters sent.
 require_once "../includes/recipe_checks.php";    // Loads SERVINGS_MIN & SERVINGS_MAX, the servings limits of the messages.
+require_once "../includes/dates.php";           // Finds a week's Monday & counts days.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 

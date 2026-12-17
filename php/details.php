@@ -9,7 +9,7 @@ require_once "../includes/recipe_read.php";     // Reads the recipe, its ingredi
 require_once "../includes/recipe_checks.php";   // Checks the recipe id sent in the address.
 require_once "../includes/diet_labels.php";     // Builds the diet labels with their "+ N" button & loads the labels popup.
 require_once "../includes/add_to_planner.php";  // Builds the Plan This Recipe form.
-require_once "../includes/meal_checks.php";     // Loads add_days(), used to find the next free slot.
+require_once "../includes/meal_checks.php";     // Checks the date, meal time, & servings sent.
 require_once "../includes/meal_read.php";       // Reads the next free slot & one week of the user's meals.
 require_once "../includes/week_view.php";       // Prints the week line & one week of the user's meals.
 require_once "../includes/meal_save.php";       // Saves a new meal with the recipe, or adds the recipe to a meal.
@@ -22,6 +22,7 @@ require_once "../includes/recipe_list_view.php";    // Gives recipe_list_image()
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/date_filter.php";     // Reads & builds the Date filter of the dates table.
 require_once "../includes/meal_change.php";     // Reads a meal's recipes & the row id sent.
+require_once "../includes/dates.php";           // Finds a week's Monday, counts days, & writes a date as "14 Dec 2026".
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 
@@ -273,12 +274,12 @@ show_header("../", $recipe["title"], "recipes", true, $account["is_admin"], $acc
                 <?php
                 $isLast = (int) $date["recipe_count"] === 1;   // True when the recipe is the only one of its meal.
                 $dayName = DAY_NAMES[(int) date("N", strtotime($date["meal_date"]))];
-                $mealText = $dayName . " " . date("d M Y", strtotime($date["meal_date"])) . ", " . $date["meal_time"];   // Names the meal for a screen reader.
+                $mealText = $dayName . " " . format_date($date["meal_date"]) . ", " . $date["meal_time"];   // Names the meal for a screen reader.
                 ?>
                 <tr<?= $startRow === $rowNumber ? " data-start" : "" ?>>
                     <td class="d-none d-lg-table-cell"></td>
                     <td data-label="Day"><?= esc_html($dayName) ?></td>
-                    <td data-label="Date" class="text-nowrap"><a href="meal.php?id=<?= esc_html(urlencode($date["meal_id"])) ?>" class="fw-semibold" title="Open This Meal"><?= esc_html(date("d M Y", strtotime($date["meal_date"]))) ?></a></td>
+                    <td data-label="Date" class="text-nowrap"><a href="meal.php?id=<?= esc_html(urlencode($date["meal_id"])) ?>" class="fw-semibold" title="Open This Meal"><?= esc_html(format_date($date["meal_date"])) ?></a></td>
                     <td data-label="Meal Time"><?= esc_html($date["meal_time"]) ?></td>
                     <td data-label="Adjusted Servings">
                         <!-- The meal's servings of this recipe: its own Adjust Servings. The script saves a change by itself & hides Save: without the script, Save sends it. -->

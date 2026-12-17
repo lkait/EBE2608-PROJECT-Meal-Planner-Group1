@@ -2,6 +2,7 @@
 /* ========== Date filter: the Date column's filter of a table, shared by the Meal Plans table & the Recipe page's dates table ========== */
 
 require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every printed value safe.
+require_once __DIR__ . "/dates.php";    // Loads format_date(), which writes a date as "14 Dec 2026".
 
 const DATE_MODES = ["on" => "On", "until" => "Until", "from" => "From", "between" => "Between"];   // The 4 ways to filter by date, as the switch's buttons.
 const DATE_FIRST = "1000-01-01";   // The earliest day the database holds, the start of a filter with no earliest day.
@@ -82,9 +83,9 @@ function date_filter_label($filter)
     if ($filter["mode"] === "") {
         return "All Dates";
     }
-    $first = date("d M Y", strtotime($filter["date"]));
+    $first = format_date($filter["date"]);
     if ($filter["mode"] === "between") {
-        return $first . " – " . date("d M Y", strtotime($filter["date_to"]));
+        return $first . " – " . format_date($filter["date_to"]);
     }
     return DATE_MODES[$filter["mode"]] . " " . $first;
 }
@@ -92,7 +93,7 @@ function date_filter_label($filter)
 // On call with a day as "2026-12-19" (or ""), returns the day as the Date filter's fields show it, like "19 Dec 2026", or "" for no day.
 function date_filter_text(string $day): string
 {
-    return $day === "" ? "" : (new DateTime($day))->format("d M Y");
+    return $day === "" ? "" : format_date($day);
 }
 
 // On call with a Date filter, returns the address values of it as a list for http_build_query(), or an empty list when no day is limited.

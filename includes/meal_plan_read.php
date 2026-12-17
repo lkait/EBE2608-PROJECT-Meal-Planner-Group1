@@ -43,9 +43,3 @@ function count_meal_plans($connect, $filters)
 
     return (int) $row["total"];
 }
-
-// On the Meal Plans page, writes a date the way the wireframes show it: returns "14 Dec 2026" for "2026-12-14".
-function format_meal_date($date)
-{
-    return date("d M Y", strtotime($date));
-}
