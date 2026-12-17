@@ -4157,3 +4157,15 @@ UPDATE recipes SET image = '9dc3bb2bc75ba8271b92606c5f4ac9ef.jpg' WHERE id = 8 A
 UPDATE recipes SET image = '4d4de98880620bfcbafe378c5567fa05.jpg' WHERE id = 14 AND image = 'default.jpg';
 UPDATE recipes SET image = '871f074a2a3386f82ac1877e258d3d32.jpg' WHERE id = 17 AND image = 'default.jpg';
 UPDATE recipes SET image = '56022085d6e435b03f3bb9ab8d118159.jpg' WHERE id = 18 AND image = 'default.jpg';
+
+-- Gives 10 more recipes their own picture in place of the default one, each file stored under a random name as an upload names it.
+UPDATE recipes SET image = 'd808efd997b4acc993d4e93811667555.jpg' WHERE id = 2 AND image = 'default.jpg';
+UPDATE recipes SET image = '77645248c8ecaf21f4a9a884a94fb280.jpg' WHERE id = 28 AND image IS NULL;
+UPDATE recipes SET image = '1ddd579a37622d6132cf58d519304105.jpg' WHERE id = 29 AND image = 'default.jpg';
+UPDATE recipes SET image = 'd7c7aecc9c88253528b2c1b20b925090.jpg' WHERE id = 33 AND image = 'default.jpg';
+UPDATE recipes SET image = '20ecf526ad167784f33957c4b0cf713b.jpg' WHERE id = 35 AND image = 'default.jpg';
+UPDATE recipes SET image = '0cef9b5d13272028957fdca1c6391a28.jpg' WHERE id = 42 AND image = 'default.jpg';
+UPDATE recipes SET image = 'cfc33396ae081eadddfaf4faee72634a.jpg' WHERE id = 46 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c0a73ba84b8658c9f3cc53362b56278a.jpg' WHERE id = 59 AND image = 'default.jpg';
+UPDATE recipes SET image = '70abf57df38df307258f2cf7be9c8f38.jpg' WHERE id = 60 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c76b5f49ba155b258ce8fccb6d4fb0e9.jpg' WHERE id = 62 AND image = 'default.jpg';
