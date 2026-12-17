@@ -4,6 +4,7 @@
 require_once "../includes/db_connect.php";      // Opens the database connection.
 require_once "../includes/access_check.php";    // The access check: who is logged in, checked against the database.
 require_once "../includes/layout.php";          // The header & footer of every page.
+require_once "../includes/edit_icon.php";       // Builds the pencil of the Edit Unit buttons.
 require_once "../includes/admin_links.php";     // Builds the summary boxes.
 require_once "../includes/admin_counts.php";    // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";           // Builds the confirm popup & the refused popup.
@@ -11,6 +12,8 @@ require_once "../includes/table.php";           // Builds the start & the end of
 require_once "../includes/unit_read.php";       // Reads the units with their counts, & the unit an id points to.
 require_once "../includes/unit_checks.php";     // Reads the name & the id sent.
 require_once "../includes/unit_save.php";       // Adds & renames a unit.
+require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
+require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -49,6 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
+$unitNames = distinct_names(array_column(read_units($connect, ""), "name"));   // Every unit, for the Unit menu.
 $units = read_units($connect, $search);         // The units the filter finds, with the number of recipes that use each.
 $isAdding = read_unit_add($_GET["add"] ?? null);                                  // True when the empty Add row shows at the top of the list.
 
@@ -74,10 +78,8 @@ echo admin_boxes($counts, "units", "", "units.php?add=1");   // The summary boxe
 <!-- The filter reads the list only, so it is a GET form: its box & its Apply & Clear sit in the table's header, & Apply or Enter in the Unit box sends it. -->
 <form method="GET" action="units.php" id="unitFilters"></form>
 
-<!-- The message place: the hint for the wide view's filter, or the message after a change on every screen. -->
-<?php if ($message === null): ?>
-    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box, then press Apply. * matches any letters, ? matches one letter.</p>
-<?php else: ?>
+<!-- The message after a change, on every screen. The hint is in the table's box. -->
+<?php if ($message !== null): ?>
     <?php show_message($message); ?>
 <?php endif; ?>
 
@@ -88,11 +90,10 @@ echo admin_boxes($counts, "units", "", "units.php?add=1");   // The summary boxe
 </form>
 
 <!-- The units: each row has the pencil first, which opens the row for editing, then the name, & Delete last. The empty Add row, when open, comes first. A phone shows each row as a one-line card. -->
-<div class="unit-list">
-<?php $unitFilter = '<input type="search" class="form-control" name="search" value="' . esc_html($search) . '" maxlength="' . UNIT_NAME_MAX_LENGTH . '" placeholder="Unit" aria-label="Filter by unit" form="unitFilters">'; ?>   <!-- The Unit filter, in the Unit column's header. -->
+<?php $unitFilter = name_menu_field("search", "Unit", $search, "unitFilters", $unitNames); ?>   <!-- The Unit filter, in the Unit column's header, with its menu of units. -->
 
-<!-- Clear in the Edit column & Apply in the bin column: the filter row's ends. The invisible word keeps Apply level with the Unit box. -->
-<?= table_start(["Edit", "Unit", ""], [$buttons["clear"], $unitFilter, '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>'], true) ?>
+<!-- Clear in the Edit column & Apply in the bin column: the filter row's ends. -->
+<?= admin_table_start("Type in a column's box, then press Apply. * matches any letters, ? matches one letter.", admin_total_text(count($units), (int) $counts["units"], "unit", "units"), ["", "Unit", ""], [$buttons["clear"], $unitFilter, $buttons["apply"]], ["emptyNames" => [0 => "Edit"], "class" => "unit-list"]) ?>
 <?php
 // The empty Add row, when open, comes before the units.
 $rows = $isAdding ? array_merge([["id" => null, "name" => ""]], $units) : $units;
@@ -130,7 +131,7 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => ""]], $units) : $units
         </tr>
     <?php else: ?>
     <tr class="align-middle" id="unit<?= esc_html($unit["id"]) ?>">
-        <td><a href="<?= esc_html(unit_edit_address($unit["id"], $search)) ?>" class="btn btn-outline-secondary touch-target" title="Edit Unit" aria-label="Edit the unit <?= esc_html($unit["name"]) ?>">&#9998;</a></td>
+        <td><a href="<?= esc_html(unit_edit_address($unit["id"], $search)) ?>" class="btn btn-outline-secondary touch-target" title="Edit Unit" aria-label="Edit the unit <?= esc_html($unit["name"]) ?>"><?= edit_icon("../") ?></a></td>
         <td data-label="Unit" class="fw-bold"><?= esc_html($unit["name"]) ?></td>
         <td class="text-end text-nowrap">
             <!-- The bin opens the unit's popup: the refused popup with the reason for a unit in use, else the password popup. -->
@@ -144,15 +145,14 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => ""]], $units) : $units
     </tr>
     <?php endif; ?>
 <?php endforeach; ?>
-<?= table_end() ?>
-</div>
+<?= admin_table_end() ?>
 
-<!-- Under the list: the count, or a note when nothing matches. -->
+<!-- Under the list: a note when nothing matches. -->
 <?php if ($units === []): ?>
     <p>No unit found.</p>
-<?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= $search !== "" ? esc_html(count($units) . " of " . count_text($counts["units"], "unit", "units") . " match") : esc_html(count_text($counts["units"], "unit", "units")) ?></p>
 <?php endif; ?>
+
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the names in the text filters. -->
 
 <?php
 show_footer();

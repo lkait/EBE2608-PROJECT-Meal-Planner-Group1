@@ -20,7 +20,7 @@ function go_back_with_problem($kind, $unitId, $text, $search)
     exit;
 }
 
-// Anything but the popup's form with Delete Unit (a GET, or a POST without Delete Unit) deletes nothing & goes back to Units (rule 7.7).
+// Anything but the popup's form with Delete Unit (a GET, or a POST without Delete Unit) deletes nothing & goes back to Units.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["confirm"])) {
     header("Location: " . units_list_address($search));
     exit;
