@@ -39,3 +39,48 @@
         scroll-margin-top: 6rem;
     }
 }
+
+/* ========== Foods on a wide screen: fixed column widths ========== */
+
+/* On a wide screen, the table keeps the same 5 column widths in every state: Edit & the bin column fit their buttons (Clear & Apply sit in the filter row), Category & Food have set widths, & Excluded By takes the rest. So a row in edit mode, a long diet list, or a long message never widens the table or moves a column. */
+@media (min-width: 992px) {
+    .food-list {
+        --food-edit-width: 6.75rem;       /* The Edit column: the pencil, or the Save & Cancel buttons, with the cell's padding. */
+        --food-category-width: 10.75rem;  /* The Category column: its longest name ("Bread & baked goods") stays on one line in the list, & Excluded By keeps the room the Apply button takes from it. The menu of a row in edit mode is narrower & cuts that name, as before. */
+        --food-name-width: 18%;           /* The Food column, as a share of the table. */
+        --food-bin-width: 5.5rem;         /* The bin column: the Apply button (the widest thing in it) with the cell's padding. */
+    }
+
+    .food-list .table-boxes {
+        table-layout: fixed;
+    }
+
+    .food-list .table-boxes th:nth-child(1) {
+        width: var(--food-edit-width);
+    }
+
+    .food-list .table-boxes th:nth-child(2) {
+        width: var(--food-name-width);
+    }
+
+    .food-list .table-boxes th:nth-child(3) {
+        width: var(--food-category-width);
+    }
+
+    .food-list .table-boxes th:nth-child(5) {
+        width: var(--food-bin-width);
+    }
+
+    /* A long message under a name wraps inside the Food column. */
+    .food-list .table-boxes td:nth-child(2) {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* On a wider screen, Category & Food are wider. */
+@media (min-width: 1200px) {
+    .food-list {
+        --food-category-width: 14rem;     /* Wide enough for the longest name in the Category menu. */
+        --food-name-width: 23%;           /* Smaller than before the Apply button, so Excluded By keeps its room. */
+    }
+}

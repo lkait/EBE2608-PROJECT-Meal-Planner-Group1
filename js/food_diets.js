@@ -1,4 +1,4 @@
-/* ========== Food diets: runs the Excluded By menu & sends the filters ========== */
+/* ========== Food diets: runs the Excluded By menu ========== */
 
 /* ========== The Excluded By menu ========== */
 
@@ -53,36 +53,10 @@ function connectExcludedMenu(menu) {
   showRows();
 }
 
-/* ========== The filters send themselves ========== */
-
-// On call with a filter form, sends it when a filter outside the menu changes, & when the Excluded By menu closes after a tick changed in it.
-function connectFilterForm(form) {
-  let menuChanged = false;   // True once a tick of the open menu changed.
-
-  document.addEventListener("change", function (event) {
-    if (event.target.form !== form) {
-      return;
-    }
-    if (event.target.closest("[data-excluded-menu]")) {
-      menuChanged = true;
-    } else {
-      form.requestSubmit();
-    }
-  });
-  document.querySelectorAll("[data-excluded-dropdown]").forEach(function (dropdown) {
-    dropdown.addEventListener("hidden.bs.dropdown", function () {
-      if (menuChanged) {
-        form.requestSubmit();
-      }
-    });
-  });
-}
-
 /* ========== Start ========== */
 
-// On page load, connects every diet menu & the filter form on the page, & scrolls a row in edit mode to the middle of the list, clear of the fixed header.
+// On page load, connects every diet menu on the page & scrolls a row in edit mode to the middle of the list, clear of the fixed header.
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-excluded-menu]").forEach(connectExcludedMenu);
-  document.querySelectorAll("[data-filter-form]").forEach(connectFilterForm);
   document.querySelectorAll("[data-edit-row]").forEach(function (row) { row.scrollIntoView({ block: "center" }); });
 });

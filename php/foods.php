@@ -7,7 +7,7 @@ require_once "../includes/layout.php";         // The header & footer of every p
 require_once "../includes/admin_links.php";    // Builds the summary boxes.
 require_once "../includes/admin_counts.php";   // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";          // Builds the confirm popup & the refused popup.
-require_once "../includes/table.php";          // Builds the start & the end of an admin list's table.
+require_once "../includes/table.php";          // Builds the start & the end of an admin list's table, & Apply & Clear for the filter row.
 require_once "../includes/food_read.php";      // Reads the foods with their counts, & the food an id points to.
 require_once "../includes/food_checks.php";    // Reads the values sent, & the address of the list.
 require_once "../includes/food_save.php";      // Adds & saves a food.
@@ -83,11 +83,19 @@ $problem = take_food_delete_problem();                                          
 $counts = read_admin_counts($connect);                                                    // The counts of the summary boxes.
 $isFiltered = $search !== "" || $filter !== FOOD_NO_FILTER;                               // True when the search or the filter holds a value.
 
+$buttons = table_filter_buttons("foodFilters", "foods.php");             // Clear (left) & Apply (right) of the wide filter row, the same on every table.
+
+// The filter row's ends: Clear in the Edit column & Apply, right-aligned under an invisible title, in the bin column. The invisible word keeps Apply level with the other filters.
+$headerFilters = array_replace(food_filter_header($filter, $diets, $search, "foodFilters"), [
+    0 => $buttons["clear"],
+    4 => '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>',
+]);
+
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.
 
 show_header("../", "Foods", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
-echo admin_boxes($counts, "foods", "", "foods.php?add=1");   // The summary boxes with Foods marked: the "+ Add Food" box opens the Add row.
+echo admin_boxes($counts, "foods", "", food_add_address($search, $filter));   // The summary boxes with Foods marked: the "+ Add Food" box opens the Add row & keeps the typed search & filters.
 ?>
 <link href="../css/food_diets.css" rel="stylesheet">   <!-- The style of the Excluded By menu's list. -->
 
@@ -95,14 +103,12 @@ echo admin_boxes($counts, "foods", "", "foods.php?add=1");   // The summary boxe
     <?= refused_popup("refusedFood", "Can't Delete This Food", $problem["text"]) ?>
 <?php endif; ?>
 
-<!-- The filters read the list only, so they are one GET form: its controls sit in the table's header, & a changed filter or Enter sends it. -->
-<form method="GET" action="foods.php" id="foodFilters" data-filter-form>
-    <button type="submit" class="visually-hidden" tabindex="-1">Apply</button>   <!-- Lets Enter in the Food box send the form. -->
-</form>
+<!-- The filters read the list only, so they are one GET form: its controls & its Apply & Clear sit in the table's header, & Apply or Enter in the Food box sends it. -->
+<form method="GET" action="foods.php" id="foodFilters"></form>
 
 <!-- The message place: the hint for the wide view's filters, or the message after a change on every screen. -->
 <?php if ($message === null): ?>
-    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box to filter the list. * matches any letters, ? matches one letter.</p>
+    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.</p>
 <?php else: ?>
     <?php show_message($message); ?>
 <?php endif; ?>
@@ -111,22 +117,20 @@ echo admin_boxes($counts, "foods", "", "foods.php?add=1");   // The summary boxe
 <form method="GET" action="foods.php" id="foodPhoneFilters" class="d-lg-none mb-3">
     <div class="row g-2 mb-1">
         <div class="col"><input type="search" class="form-control" name="search" value="<?= esc_html($search) ?>" maxlength="<?= FOOD_NAME_MAX_LENGTH ?>" placeholder="Search Foods" aria-label="Search Foods"></div>
-        <div class="col-auto"><button type="button" class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#phoneFilters" aria-expanded="false" aria-controls="phoneFilters">Filters</button></div>
+        <div class="col-auto"><?= phone_filters_button("phoneFilters") ?></div>
     </div>
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
-    <div class="collapse" id="phoneFilters">
-        <span class="form-label d-block">Category</span>
-        <div class="mb-2"><?= food_category_filter($filter, "foodPhoneFilters") ?></div>
-        <span class="form-label d-block">Excluded By</span>
-        <div class="mb-3"><?= food_filter_menu($filter, $diets, "foodPhoneFilters", "phone") ?></div>
-        <button type="submit" class="btn btn-primary w-100 mb-2">Apply</button>
-        <a class="btn btn-outline-secondary w-100" href="foods.php">Clear</a>
-    </div>
+    <?= phone_filters_start("phoneFilters", "Foods") ?>
+    <span class="form-label d-block">Category</span>
+    <div class="mb-2"><?= food_category_filter($filter, "foodPhoneFilters") ?></div>
+    <span class="form-label d-block">Excluded By</span>
+    <div class="mb-3"><?= food_filter_menu($filter, $diets, "foodPhoneFilters", "phone") ?></div>
+    <?= phone_filters_end(table_filter_buttons("foodPhoneFilters", "foods.php")) ?>
 </form>
 
 <!-- The foods: the filters are the header, each under its column's title. Each row has the pencil first, which opens the food for editing, then the name, the category, the diets that exclude the food, & Delete last. The empty Add row, when open, comes first. A phone shows each row as a card. -->
 <div class="food-list">
-<?= table_start(["Edit", "Food", "Category", "Excluded By", ""], food_filter_header($filter, $diets, $search, "foodFilters"), true) ?>
+<?= table_start(["Edit", "Food", "Category", "Excluded By", ""], $headerFilters, true) ?>
 <?php
 // The empty Add row, when open, comes before the foods.
 $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]], $foods) : $foods;
@@ -166,7 +170,7 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]]
             </td>
             <td data-label="Category"><?= category_select($rowCategory, "Category of the food", $formId, $isAddRow) ?></td>
             <td data-label="Excluded By"><?= diet_menu($diets, $rowDiets, $formId) ?></td>
-            <td class="text-end"><button type="button" class="btn btn-outline-danger" disabled aria-label="Delete Food"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button></td>
+            <td class="text-end"><button type="button" class="btn btn-outline-danger touch-target" disabled aria-label="Delete Food"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button></td>
         </tr>
     <?php else: ?>
     <tr class="align-middle" id="food<?= esc_html($food["id"]) ?>">
@@ -176,7 +180,7 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]]
         <td data-label="Excluded By"><?= food_diet_labels($dietNames[(int) $food["id"]] ?? [], $food["name"]) ?></td>
         <td class="text-end">
             <?php $deleteReason = check_food_deletable($connect, $food); ?>   <!-- The reason the food can't be deleted (a recipe uses it, or a diet has no other food), or an empty text. -->
-            <button type="button" class="btn btn-outline-danger" title="Delete Food" aria-label="Delete <?= esc_html($food["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteFood<?= esc_html($food["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
+            <button type="button" class="btn btn-outline-danger touch-target" title="Delete Food" aria-label="Delete <?= esc_html($food["name"]) ?>" data-bs-toggle="modal" data-bs-target="#deleteFood<?= esc_html($food["id"]) ?>"><img src="../images/site/bin_red.svg" class="bin-icon bin-red" alt=""><img src="../images/site/bin_white.svg" class="bin-icon bin-white" alt=""></button>
             <?php if ($deleteReason !== ""): ?>
                 <?= refused_popup("deleteFood" . $food["id"], "Can't Delete This Food", $deleteReason, false) ?>
             <?php else: ?>
@@ -193,7 +197,7 @@ $rows = $isAdding ? array_merge([["id" => null, "name" => "", "category" => ""]]
 <?php if ($foods === []): ?>
     <p>No food found.</p>
 <?php else: ?>
-    <p class="text-body-secondary small mt-3"><?= $isFiltered ? esc_html(count($foods) . " of " . $counts["foods"] . " foods match") : esc_html($counts["foods"] . " foods") ?></p>
+    <p class="text-body-secondary small mt-3"><?= $isFiltered ? esc_html(count($foods) . " of " . count_text($counts["foods"], "food", "foods") . " match") : esc_html(count_text($counts["foods"], "food", "foods")) ?></p>
 <?php endif; ?>
 
 <?= label_popup("../") ?>   <!-- The popup that a "+ N" button opens. -->
