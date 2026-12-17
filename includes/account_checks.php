@@ -27,6 +27,11 @@ function read_password($sent)
 // On call with a name read by read_text(), returns it with a capital at the start of each word & after each hyphen, the other letters as typed: "anna-lena mcDonald" becomes "Anna-Lena McDonald".
 function capitalize_name($name)
 {
+    // A name with bytes that are not UTF-8 stays as sent, so check_name() can refuse it.
+    if (!mb_check_encoding($name, "UTF-8")) {
+        return $name;
+    }
+
     return preg_replace_callback('/(^|[\s-])(\p{L})/u', function ($match) {
         return $match[1] . mb_strtoupper($match[2]);
     }, $name);
@@ -34,9 +39,13 @@ function capitalize_name($name)
 
 /* ========== The checks ========== */
 
-// On call with a name read by capitalize_name() & its words ("first name"), checks it: Returns a message for an empty or too long name, or an empty text when the name is fine.
+// On call with a name read by capitalize_name() & its words ("first name"), checks it: Returns a message for a name with a character that can't be saved, an empty name, or a too long name, or an empty text when the name is fine.
 function check_name($name, $words)
 {
+    // Bytes that are not UTF-8 (only a hand-made request sends them) can't be saved as a name.
+    if (!mb_check_encoding($name, "UTF-8")) {
+        return ucfirst($words) . " has a character that can't be saved. Please enter it again.";
+    }
     if ($name === "") {
         return "Please enter your " . $words . ".";
     }
