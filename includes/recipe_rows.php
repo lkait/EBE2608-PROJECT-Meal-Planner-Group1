@@ -73,6 +73,14 @@ function load_food_ids($connect)
     return $foodIds;
 }
 
+// On call with a connection, reads every food for the menu of the Food fields: Returns a list of rows with the id & name, A to Z.
+/** @return list<array<string, mixed>> */
+function load_foods(mysqli $connect): array
+{
+    $result = mysqli_query($connect, "SELECT id, name FROM foods ORDER BY name");
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
 /* ========== Showing the rows ========== */
 
 // On call with a field's message, returns " is-invalid" for a field with a message, or an empty text, to add to the field's classes.
@@ -150,13 +158,13 @@ function show_ingredient_row($number, $row, $messages, $units)
             <?php show_row_message($unitMessage); ?>
         </div>
 
-        <!-- The food: typed, then picked from the list under the field, which fills the hidden food id. -->
+        <!-- The food: typed or picked from the menu under the field (every food, narrowed as typed), which fills the hidden food id. -->
         <div class="col-12 col-md-5">
             <label for="food_name_<?= esc_html($number) ?>" class="form-label">Food *</label>
             <div class="position-relative">
                 <input type="text" class="form-control<?= esc_html(invalid_class($foodMessage)) ?>" id="food_name_<?= esc_html($number) ?>" name="food_name[]" value="<?= esc_html($row["food_name"]) ?>" required data-name="food" autocomplete="off" data-food-search="food_search.php">
                 <?php show_row_message($foodMessage); ?>
-                <div class="list-group position-absolute w-100 z-3 shadow-sm overflow-auto menu-scroll" data-food-matches></div>
+                <div class="dropdown-menu fw-normal suggest-menu w-100" data-bs-popper="static" data-food-matches></div>   <!-- The menu element of the name menus, under the field. -->
             </div>
             <input type="hidden" id="food_id_<?= esc_html($number) ?>" name="food_id[]" value="<?= esc_html($row["food_id"]) ?>">
         </div>

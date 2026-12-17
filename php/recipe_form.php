@@ -210,7 +210,7 @@ if ($isEdit) {
 
 <!-- Edit Recipe's way back to the recipe page, with the page's name on the same line: the Navbar names Add Recipe only. -->
 <?php if ($isEdit) { ?>
-    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center gap-3 page-first-line">
 
         <!-- The link shows the saved recipe name, also while a refused save shows the typed one. -->
         <a href="details.php?id=<?= esc_html($recipe["id"]) ?>" class="fw-semibold text-decoration-none text-break">&larr; <?= esc_html($recipe["title"]) ?></a>
@@ -219,7 +219,7 @@ if ($isEdit) {
 <?php } ?>
 
 <!-- The key to the stars after the labels. -->
-<p class="text-body-secondary">* required.</p>
+<p class="text-body-secondary page-first-line">* required.</p>
 
 <!-- The form sends to this page, checked by the shared form checks first. "multipart/form-data" lets the image file go along. -->
 <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
@@ -234,8 +234,8 @@ if ($isEdit) {
     <!-- 2 columns on a wide screen, 1 on a phone, with a gap between them. -->
     <div class="row g-4">
 
-        <!-- Left on a wide screen, on top on a phone: the recipe name, serves, time, & the image field. -->
-        <div class="col-lg-6">
+        <!-- Right on a wide screen, on top on a phone: the recipe name, serves, time, & the image field. -->
+        <div class="col-lg-6 order-lg-2">
             <?= form_field("Recipe Name *", "title", "text", $title, 'required maxlength="' . TITLE_MAX_LENGTH . '" data-name="recipe name"', "Up to " . TITLE_MAX_LENGTH . " characters.", $messages["title"] ?? "") ?>
 
             <!-- Serves & time side by side from a small screen up, since both are short numbers. -->
@@ -275,10 +275,14 @@ if ($isEdit) {
 
             <!-- The uploader's duty for the image's rights, shown before saving. -->
             <p class="fw-semibold">It is my responsibility to ensure that the image is my own or free to use.</p>
+
+            <!-- The hints of the ingredient rows & the steps, shown once for both lists. -->
+            <p class="small text-body-secondary mb-1">Type 2 letters of a food & pick it from the list. Ask an admin if a food is missing. State is optional, like chopped or melted.</p>
+            <p class="small text-body-secondary mb-0">&uarr; and &darr; move a row. Dragging comes later.</p>
         </div>
 
-        <!-- Right on a wide screen, below on a phone: the chosen image, shown before saving. -->
-        <div class="col-lg-6">
+        <!-- Left on a wide screen, below on a phone: the chosen image, shown before saving. -->
+        <div class="col-lg-6 order-lg-1">
             <p class="form-label">Image Preview</p>
             <div id="image_preview" class="ratio ratio-4x3 border rounded bg-body-secondary">
                 <div class="d-flex align-items-center justify-content-center">
@@ -291,8 +295,6 @@ if ($isEdit) {
 
     <!-- The second part: the ingredients, each a food from the list, a quantity, a unit, & an optional state. -->
     <h2 class="h4 border-top pt-3 mt-3">2 Ingredients</h2>
-    <p class="small text-body-secondary">Type 2 letters of a food & pick it from the list. Ask an admin if a food is missing. State is optional, like chopped or melted.</p>
-    <p class="small text-body-secondary">&uarr; and &darr; move a row. Dragging comes later.</p>
     <div id="ingredient_rows" data-rows data-max-rows="<?= INGREDIENTS_MAX ?>" data-row-name="ingredients">
         <?php foreach ($shownIngredients as $index => $ingredient) {
             show_ingredient_row($index + 1, $ingredient, $ingredientMessages[$index] ?? [], $units);
@@ -305,7 +307,6 @@ if ($isEdit) {
     <!-- The third part: the steps, in order. -->
     <h2 class="h4 border-top pt-3 mt-4">3 Instructions</h2>
     <p class="small text-body-secondary">In order, one step per box.</p>
-    <p class="small text-body-secondary">&uarr; and &darr; move a row. Dragging comes later.</p>
     <div id="instruction_rows" data-rows data-max-rows="<?= INSTRUCTIONS_MAX ?>" data-row-name="steps">
         <?php foreach ($shownInstructions as $index => $instruction) {
             show_instruction_row($index + 1, $instruction, $instructionMessages[$index] ?? "");
@@ -336,6 +337,7 @@ if ($isEdit) {
     echo confirm_popup("deleteRecipe", "Confirmation: Delete This Recipe?", recipe_delete_text($recipe, $mealCount), "Delete Recipe", "delete", "recipe_delete.php?id=" . $recipe["id"], true, recipe_problem_text($passwordProblem, "password"));
 } ?>
 
+<script type="application/json" id="all_foods"><?= json_encode(array_map(fn($food) => ["id" => (int) $food["id"], "name" => $food["name"]], load_foods($connect)), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>   <!-- Every food as id & name, A to Z, for the menu of the Food fields. -->
 <script src="../js/form_checks.js"></script>     <!-- Checks each field in the browser & shows its message. -->
 <script src="../js/image_preview.js"></script>   <!-- Shows the chosen image before saving, & empties the image field. -->
 <script src="../js/form_rows.js"></script>       <!-- Adds, moves, & removes the ingredient rows & the steps. -->

@@ -2,7 +2,8 @@
 
 // In an ingredient row, the food field has "data-food-search" with the address that finds foods, like "food_search.php". The row also holds the hidden field "food_id[]" & an empty list with "data-food-matches" under the food field.
 
-// While someone types at least 2 letters, the foods whose name holds them show in the list, & a click on one fills the food field & the hidden "food_id[]".
+// A click in the food field, or the Tab key into it, opens its menu: Every food A to Z, narrowed as typed, up to 1 typed letter.
+// While someone types at least 2 letters, the foods whose name holds them show in the menu instead, the names that start with them first, & a click on one fills the food field & the hidden "food_id[]".
 
 // On submit, a row with a typed food but no food picked from the list gets a message, so no ingredient is sent without a food.
 
@@ -10,10 +11,12 @@
 
 /* ========== Settings ========== */
 
-const MIN_SEARCH_LETTERS = 2;                                    // The search starts at 2 typed letters (US9 AC1).
+const MIN_SEARCH_LETTERS = 2;                                    // The search starts at 2 typed letters.
 const PICK_MESSAGE = "Please pick a food from the list.";
 const NO_MATCH_TEXT = "No food found. Please ask an admin to add this food.";
 const SEARCH_ERROR_TEXT = "The food list cannot be reached. Please try again.";
+const allFoods = JSON.parse(document.getElementById("all_foods").textContent);   // Every food as id & name, A to Z, written into the page.
+let isPicking = false;                                                          // True while a picked food goes into the field, so the field's focus doesn't open the menu again.
 
 /* ========== Finding a row's parts ========== */
 
@@ -29,20 +32,22 @@ function getMatchList(field) {
 
 /* ========== The list of matches ========== */
 
-// On call with a list, empties it.
+// On call with a list, empties it & shuts it.
 function clearMatches(list) {
   list.innerHTML = "";
+  list.classList.remove("show");
 }
 
 // On call with a list & a text, adds a line of text to the list.
 function addNote(list, text) {
   const note = document.createElement("div");
-  note.className = "list-group-item";
+  note.className = "dropdown-item-text";
   note.textContent = text;
   list.appendChild(note);
+  list.classList.add("show");
 }
 
-// On call with a food field & the foods found, shows every food found as a button, in a list that scrolls: Shows "No food found." & asks for an admin when none is found (US9 AC4).
+// On call with a food field & the foods found, shows every food found as a button, in the menu that scrolls: Shows "No food found." & asks for an admin when none is found.
 function showMatches(field, foods) {
   const list = getMatchList(field);
   clearMatches(list);
@@ -53,11 +58,19 @@ function showMatches(field, foods) {
   for (const food of foods) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "list-group-item list-group-item-action";
+    button.className = "dropdown-item text-truncate";
     button.setAttribute("data-food-id", food.id);
+    button.title = food.name;
     button.textContent = food.name;
     list.appendChild(button);
   }
+  list.classList.add("show");
+}
+
+// On call with a food field, shows the foods whose name holds the typed text, every food when it is empty, from A to Z.
+function showAllFoods(field) {
+  const text = field.value.trim().toLowerCase();   // The typed text, in small letters.
+  showMatches(field, allFoods.filter(function (food) { return food.name.toLowerCase().includes(text); }));
 }
 
 // On call with a list, shows that the food list cannot be reached: Empties the list & shows the message.
@@ -66,12 +79,12 @@ function showSearchError(list) {
   addNote(list, SEARCH_ERROR_TEXT);
 }
 
-// On call with a food field, asks the server for the foods whose name holds the typed text, & shows them: Shows nothing below 2 letters, & a message when the server cannot be reached.
+// On call with a food field, shows the foods for the typed text: Every food narrowed by the text below 2 letters, else the foods the server finds, & a message when the server cannot be reached.
 async function searchFoods(field) {
   const text = field.value.trim();
   const list = getMatchList(field);
   if (text.length < MIN_SEARCH_LETTERS) {
-    clearMatches(list);
+    showAllFoods(field);
     return;
   }
   const address = field.getAttribute("data-food-search") + "?name=" + encodeURIComponent(text);
@@ -102,7 +115,9 @@ function pickFood(button) {
   getFoodIdField(field).value = button.getAttribute("data-food-id");
   clearMatches(getMatchList(field));
   showMessage(field, "");
+  isPicking = true;
   field.focus();
+  isPicking = false;
 }
 
 // On call with a food field, checks that a food was picked: Shows the message & returns it for a typed food with no food picked, or returns an empty text.
@@ -127,7 +142,7 @@ document.addEventListener("input", function (event) {
   searchFoods(field);
 });
 
-// On any click, picks a clicked food, & then closes every open list.
+// On any click, picks a clicked food, closes every open list, & opens the list of a clicked food field.
 // It listens before form_rows.js (the "true"), so "+ Add Ingredient" copies a row whose list is already empty.
 document.addEventListener("click", function (event) {
   const foodButton = event.target.closest("[data-food-id]");
@@ -138,7 +153,50 @@ document.addEventListener("click", function (event) {
   for (const list of document.querySelectorAll("[data-food-matches]")) {
     clearMatches(list);
   }
+  const field = event.target.closest("[data-food-search]");   // The food field that was clicked, or null.
+  if (field !== null) {
+    searchFoods(field);
+  }
 }, true);
+
+// On the keyboard reaching a food field, opens its list.
+document.addEventListener("focusin", function (event) {
+  const field = event.target;
+  if (field.hasAttribute("data-food-search") && !isPicking) {
+    searchFoods(field);
+  }
+});
+
+// On Arrow Down in a food field & Arrow Down, Arrow Up, & Escape in its list, moves from food to food (Arrow Up on the first goes back to the field), & Escape shuts the list.
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Escape") {
+    return;
+  }
+  const row = event.target.closest("[data-row]");   // The ingredient row of the key press, or null.
+  const field = event.target.closest("[data-food-search]");
+  if (row === null || (field === null && event.target.closest("[data-food-matches]") === null)) {
+    return;
+  }
+  const list = row.querySelector("[data-food-matches]");
+  const foods = Array.from(list.querySelectorAll("[data-food-id]"));   // The foods shown.
+  const at = foods.indexOf(document.activeElement);                      // Where the keyboard is now, -1 in the field.
+  if (event.key === "Escape") {
+    clearMatches(list);
+    isPicking = true;
+    row.querySelector("[data-food-search]").focus();
+    isPicking = false;
+  } else if (event.key === "ArrowDown" && foods.length > 0) {
+    event.preventDefault();
+    foods[Math.min(at + 1, foods.length - 1)].focus();
+  } else if (event.key === "ArrowUp" && at >= 0) {
+    event.preventDefault();
+    if (at === 0) {
+      row.querySelector("[data-food-search]").focus();
+    } else {
+      foods[at - 1].focus();
+    }
+  }
+});
 
 // On submit of a checked form, checks every food field: Stops the submit when a typed food was not picked from the list.
 document.addEventListener("submit", function (event) {
