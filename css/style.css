@@ -60,6 +60,8 @@
     --field-border-width-error: 2px; /* A wrong field gets a thicker edge. */
     --card-image-ratio: 4 / 3;       /* Every recipe image has the same shape. */
     --mark-line-width: 3px;          /* The line under a marked Navbar button, & the bar of a message. */
+    --filter-menu-width: 7rem;        /* The smallest width of a short filter menu in a table's header, so "Role: All" shows in full. */
+    --filter-menu-wide-width: 10rem;  /* The smallest width of a long filter menu in a table's header, so "Any Meal Time" shows in full. */
     --message-place-height: 4.5rem;  /* The room kept at the top of a form for its message, so nothing jumps when one shows. */
     --summary-line-size-phone: 0.625rem;  /* The small line of an admin summary box on a phone, so it fits 3 boxes in a row on one line. */
     --focus-outline-width: 3px;      /* The thickness of the outline round a control that the keyboard has reached (wireframe rule 9). */
@@ -251,6 +253,15 @@ button:focus-visible,
     display: none;
 }
 
+/* A filter menu in a table's header keeps room for its words, so a 992 px screen never cuts them. */
+.filter-menu {
+    min-width: var(--filter-menu-width);
+}
+
+.filter-menu-wide {
+    min-width: var(--filter-menu-wide-width);
+}
+
 /* ========== Navbar ========== */
 
 /* The Navbar is green with white links: the page loads it as <nav class="navbar navbar-expand-lg site-header" data-bs-theme="dark">. */
@@ -429,16 +440,16 @@ body > header {
     overflow: hidden;
 }
 
-/* Every recipe image is cut to the same shape, so the cards line up. */
-.recipe-card img {
+/* Every recipe picture is cut to the same shape, so the cards line up. */
+.recipe-card .card-picture {
     width: 100%;
     aspect-ratio: var(--card-image-ratio);
     object-fit: cover;
 }
 
-/* The card's title links to the recipe page with no underline, like every internal link. */
+/* The card's title links to the recipe page in the text color, with no underline, like every internal link. */
 .recipe-card .card-title a {
-    color: inherit;
+    color: var(--color-text);
     text-decoration: none;
 }
 
@@ -447,10 +458,139 @@ body > header {
     font-weight: var(--font-weight-bold);
 }
 
-/* The card's time & author line. */
+/* The card's byline, time, & servings line. */
 .recipe-card .card-meta {
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
+}
+
+/* The time & the servings sit side by side on the card's right, never wrapped. */
+.card-facts {
+    display: flex;
+    gap: var(--filter-gap);
+}
+
+/* One fact: its icon centered beside its words. */
+.card-fact {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* The clock & the person before the time & the servings, as tall as the text. */
+.card-icon {
+    width: 1em;
+    height: 1em;
+}
+
+/* The card's food chips keep a small gap, so about 2 lines hold 5 chips & "+ N". */
+.card-chips {
+    gap: 0.25rem;
+}
+
+/* ========== Cards & List buttons ========== */
+
+/* Both buttons: white with grey words & a light edge. */
+.view-button {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-line);
+}
+
+/* The button of the view on screen: light grey & bold. */
+.view-button.view-chosen {
+    background-color: var(--color-line);
+    color: var(--color-text);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Under the mouse, a button gets the field's edge, so it reads as a button. */
+.view-button:hover {
+    border-color: var(--color-field-border);
+}
+
+/* The icon before each word, as tall as the text. */
+.view-icon {
+    width: 1em;
+    height: 1em;
+}
+
+/* ========== Labels of the filters in use ========== */
+
+/* The labels under the filters wrap onto as many lines as they need: the script folds them to 1 line. */
+.filter-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--content-gap);
+    margin-bottom: var(--content-gap);
+}
+
+/* One label: a pill with its words & its ✕. */
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Time, the single-choice filter: white with the field's edge. */
+.filter-label-time {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-field-border);
+}
+
+/* A diet leaves foods out, so it takes the excluded food's red (a diet has no ✓ or ✗ mark). */
+.filter-label-diet {
+    background-color: var(--color-error);
+    color: var(--color-error-text);
+}
+
+/* An included food: green. */
+.filter-label-food-in {
+    background-color: var(--color-main);
+    color: var(--color-main-text);
+}
+
+/* An excluded food: red. */
+.filter-label-food-out {
+    background-color: var(--color-error);
+    color: var(--color-error-text);
+}
+
+/* The ✕ that removes a label's filter has no underline. */
+.filter-label-remove {
+    text-decoration: none;
+}
+
+/* Under the mouse, the ✕ turns underlined, so it reads as a link. */
+.filter-label-remove:hover {
+    text-decoration: underline;
+}
+
+/* The ✕ of each label kind takes its label's text color. */
+.filter-label-time .filter-label-remove {
+    color: var(--color-text);
+}
+
+.filter-label-diet .filter-label-remove {
+    color: var(--color-error-text);
+}
+
+.filter-label-food-in .filter-label-remove {
+    color: var(--color-main-text);
+}
+
+.filter-label-food-out .filter-label-remove {
+    color: var(--color-error-text);
 }
 
 /* ========== Messages ========== */
@@ -460,9 +600,11 @@ body > header {
     border-left: var(--mark-line-width) solid currentColor;
 }
 
-/* Keeps the room for a message at the top of a form, so the fields don't move when a message shows. */
-.message-place {
-    min-height: var(--message-place-height);
+/* From 992 px, keeps the room for a message at the top of a form, so the fields don't move when a message shows. A phone & a tablet keep no empty room. */
+@media (min-width: 992px) {
+    .message-place {
+        min-height: var(--message-place-height);
+    }
 }
 
 /* ========== Admin summary boxes ========== */
@@ -546,6 +688,17 @@ body > header {
 
 .modal-footer > :last-child {
     justify-self: end;
+}
+
+/* The phone's Filters screen: Apply above Clear, each full width. */
+.modal-footer.filters-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.modal-footer.filters-footer .btn {
+    width: 100%;
 }
 
 /* A popup's button words stay on one line, so a phone's narrow column never wraps "Delete Account" over 2 lines. */
