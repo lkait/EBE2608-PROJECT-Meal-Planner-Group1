@@ -27,7 +27,7 @@
 .diet-description {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;   /* One line on a wide screen, as W13 draws it. */
+    -webkit-line-clamp: 1;   /* One line on a wide screen, as the Diets Wireframe draws it. */
     line-clamp: 1;
     overflow: hidden;
     max-width: 48rem;
