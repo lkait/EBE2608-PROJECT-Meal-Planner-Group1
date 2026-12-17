@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "set_s
     $mealId = read_record_id($_POST["meal_id"] ?? null);                                                 // The meal's id from the form, or null when it is not a whole number.
     $newServings = $mealId === null ? null : read_servings($_POST["row_servings_" . $mealId] ?? "");   // The row's servings, 1 to 255, or null.
     if ($newServings === null) {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please enter servings from 1 to 255."];
+        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . "."];
     } elseif (set_meal_servings($connect, (int) $account["id"], $mealId, (int) $recipe["id"], $newServings)) {
         $_SESSION["message"] = ["type" => "success", "text" => "The servings of the meal were saved."];
     } else {
@@ -95,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "add_t
     $addBack = "details.php?id=" . urlencode((string) $recipe["id"]) . "#add-to-planner";   // Where the page comes back to after a message.
 
     if ($addDate === null || $addTime === null || $addServings === null) {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please choose a date and a meal time, and enter servings from 1 to 255."];
+        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please choose a date and a meal time, and enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . "."];
         header("Location: " . $addBack);
         exit;
     }

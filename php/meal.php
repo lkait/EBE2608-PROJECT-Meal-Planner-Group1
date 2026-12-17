@@ -18,6 +18,7 @@ require_once "../includes/escape.php";          // Loads esc_html(), which makes
 require_once "../includes/food_read.php";       // Reads every diet for the Diets filter.
 require_once "../includes/user_checks.php";     // Reads the typed text of a filter.
 require_once "../includes/recipe_filters.php";   // Reads the Time & Foods filters sent.
+require_once "../includes/recipe_checks.php";    // Loads SERVINGS_MIN & SERVINGS_MAX, the servings limits of the messages.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 
@@ -229,7 +230,7 @@ if ($action === "save" && $date !== null && $mealTime !== null) {
     foreach ($pickedRecipes as $recipe) {
         $servings = read_servings($_POST["servings_" . $recipe["id"]] ?? "");
         if ($servings === null) {
-            $servingsErrors[$recipe["id"]] = "Please enter a whole number from 1 to 255.";
+            $servingsErrors[$recipe["id"]] = "Please enter a whole number from " . SERVINGS_MIN . " to " . SERVINGS_MAX . ".";
         } else {
             $toSave[$recipe["id"]] = $servings;
         }

@@ -1,6 +1,8 @@
 <?php
 /* ========== Meal checks: the dates, the meal time, the servings, & the picked recipes ========== */
 
+require_once __DIR__ . "/recipe_checks.php";   // Loads SERVINGS_MIN & SERVINGS_MAX, the servings limits every form uses.
+
 const MEAL_TIMES = ["Breakfast", "Lunch", "Dinner"];   // The 3 meal times the meals table allows, in the order of a day: the rows of a week's grid & the choices of every Meal Time menu.
 
 // On call with a value sent in the address or a form, checks it as a date: Returns the date as "2026-12-10", or null when it is no text, no "year-month-day" shape, not a real day (like 2026-02-30), or a year before 2000 or after 2100.
@@ -53,7 +55,7 @@ function read_servings($sent)
         return null;   // Digits only, & not so long that the number overflows.
     }
     $servings = (int) $sent;   // Zeros in front are dropped: "0005" becomes 5.
-    if ($servings < 1 || $servings > 255) {
+    if ($servings < SERVINGS_MIN || $servings > SERVINGS_MAX) {
         return null;
     }
     return $servings;
