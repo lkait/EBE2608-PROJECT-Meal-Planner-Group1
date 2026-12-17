@@ -4047,3 +4047,65 @@ ORDER BY diets.name;
 
 -- On Foods, reads the ids of the diets that exclude food 55, for the ticks.
 SELECT diet_id FROM foods_diets WHERE food_id = 55 ORDER BY diet_id;
+
+-- On the recipe form, reads every food, A to Z, for the menu of the Food fields.
+SELECT id, name FROM foods ORDER BY name;
+
+-- On the recipe form, finds the foods whose name holds the typed text "on", the names that start with it first.
+SELECT id, name
+FROM foods
+WHERE name LIKE '%on%' ESCAPE '|'
+ORDER BY name NOT LIKE 'on%' ESCAPE '|', name;
+
+-- On the Recipe page & the recipe form, reads recipe 25 with its author.
+SELECT recipes.id, recipes.user_id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
+FROM recipes
+LEFT JOIN users ON users.id = recipes.user_id
+WHERE recipes.id = 25;
+
+-- On the recipe form, reads the ingredient rows of recipe 25 for the Food, Quantity, Unit, & State fields.
+SELECT foods.name AS food_name, CAST(ingredients.food_id AS CHAR) AS food_id,
+       TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM ingredients.quantity)) AS quantity,
+       CAST(ingredients.unit_id AS CHAR) AS unit_id, IFNULL(ingredients.state, '') AS state
+FROM ingredients
+JOIN foods ON foods.id = ingredients.food_id
+WHERE ingredients.recipe_id = 25
+ORDER BY ingredients.id;
+
+-- On the Recipe page & the recipe form, reads the steps of recipe 25 in their order.
+SELECT sort_order, description FROM instructions WHERE recipe_id = 25 ORDER BY sort_order;
+
+-- On Delete Recipe, counts the planned meals that hold recipe 25.
+SELECT COUNT(*) AS meals FROM meals_recipes WHERE recipe_id = 25;
+
+-- On the recipe form, reads the units for the Unit menu.
+SELECT id, name FROM units ORDER BY id;
+
+-- On the recipe form, reads the ids of every food, to check a food id sent.
+SELECT id FROM foods;
+
+-- On Add Recipe, adds a recipe of user 1 (here a test recipe, with a picture file name).
+INSERT INTO recipes (user_id, title, servings, minutes, image) VALUES (1, 'Test recipe', 2, 15, 'test.jpg');
+
+-- On Add Recipe, adds an ingredient row to the recipe just added (here the id the database gave it, 82): food 55, unit 1, 100 gram, & a state.
+INSERT INTO ingredients (recipe_id, food_id, unit_id, quantity, state) VALUES (82, 55, 1, 100, 'chopped');
+
+-- On Add Recipe, adds step 1 to the recipe just added (id 82).
+INSERT INTO instructions (recipe_id, sort_order, description) VALUES (82, 1, 'Chop the onion.');
+
+-- On Edit Recipe, saves the title, servings, minutes, & picture of recipe 25 (here its own values).
+UPDATE recipes SET title = 'Banana bread', servings = 10, minutes = 70, image = '3a189d5f21343d339ed198747173bf3e.jpg' WHERE id = 25;
+
+-- On Edit Recipe, takes out the old ingredient rows of recipe 9999 (no such recipe, so nothing is deleted), before the new rows are added.
+DELETE FROM ingredients WHERE recipe_id = 9999;
+
+-- On Edit Recipe, takes out the old steps of recipe 9999 (no such recipe, so nothing is deleted), before the new steps are added.
+DELETE FROM instructions WHERE recipe_id = 9999;
+
+-- On Delete Recipe, deletes the meals that hold only recipe 9999 (no such recipe, so nothing is deleted), so no empty meal stays.
+DELETE FROM meals
+WHERE id IN (SELECT meal_id FROM meals_recipes WHERE recipe_id = 9999)
+AND id NOT IN (SELECT meal_id FROM meals_recipes WHERE recipe_id <> 9999);
+
+-- On Delete Recipe, deletes recipe 9999 (no such recipe, so nothing is deleted).
+DELETE FROM recipes WHERE id = 9999;
