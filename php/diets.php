@@ -1,5 +1,5 @@
 <?php
-/* ========== Diets: the admin's list of the diets, with each one's description, a link to Add & Edit Diet, & Delete, which opens a popup ========== */
+/* ========== Diets: the admin's list of the diets, with each one's description, a link to Edit Diet (Add Diet is the summary box), & Delete, which opens a popup ========== */
 
 require_once "../includes/db_connect.php";     // Opens the database connection.
 require_once "../includes/access_check.php";   // The access check: who is logged in, checked against the database.
@@ -7,7 +7,7 @@ require_once "../includes/layout.php";         // The header & footer of every p
 require_once "../includes/admin_links.php";    // Builds the summary boxes.
 require_once "../includes/admin_counts.php";   // Reads the counts for the summary boxes.
 require_once "../includes/popup.php";          // Builds the confirm popup & the refused popup.
-require_once "../includes/table.php";          // Builds the start & the end of an admin list's table.
+require_once "../includes/table.php";          // Builds the start & the end of an admin list's table, & Apply & Clear for the filter row.
 require_once "../includes/diet_read.php";      // Reads the diets with their counts.
 require_once "../includes/diet_checks.php";    // Reads the filter sent, builds the addresses, & reads the delete's kept problem.
 
@@ -22,9 +22,11 @@ $counts = read_admin_counts($connect);        // The counts of the summary boxes
 
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.
 
+$buttons = table_filter_buttons("dietFilters", "diets.php");   // Clear (left) & Apply (right) of the wide filter row, the same on every table.
+
 show_header("../", "Diets", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
-echo admin_boxes($counts, "diets", "");   // The summary boxes with Diets marked.
+echo admin_boxes($counts, "diets", "", "diet_edit.php");   // The summary boxes with Diets marked: the "+ Add Diet" box opens Edit Diet empty.
 ?>
 <link href="../css/diets.css" rel="stylesheet">   <!-- The style of the description's cut line. -->
 
@@ -32,41 +34,41 @@ echo admin_boxes($counts, "diets", "");   // The summary boxes with Diets marked
     <?= refused_popup("refusedDiet", "Can't Delete This Diet", $problem["text"]) ?>
 <?php endif; ?>
 
-<p><a href="<?= esc_html(diet_edit_address(null, ["name" => "", "description" => ""])) ?>" class="btn btn-primary">+ Add Diet</a></p>
+<!-- The filters read the list only, so they are one GET form: the Diet & Description boxes & Apply & Clear sit in the table's header & belong to it, & Apply or Enter in a filter box sends it. -->
+<form method="GET" action="diets.php" id="dietFilters"></form>
 
-<!-- The wide screen's filters: the Diet & Description boxes sit in the table's header & belong to this form (GET), which Apply & Enter send. -->
-<form method="GET" action="diets.php" id="dietFilters" class="d-none d-lg-flex justify-content-between align-items-center mb-2">
-    <!-- The message place: the hint for the filters, or the message after a change. -->
-    <?php if ($message === null): ?>
-        <span class="text-body-secondary small">Type in a column's box to filter the list. * matches any letters, ? matches one letter.</span>
-    <?php else: ?>
-        <div class="flex-grow-1 me-2"><?php show_message($message); ?></div>
-    <?php endif; ?>
-    <span class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Apply</button>
-        <a href="diets.php" class="btn btn-outline-secondary">Clear</a>
-    </span>
-</form>
-
-<!-- The phone's filter: one search box for the names, with Apply & Clear. -->
-<form method="GET" action="diets.php" class="d-lg-none mb-3">
+<!-- The message place: the hint for the wide view's filters, or the message after a change on every screen. -->
+<?php if ($message === null): ?>
+    <p class="text-body-secondary small mb-2 d-none d-lg-block">Type in a column's box, then press Apply. * matches any letters, ? matches one letter.</p>
+<?php else: ?>
     <?php show_message($message); ?>
-    <input type="search" class="form-control mb-1" name="search" value="<?= esc_html($filter["name"]) ?>" maxlength="<?= DIET_FILTER_MAX_LENGTH ?>" placeholder="Search Diets" aria-label="Search Diets">
+<?php endif; ?>
+
+<!-- The phone view's filters: one search box for the names & a Filters button that opens the Description box, with Apply & Clear under it. -->
+<form method="GET" action="diets.php" id="dietPhoneFilters" class="d-lg-none mb-3">
+    <div class="row g-2 mb-1">
+        <div class="col"><input type="search" class="form-control" name="diet" value="<?= esc_html($filter["name"]) ?>" maxlength="<?= DIET_FILTER_MAX_LENGTH ?>" placeholder="Search Diets" aria-label="Search Diets"></div>
+        <div class="col-auto"><?= phone_filters_button("phoneFilters") ?></div>
+    </div>
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
-    <button type="submit" class="btn btn-primary">Apply</button>
-    <a href="diets.php" class="btn btn-outline-secondary">Clear</a>
+    <?= phone_filters_start("phoneFilters", "Diets") ?>
+    <span class="form-label d-block">Description</span>
+    <div class="mb-3"><input type="search" class="form-control" name="description" value="<?= esc_html($filter["description"]) ?>" maxlength="<?= DIET_FILTER_MAX_LENGTH ?>" placeholder="Description" aria-label="Filter by Description"></div>
+    <?= phone_filters_end(table_filter_buttons("dietPhoneFilters", "diets.php")) ?>
 </form>
 
 <?php
+// The filter row: Clear at the left of the Diet box, the Description box, & Apply above the bin column, written from fixed text & escaped values. The invisible word keeps Apply level with the boxes.
 $filterBoxes = [
-    '<input type="text" class="form-control" form="dietFilters" name="diet" value="' . esc_html($filter["name"]) . '" maxlength="' . DIET_FILTER_MAX_LENGTH . '" placeholder="Diet" aria-label="Filter by Diet">',
+    '<div class="d-flex gap-2">' . $buttons["clear"] . '<input type="text" class="form-control" form="dietFilters" name="diet" value="' . esc_html($filter["name"]) . '" maxlength="' . DIET_FILTER_MAX_LENGTH . '" placeholder="Diet" aria-label="Filter by Diet"></div>',
     '<input type="text" class="form-control" form="dietFilters" name="description" value="' . esc_html($filter["description"]) . '" maxlength="' . DIET_FILTER_MAX_LENGTH . '" placeholder="Description" aria-label="Filter by Description">',
-];   // The filter boxes of the 2 text columns, written from fixed text & escaped values.
+    '<div class="text-end"><span class="form-label d-block invisible">Delete</span>' . $buttons["apply"] . '</div>',
+];
 ?>
 
 <!-- The diets: each row has the diet's name (a link to Edit Diet), its description cut after one line, & Delete (a button that opens the popup). A phone shows each row as a card. -->
 <div class="diet-list">
-<?= table_start(["Diet", "Description", ""], $filterBoxes) ?>
+<?= table_start(["Diet", "Description", ""], $filterBoxes, true) ?>
 <?php foreach ($diets as $diet): ?>
     <tr class="align-middle">
         <td data-label="Diet"><a href="<?= esc_html(diet_edit_address($diet["id"], $filter)) ?>" class="fw-bold text-body text-decoration-none"><?= esc_html($diet["name"]) ?></a></td>
@@ -80,11 +82,12 @@ $filterBoxes = [
 <?= table_end() ?>
 </div>
 
+<!-- Under the list: the count, or a note when nothing matches. -->
 <?php if ($diets === []): ?>
     <p>No diet found.</p>
+<?php else: ?>
+    <p class="text-body-secondary small mt-3"><?= count($diets) === $allCount ? esc_html(count_text($allCount, "diet", "diets")) . ", alphabetical." : esc_html(count($diets)) . " of " . esc_html(count_text($allCount, "diet", "diets")) . ", alphabetical." ?></p>
 <?php endif; ?>
-
-<p class="mt-3"><?= count($diets) === $allCount ? esc_html($allCount) . " diets, alphabetical." : esc_html(count($diets)) . " of " . esc_html($allCount) . " diets, alphabetical." ?></p>
 
 <?php
 show_footer();

@@ -25,26 +25,26 @@ function diet_foods_field($foods, $tickedIds, $error)
     $html .= '<span class="fw-semibold" data-diet-category-line aria-live="polite">' . esc_html(diet_total_text(count($tickedIds), count($foods))) . '</span>';
     $html .= '</div>';
     $html .= '<div class="form-text mb-2">Tick each food this diet excludes. Filter by Category, Food, or Show.</div>';
-    $html .= '<div class="table-scroll diet-foods-scroll' . ($error !== "" ? ' is-invalid' : '') . '">';
-    $html .= '<table class="table align-middle diet-foods" aria-labelledby="foodsLabel">';
-    $html .= diet_foods_header($counts, count($foods), count($tickedIds));
-    $html .= '<tbody>' . diet_food_rows($foods, $tickedIds) . '</tbody>';
-    $html .= '</table></div>';
 
-    // The message under the table, where the tick problem is: it keeps the red look of every field message.
+    // The message for the ticks sits above the table, so it shows on the first screen: it has the look of every field message, & the table gets the red edge.
     if ($error !== "") {
-        $html .= '<div class="text-danger small mt-1" role="alert">&#9888; ' . esc_html($error) . '</div>';
+        $html .= '<div id="foodsError" class="invalid-feedback d-block mb-2" role="alert">&#9888; ' . esc_html($error) . '</div>';
     }
+    $html .= '<div class="table-scroll diet-foods-scroll' . ($error !== "" ? ' is-invalid' : '') . '">';
+    $html .= '<table class="table align-middle diet-foods" aria-labelledby="foodsLabel"' . ($error !== "" ? ' aria-describedby="foodsError"' : '') . '>';
+    $html .= diet_foods_header($counts);
+    $html .= '<tbody>' . diet_food_rows($foods, $tickedIds) . diet_no_food_row() . '</tbody>';
+    $html .= '</table></div>';
     return $html . '</div>';
 }
 
-// On call with the counts by category, the number of foods, & the number ticked, builds the table's header: Returns each column's title above its filter (the Category menu with each category's count, the Food search box, & the Show menu). The filters have no name, so they are never sent.
-function diet_foods_header($counts, $total, $ticked)
+// On call with the counts by category, builds the table's header: Returns each column's title above its filter (the Category menu with a choice for each category, the Food search box, & the Show menu). The filters have no name, so they are never sent.
+function diet_foods_header($counts)
 {
-    $categories = '<option value="" data-label="All">' . esc_html("All: " . $ticked . " of " . $total) . '</option>';   // "All" comes first, then each category A to Z.
+    $categories = '<option value="">Category: All</option>';   // "All" comes first, then each category A to Z, worded as on Foods.
     ksort($counts);
-    foreach ($counts as $category => $count) {
-        $categories .= '<option value="' . esc_html($category) . '" data-label="' . esc_html($category) . '">' . esc_html($category . ": " . $count["ticked"] . " of " . $count["total"]) . '</option>';
+    foreach (array_keys($counts) as $category) {
+        $categories .= '<option value="' . esc_html($category) . '">' . esc_html("Category: " . $category) . '</option>';
     }
 
     $html = '<thead><tr class="align-top">';
@@ -67,9 +67,16 @@ function diet_food_rows($foods, $tickedIds)
         $checked = in_array((int) $food["id"], $tickedIds, true) ? " checked" : "";   // Marks a food the diet excludes.
         $html .= '<tr data-diet-row data-category="' . esc_html($food["category"]) . '" data-name="' . esc_html(mb_strtolower($food["name"])) . '">';
         $html .= '<td class="diet-category-column">' . esc_html($food["category"]) . '</td>';
-        $html .= '<th scope="row" class="fw-semibold">' . esc_html($food["name"]) . '</th>';
-        $html .= '<td class="diet-tick-column"><input type="checkbox" class="form-check-input" name="foods[]" value="' . esc_html($food["id"]) . '"' . $checked . ' aria-label="Excludes ' . esc_html($food["name"]) . '"></td>';
+        $boxId = "foodTick" . $food["id"];   // Links the food's name & the box's label to the box.
+        $html .= '<th scope="row" class="fw-semibold"><label for="' . esc_html($boxId) . '">' . esc_html($food["name"]) . '</label></th>';
+        $html .= '<td class="diet-tick-column"><label class="diet-tick-hit"><input type="checkbox" class="form-check-input" id="' . esc_html($boxId) . '" name="foods[]" value="' . esc_html($food["id"]) . '"' . $checked . ' aria-label="Excludes ' . esc_html($food["name"]) . '"></label></td>';
         $html .= '</tr>';
     }
     return $html;
+}
+
+// On call, builds the row that says no food matches the filters: Returns a row that stays hidden until the filters hide every food.
+function diet_no_food_row()
+{
+    return '<tr data-diet-empty hidden><td colspan="3" class="diet-empty">No food found.</td></tr>';
 }

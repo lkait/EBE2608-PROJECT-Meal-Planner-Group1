@@ -15,6 +15,7 @@ $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
 $filter = read_diet_filter($_GET);                                        // The filter of the list the page came from, so Save & Cancel go back to it.
+$problem = take_diet_delete_problem();                                    // The wrong password that diet_delete.php kept, or null: shown once, in this page's popup.
 $hasId = array_key_exists("id", $_GET);                                   // True for Edit Diet, false for Add Diet.
 $diet = $hasId ? read_diet($connect, read_diet_id($_GET["id"])) : null;   // The diet the id points to, or null for Add Diet, no id, a wrong id, or a deleted diet.
 
@@ -57,7 +58,8 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 ?>
 <link href="../css/diets.css" rel="stylesheet">   <!-- The style of the foods table & the Save line. -->
 
-<div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3">
+<!-- The heading line: the way back on the left, the page's name in the middle, & the total on the right (on its own line on a phone). -->
+<div class="diet-heading page-first-line">
     <a href="<?= esc_html(diets_list_address($filter)) ?>" class="fw-bold text-decoration-none">&larr; Diets</a>
     <h1 class="h3 m-0"><?= esc_html($title) ?></h1>
     <strong data-diet-total><?= esc_html(diet_total_text(count($tickedIds), count($foods))) ?></strong>
@@ -66,10 +68,10 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 <!-- The message of a refused save: shown only when there is one. -->
 <?php show_message($message); ?>
 
-<form method="POST" action="<?= esc_html(diet_edit_address($diet === null ? null : $diet["id"], $filter)) ?>" data-diet-form>
+<form method="POST" action="<?= esc_html(diet_edit_address($diet === null ? null : $diet["id"], $filter)) ?>" class="needs-validation" novalidate data-diet-form>
     <div class="row">
         <div class="col-lg-4">
-            <?= form_field("Diet Name *", "name", "text", $name, 'required maxlength="' . DIET_NAME_MAX_LENGTH . '"', "Up to " . DIET_NAME_MAX_LENGTH . " characters.", $errors["name"] ?? "") ?>
+            <?= form_field("Diet Name *", "name", "text", $name, 'required maxlength="' . DIET_NAME_MAX_LENGTH . '" data-name="diet name" data-empty-message="' . esc_html(diet_name_missing_message()) . '"', "Up to " . DIET_NAME_MAX_LENGTH . " characters.", $errors["name"] ?? "") ?>
         </div>
         <div class="col-lg-8">
             <?= form_field("Description", "description", "textarea", $description, 'maxlength="' . DIET_DESCRIPTION_MAX_LENGTH . '"', "Optional. Up to " . DIET_DESCRIPTION_MAX_LENGTH . " characters.", $errors["description"] ?? "") ?>
@@ -93,9 +95,10 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 </form>
 
 <?php if ($diet !== null): ?>
-    <?= confirm_popup("deleteDiet", "Confirmation: Delete This Diet?", diet_delete_text($diet["name"], (int) $diet["food_count"]), "Delete Diet", "delete", diet_delete_address($diet["id"], $filter), true, "") ?>
+    <?= confirm_popup("deleteDiet", "Confirmation: Delete This Diet?", diet_delete_text($diet["name"], (int) $diet["food_count"]), "Delete Diet", "delete", diet_delete_address($diet["id"], $filter, "edit"), true, diet_password_error($problem, $diet["id"])) ?>
 <?php endif; ?>
 
+<script src="../js/form_checks.js"></script>   <!-- Checks the name in the browser & shows its message. -->
 <script src="../js/diet_edit.js" defer></script>   <!-- Filters the foods table & keeps the counts. -->
 
 <?php

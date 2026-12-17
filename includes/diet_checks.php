@@ -76,6 +76,12 @@ function read_diet_filter($get)
     ];
 }
 
+// On call with the address values, reads the page a delete started on: Returns "edit" for Edit Diet (from=edit), or "list" for any other value, so only a known page is ever gone back to.
+function read_diet_delete_from($get)
+{
+    return ($get["from"] ?? "") === "edit" ? "edit" : "list";
+}
+
 // On call with a filter text, builds the pattern for LIKE: Returns the text with % & _ made plain characters, * turned into any letters, ? into one letter, & a % at both ends.
 function diet_like_pattern($text)
 {
@@ -114,11 +120,18 @@ function diet_edit_address($id, $filter)
     return "diet_edit.php" . ($parts === [] ? "" : "?" . implode("&", $parts));
 }
 
-// On call with a diet id & a filter, builds the address a Delete popup sends to: Returns "diet_delete.php" with the id, so the delete goes back to the same filtered list.
-function diet_delete_address($id, $filter)
+// On call with a diet id, a filter, & the page the popup sits on ("edit" for Edit Diet, any other value for the list), builds the address a Delete popup sends to: Returns "diet_delete.php" with the id & the filter, & with from=edit for Edit Diet, so a wrong password goes back to the page that holds the popup.
+function diet_delete_address($id, $filter, $from = "list")
 {
     $query = diet_filter_query($filter);   // The parts of the address that are not empty.
-    return "diet_delete.php?id=" . $id . ($query === "" ? "" : "&" . $query);
+    $parts = ["id=" . $id];                // The id comes first.
+    if ($query !== "") {
+        $parts[] = $query;
+    }
+    if ($from === "edit") {
+        $parts[] = "from=edit";
+    }
+    return "diet_delete.php?" . implode("&", $parts);
 }
 
 /* ========== The checks ========== */
@@ -148,7 +161,7 @@ function check_diet_values($connect, $name, $description, $foodIds, $ownId)
 function check_diet_name($name)
 {
     if ($name === "") {
-        return "Please enter a diet name.";
+        return diet_name_missing_message();
     }
     if (mb_strlen($name) > DIET_NAME_MAX_LENGTH) {
         return "A diet name can have up to " . DIET_NAME_MAX_LENGTH . " characters.";
@@ -243,6 +256,12 @@ function diet_password_error($problem, $dietId)
 function diet_taken_message()
 {
     return "This diet already exists.";
+}
+
+// Returns the message for an empty diet name, which the server & the browser's checks both show.
+function diet_name_missing_message()
+{
+    return "Please enter a diet name.";
 }
 
 // Returns the message for an id that no diet has: a diet deleted since the page was opened, or an id typed by hand.
