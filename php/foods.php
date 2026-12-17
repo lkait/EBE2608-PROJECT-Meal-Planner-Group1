@@ -19,11 +19,12 @@ require_once "../includes/admin_names.php";      // Builds the lists of names fo
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";    // Reads the typed text of a filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
-$search = read_food_search($_GET["search"] ?? "");   // The search text, or an empty text for every food.
+$search = read_filter_text($_GET["search"] ?? "", FOOD_NAME_MAX_LENGTH);   // The search text, or an empty text for every food.
 $diets = read_diets($connect);                       // The diets of the row's diet menu & of the filter, by name.
 $filter = read_food_filter($_GET, $diets);           // The Excluded By filter, or the filter of no diet set.
 

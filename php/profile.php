@@ -21,6 +21,7 @@ require_once "../includes/food_read.php";         // Reads every diet for the Di
 require_once "../includes/popup.php";             // Builds the refused popup.
 require_once "../includes/recipe_filters.php";    // Reads the Time & Foods filters sent.
 require_once "../includes/flash_messages.php";    // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";       // Reads the typed text of a filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role (Admins pass too).

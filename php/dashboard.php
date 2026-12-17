@@ -19,6 +19,7 @@ require_once "../includes/account_checks.php";   // Reads & checks the values of
 require_once "../includes/popup.php";           // Builds the phone's full-screen Filters & the refused popup.
 require_once "../includes/password_checks.php";   // Checks the admin's own password typed in a popup.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";     // Loads FILTER_MAX_LENGTH, the most characters of a typed filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.

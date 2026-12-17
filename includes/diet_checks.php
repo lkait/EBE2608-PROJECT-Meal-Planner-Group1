@@ -1,8 +1,9 @@
 <?php
 /* ========== Diet checks: the name, description, foods, id, & filters sent, the delete's password, the addresses, & the messages ========== */
 
-require_once __DIR__ . "/diet_read.php";   // Reads the diet a name points to, & the foods that exist.
-require_once __DIR__ . "/food_read.php";   // Loads escape_like(), which makes the filter's % & _ plain characters.
+require_once __DIR__ . "/diet_read.php";     // Reads the diet a name points to, & the foods that exist.
+require_once __DIR__ . "/food_read.php";     // Loads escape_like(), which makes the filter's % & _ plain characters.
+require_once __DIR__ . "/form_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
 
 // The server checks every value again, because a browser check can be switched off.
 
@@ -60,19 +61,13 @@ function read_diet_food_ids_sent($sent)
     return array_values(array_unique($ids));
 }
 
-// On call with the value sent as a filter text, reads it: Returns the text without spaces at both ends & cut to the longest filter, or an empty text for no text.
-function read_diet_filter_text($sent)
-{
-    return is_string($sent) ? mb_substr(trim($sent), 0, DIET_FILTER_MAX_LENGTH) : "";   // A list sent as the filter gives an empty text.
-}
-
 // On call with the address values, reads the list's filter: Returns the name part & the description part. The phone's one search box (search) counts as the name part.
 function read_diet_filter($get)
 {
-    $name = read_diet_filter_text($get["diet"] ?? "");   // The wide screen's Diet box.
+    $name = read_filter_text($get["diet"] ?? "", DIET_FILTER_MAX_LENGTH);   // The wide screen's Diet box.
     return [
-        "name" => $name !== "" ? $name : read_diet_filter_text($get["search"] ?? ""),
-        "description" => read_diet_filter_text($get["description"] ?? ""),
+        "name" => $name !== "" ? $name : read_filter_text($get["search"] ?? "", DIET_FILTER_MAX_LENGTH),
+        "description" => read_filter_text($get["description"] ?? "", DIET_FILTER_MAX_LENGTH),
     ];
 }
 

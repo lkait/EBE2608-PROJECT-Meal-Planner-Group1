@@ -69,12 +69,6 @@ function read_food_add($sent)
     return $sent === "1";   // "abc", "0", an empty text, & a list (add[]=1) all give false.
 }
 
-// On call with the value sent as the search text, reads it: Returns the text without spaces at both ends & cut to the longest name, or an empty text for no text.
-function read_food_search($sent)
-{
-    return is_string($sent) ? mb_substr(trim($sent), 0, FOOD_NAME_MAX_LENGTH) : "";   // A list sent as the search gives an empty text.
-}
-
 /* ========== The page's address ========== */
 
 // On call with a search text & the filter (none for no filter), builds the address of the Foods list: Returns "foods.php" with the search & the filter, left out when empty.

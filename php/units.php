@@ -16,11 +16,12 @@ require_once "../includes/admin_names.php";      // Builds the lists of names fo
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";     // Reads the typed text of a filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
-$search = read_unit_search($_GET["search"] ?? "");   // The Unit filter's text, or an empty text for every unit.
+$search = read_filter_text($_GET["search"] ?? "", UNIT_NAME_MAX_LENGTH);   // The Unit filter's text, or an empty text for every unit.
 
 // A change comes only as a form (POST): does the action, keeps its message for the next page load, & goes back to the list (a reload then sends nothing again).
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

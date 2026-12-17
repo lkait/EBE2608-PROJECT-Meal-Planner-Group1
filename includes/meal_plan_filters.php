@@ -2,7 +2,7 @@
 require_once __DIR__ . "/escape.php";        // Loads esc_html(), which makes every typed filter value safe to print.
 require_once __DIR__ . "/date_filter.php";   // Loads the Date filter: reading it from the address & its first & last day.
 require_once __DIR__ . "/meal_checks.php";   // Loads read_servings(), which checks the Servings filter.
-require_once __DIR__ . "/user_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
+require_once __DIR__ . "/form_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
 
 /* ========== Reading the filters from the address ========== */
 

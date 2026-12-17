@@ -24,12 +24,6 @@ function read_unit_id($sent)
     return is_string($sent) && ctype_digit($sent) ? $sent : null;   // "abc", "-1", an empty id, & a list all give null.
 }
 
-// On call with the value sent as the search, reads it: Returns the text without spaces at both ends, cut to the name's most characters, or an empty text for every unit.
-function read_unit_search($sent)
-{
-    return is_string($sent) ? mb_substr(trim($sent), 0, UNIT_NAME_MAX_LENGTH) : "";   // A list sent as the search gives an empty text.
-}
-
 // On call with the value sent as "add", reads it: Returns true only for the text "1" (the Add Unit box's address), so any other value or a list reads as no add row.
 function read_unit_add($sent)
 {

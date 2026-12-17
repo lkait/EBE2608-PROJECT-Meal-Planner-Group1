@@ -9,11 +9,12 @@ require_once "../includes/food_save.php";      // Deletes the food.
 require_once "../includes/food_filter.php";    // Reads the Excluded By filter of the list the popup came from.
 require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";    // Reads the typed text of a filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
-$search = read_food_search($_GET["search"] ?? "");   // The search text of the list the popup came from, so the delete goes back to it.
+$search = read_filter_text($_GET["search"] ?? "", FOOD_NAME_MAX_LENGTH);   // The search text of the list the popup came from, so the delete goes back to it.
 $filter = read_food_filter($_GET, read_diets($connect));   // The Excluded By filter of the list the popup came from.
 
 // Anything but the popup's form with Delete Food (a GET, or a POST without Delete Food) deletes nothing & goes back to Foods.

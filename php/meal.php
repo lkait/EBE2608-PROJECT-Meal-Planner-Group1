@@ -16,7 +16,7 @@ require_once "../includes/week_view.php";       // Prints the week line & one we
 require_once "../includes/servings_stepper.php";   // Builds Adjust Servings, the - & + buttons around the servings field.
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/food_read.php";       // Reads every diet for the Diets filter.
-require_once "../includes/user_checks.php";     // Reads the typed text of a filter.
+require_once "../includes/form_checks.php";     // Reads the typed text of a filter.
 require_once "../includes/recipe_filters.php";   // Reads the Time & Foods filters sent.
 require_once "../includes/recipe_checks.php";    // Loads SERVINGS_MIN & SERVINGS_MAX, the servings limits of the messages.
 require_once "../includes/dates.php";           // Finds a week's Monday & counts days.
@@ -86,7 +86,7 @@ if ($isPost) {
     $action = is_string($_POST["do"] ?? null) ? $_POST["do"] : "";
     $dateValue = is_string($_POST["date"] ?? null) ? $_POST["date"] : "";
     $timeValue = is_string($_POST["meal_time"] ?? null) ? $_POST["meal_time"] : "";
-    $searchWord = read_search_word($_POST["phone_search"] ?? "");   // The phone's own search box, which has its own list.
+    $searchWord = read_filter_text($_POST["phone_search"] ?? "", null);   // The phone's own search box, which has its own list, kept whole.
     $pickedIds = read_recipe_ids($_POST["picked"] ?? []);   // The recipes in the meal so far, kept in hidden fields.
 } elseif ($isEdit) {
     $dateValue = $meal["meal_date"];       // The saved values fill the form the first time.

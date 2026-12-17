@@ -10,7 +10,7 @@ require_once "../includes/recipe_list_view.php";   // Builds the filters of the 
 require_once "../includes/recipe_search.php";      // Checks the address values & reads the recipes that fit them.
 require_once "../includes/admin_recipe_rows.php";  // Reads the planned-meal counts & builds the delete popups.
 require_once "../includes/food_read.php";          // Reads every diet for the Diets filter.
-require_once "../includes/user_checks.php";        // Reads the typed text of a filter.
+require_once "../includes/form_checks.php";        // Reads the typed text of a filter.
 require_once "../includes/recipe_filters.php";     // Reads the Time & Foods filters sent.
 require_once "../includes/recipe_checks.php";      // Reads the recipe id sent, & the delete's kept problem.
 require_once "../includes/flash_messages.php";     // Keeps & takes the messages shown once on the next page load.

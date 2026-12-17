@@ -63,9 +63,3 @@ function read_recipe_ids($sent)
     }
     return array_values(array_unique($ids));
 }
-
-// On call with the value sent as the search word, returns it without spaces around it, or an empty text when none was sent.
-function read_search_word($sent)
-{
-    return is_string($sent) ? trim($sent) : "";
-}

@@ -1,10 +1,8 @@
 <?php
 /* ========== User checks: the filters, the ids in the address, & the rules of an admin's changes & of a delete ========== */
 
-require_once __DIR__ . "/account_checks.php";   // Loads read_text() & the Sign Up checks, which the Add User form uses.
-require_once __DIR__ . "/user_read.php";        // Loads count_active_admins().
-
-const FILTER_MAX_LENGTH = 100;   // The most characters of a typed filter.
+require_once __DIR__ . "/form_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
+require_once __DIR__ . "/user_read.php";     // Loads count_active_admins().
 
 /* ========== The filters ========== */
 
@@ -12,10 +10,10 @@ const FILTER_MAX_LENGTH = 100;   // The most characters of a typed filter.
 function read_user_filters($get)
 {
     $filters = [];
-    $filters["first_name"] = mb_substr(read_text($get["first_name"] ?? ""), 0, FILTER_MAX_LENGTH);   // Part of a first name, or empty.
-    $filters["last_name"] = mb_substr(read_text($get["last_name"] ?? ""), 0, FILTER_MAX_LENGTH);     // Part of a last name, or empty.
-    $filters["email"] = mb_substr(read_text($get["email"] ?? ""), 0, FILTER_MAX_LENGTH);             // Part of an email, or empty.
-    $filters["name"] = mb_substr(read_text($get["name"] ?? ""), 0, FILTER_MAX_LENGTH);               // Part of "First Last", the phone's one search box.
+    $filters["first_name"] = read_filter_text($get["first_name"] ?? "");   // Part of a first name, or empty.
+    $filters["last_name"] = read_filter_text($get["last_name"] ?? "");     // Part of a last name, or empty.
+    $filters["email"] = read_filter_text($get["email"] ?? "");             // Part of an email, or empty.
+    $filters["name"] = read_filter_text($get["name"] ?? "");               // Part of "First Last", the phone's one search box.
 
     $role = $get["role"] ?? "";
     $filters["role"] = in_array($role, ["user", "admin"], true) ? $role : "";             // Only the 2 real roles count.
@@ -24,12 +22,6 @@ function read_user_filters($get)
     $filters["status"] = in_array($status, ["active", "blocked"], true) ? $status : "";   // Only the 2 real statuses count.
 
     return $filters;
-}
-
-// On call with a value sent in the address, checks it: returns the text without spaces around it, cut to 100 characters, or an empty text when none or no text was sent.
-function read_filter_text($sent)
-{
-    return is_string($sent) ? mb_substr(trim($sent), 0, 100) : "";   // A list or other value counts as no text.
 }
 
 // On call with a typed filter text, builds the pattern for LIKE: Returns the text with "%" & "_" made plain letters, "*" turned into any letters, "?" into one letter, & a "%" at both ends.
