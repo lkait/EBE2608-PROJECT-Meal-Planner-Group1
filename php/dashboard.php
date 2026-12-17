@@ -163,7 +163,7 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
 ?>
 
 <!-- The wide view: one form (GET) around the whole table, sent when Apply is pressed or Enter is pressed in a filter. -->
-<form method="GET" action="dashboard.php" id="user_filters" class="d-none d-md-block">
+<form method="GET" action="dashboard.php" id="user_filters" class="d-none d-lg-block">
     <!-- The message place: the hint for the filters, or the message after a change. -->
     <?php if ($message === null): ?>
         <p class="text-body-secondary small mb-2">Type in a column's box or choose a value, then press Apply. * matches any letters, ? matches one letter.</p>
@@ -192,7 +192,7 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
                 </th>
                 <th scope="col">
                     <label class="form-label small fw-bold mb-1" for="d_role">Role</label>
-                    <select class="form-select" id="d_role" name="role">
+                    <select class="form-select filter-menu" id="d_role" name="role">
                         <?php foreach ($roleChoices as $value => $label): ?>
                             <option value="<?= esc_html($value) ?>"<?= $filters["role"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
                         <?php endforeach; ?>
@@ -200,7 +200,7 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
                 </th>
                 <th scope="col">
                     <label class="form-label small fw-bold mb-1" for="d_status">Status</label>
-                    <select class="form-select" id="d_status" name="status">
+                    <select class="form-select filter-menu" id="d_status" name="status">
                         <?php foreach ($statusChoices as $value => $label): ?>
                             <option value="<?= esc_html($value) ?>"<?= $filters["status"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
                         <?php endforeach; ?>
@@ -246,45 +246,41 @@ echo admin_boxes($counts, "users", "addUser");   // The summary boxes with Users
 </form>
 
 <!-- The phone view: the message, then one search box for the names & a Filters button that opens the other filters. -->
-<form method="GET" action="dashboard.php" id="user_filters_phone" class="d-md-none mb-3">
+<form method="GET" action="dashboard.php" id="user_filters_phone" class="d-lg-none mb-3">
     <?php show_message($message); ?>
     <div class="d-flex gap-2 mb-1">
         <input type="search" class="form-control" id="p_name" name="name" value="<?= esc_html($filters["name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Search Names" aria-label="Search Names">
-        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#phoneFilters" aria-expanded="false" aria-controls="phoneFilters">Filters</button>
+        <?= phone_filters_button("phoneFilters") ?>
     </div>
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
 
-    <!-- The other filters stay folded until Filters is pressed, with Apply & Clear under them. -->
-    <div class="collapse" id="phoneFilters">
-        <div class="mb-2">
-            <label class="form-label" for="p_email">Email</label>
-            <input type="text" class="form-control" id="p_email" name="email" value="<?= esc_html($filters["email"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>">
-        </div>
-        <div class="mb-2">
-            <label class="form-label" for="p_role">Role</label>
-            <select class="form-select" id="p_role" name="role">
-                <?php foreach ($roleChoices as $value => $label): ?>
-                    <option value="<?= esc_html($value) ?>"<?= $filters["role"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div class="mb-3">
-            <label class="form-label" for="p_status">Status</label>
-            <select class="form-select" id="p_status" name="status">
-                <?php foreach ($statusChoices as $value => $label): ?>
-                    <option value="<?= esc_html($value) ?>"<?= $filters["status"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div class="d-flex gap-2">   <!-- Apply & Clear of the phone's filters. -->
-            <?= $phoneButtons["apply"] ?>
-            <?= $phoneButtons["clear"] ?>
-        </div>
+    <!-- The other filters open on their own full screen, with Apply & Clear at the bottom. -->
+    <?= phone_filters_start("phoneFilters", "Admin Panel") ?>
+    <div class="mb-2">
+        <label class="form-label" for="p_email">Email</label>
+        <input type="text" class="form-control" id="p_email" name="email" value="<?= esc_html($filters["email"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>">
     </div>
+    <div class="mb-2">
+        <label class="form-label" for="p_role">Role</label>
+        <select class="form-select" id="p_role" name="role">
+            <?php foreach ($roleChoices as $value => $label): ?>
+                <option value="<?= esc_html($value) ?>"<?= $filters["role"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="p_status">Status</label>
+        <select class="form-select" id="p_status" name="status">
+            <?php foreach ($statusChoices as $value => $label): ?>
+                <option value="<?= esc_html($value) ?>"<?= $filters["status"] === (string) $value ? " selected" : "" ?>><?= esc_html($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?= phone_filters_end($phoneButtons) ?>
 </form>
 
 <!-- The phone view: one card per user, with the name opening the Profile, the bin at the top right, the Role menu, & the Blocked box. -->
-<div class="d-md-none">
+<div class="d-lg-none">
     <?php foreach ($users as $user): ?>
         <?php $isOwn = (int) $user["id"] === $ownId; ?>   <!-- True for the logged-in admin's own card. -->
         <div class="border rounded p-3 mb-3">
