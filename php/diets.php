@@ -14,6 +14,7 @@ require_once "../includes/admin_names.php";      // Builds the lists of names fo
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/form_checks.php";    // Loads FILTER_MAX_LENGTH, the most characters of a typed filter.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -51,13 +52,13 @@ echo admin_boxes($counts, "diets", "", "diet_edit.php");   // The summary boxes 
 <!-- The phone view's filters: one search box for the names & a Filters button that opens the Description box, with Apply & Clear under it. -->
 <form method="GET" action="diets.php" id="dietPhoneFilters" class="d-lg-none mb-3">
     <div class="row g-2 mb-1">
-        <div class="col"><input type="search" class="form-control" name="diet" value="<?= esc_html($filter["name"]) ?>" maxlength="<?= DIET_FILTER_MAX_LENGTH ?>" placeholder="Search Diets" aria-label="Search Diets"></div>
+        <div class="col"><input type="search" class="form-control" name="diet" value="<?= esc_html($filter["name"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Search Diets" aria-label="Search Diets"></div>
         <div class="col-auto"><?= phone_filters_button("phoneFilters") ?></div>
     </div>
     <p class="text-body-secondary small">* matches any letters, ? one letter.</p>
     <?= phone_filters_start("phoneFilters", "Diets") ?>
     <span class="form-label d-block">Description</span>
-    <div class="mb-3"><input type="search" class="form-control" name="description" value="<?= esc_html($filter["description"]) ?>" maxlength="<?= DIET_FILTER_MAX_LENGTH ?>" placeholder="Description" aria-label="Filter by Description"></div>
+    <div class="mb-3"><input type="search" class="form-control" name="description" value="<?= esc_html($filter["description"]) ?>" maxlength="<?= FILTER_MAX_LENGTH ?>" placeholder="Description" aria-label="Filter by Description"></div>
     <?= phone_filters_end(table_filter_buttons("dietPhoneFilters", "diets.php")) ?>
 </form>
 

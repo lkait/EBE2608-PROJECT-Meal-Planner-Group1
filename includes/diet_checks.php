@@ -8,7 +8,6 @@ require_once __DIR__ . "/form_checks.php";   // Loads read_filter_text(), which 
 
 const DIET_NAME_MAX_LENGTH = 50;           // The most characters in a diet's name, as the database column allows.
 const DIET_DESCRIPTION_MAX_LENGTH = 500;   // The most characters in a diet's description, as the database column allows.
-const DIET_FILTER_MAX_LENGTH = 100;        // The most characters of a typed filter.
 
 /* ========== The values sent ========== */
 
@@ -63,10 +62,10 @@ function read_diet_food_ids_sent($sent)
 // On call with the address values, reads the list's filter: Returns the name part & the description part. The phone's one search box (search) counts as the name part.
 function read_diet_filter($get)
 {
-    $name = read_filter_text($get["diet"] ?? "", DIET_FILTER_MAX_LENGTH);   // The wide screen's Diet box.
+    $name = read_filter_text($get["diet"] ?? "");   // The wide screen's Diet box.
     return [
-        "name" => $name !== "" ? $name : read_filter_text($get["search"] ?? "", DIET_FILTER_MAX_LENGTH),
-        "description" => read_filter_text($get["description"] ?? "", DIET_FILTER_MAX_LENGTH),
+        "name" => $name !== "" ? $name : read_filter_text($get["search"] ?? ""),
+        "description" => read_filter_text($get["description"] ?? ""),
     ];
 }
 
