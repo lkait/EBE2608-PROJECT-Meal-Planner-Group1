@@ -169,22 +169,7 @@ function check_food_deletable($connect, $food)
 
 /* ========== A problem with a delete, kept for the page it goes back to ========== */
 
-// On call with the kind of problem ("refused" or "password"), the food's id, & the text, keeps them in the session: Foods shows them once, after the delete goes back to it.
-function keep_food_delete_problem($kind, $foodId, $text)
-{
-    $_SESSION["food_delete_problem"] = ["kind" => $kind, "id" => $foodId, "text" => $text];
-}
-
-// On call, takes the problem kept by keep_food_delete_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_food_delete_problem()
-{
-    $problem = $_SESSION["food_delete_problem"] ?? null;   // The kept problem, or null when there is none.
-    unset($_SESSION["food_delete_problem"]);               // Removes the problem, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
-
-// On call with the problem taken by take_food_delete_problem() (or null) & a food's id, picks the password message for that food's popup: Returns it for a wrong password sent from this food's popup, or an empty text for any other food.
+// On call with the delete problem taken by take_flash() (or null) & a food's id, picks the password message for that food's popup: Returns it for a wrong password sent from this food's popup, or an empty text for any other food.
 function food_password_error($problem, $foodId)
 {
     if ($problem === null || $problem["kind"] !== "password" || (string) $problem["id"] !== (string) $foodId) {
@@ -194,21 +179,6 @@ function food_password_error($problem, $foodId)
 }
 
 /* ========== A refused add or save, kept for the row it goes back to ========== */
-
-// On call with the food's id ("add" for the empty Add row), the values sent (name, category, & diet ids), & the message, keeps them in the session: Foods opens the row again with them, once.
-function keep_food_row_problem($foodId, $name, $category, $dietIds, $text)
-{
-    $_SESSION["food_row_problem"] = ["id" => $foodId, "name" => $name, "category" => $category, "diets" => $dietIds ?? [], "text" => $text];
-}
-
-// On call, takes the refused save kept by keep_food_row_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_food_row_problem()
-{
-    $problem = $_SESSION["food_row_problem"] ?? null;   // The kept save, or null when there is none.
-    unset($_SESSION["food_row_problem"]);               // Removes the save, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
 
 /* ========== The messages ========== */
 

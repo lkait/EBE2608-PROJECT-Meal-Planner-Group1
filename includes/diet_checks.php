@@ -212,22 +212,7 @@ function check_diet_foods($connect, $foodIds)
 
 /* ========== A problem with a delete, kept for the page it goes back to ========== */
 
-// On call with the kind of problem ("refused" or "password"), the diet's id, & the text, keeps them in the session: Diets shows them once, after the delete goes back to it.
-function keep_diet_delete_problem($kind, $dietId, $text)
-{
-    $_SESSION["diet_delete_problem"] = ["kind" => $kind, "id" => $dietId, "text" => $text];
-}
-
-// On call, takes the problem kept by keep_diet_delete_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_diet_delete_problem()
-{
-    $problem = $_SESSION["diet_delete_problem"] ?? null;   // The kept problem, or null when there is none.
-    unset($_SESSION["diet_delete_problem"]);               // Removes the problem, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
-
-// On call with the problem taken by take_diet_delete_problem() (or null) & a diet's id, picks the password message for that diet's popup: Returns it for a wrong password sent from this diet's popup, or an empty text for any other diet.
+// On call with the delete problem taken by take_flash() (or null) & a diet's id, picks the password message for that diet's popup: Returns it for a wrong password sent from this diet's popup, or an empty text for any other diet.
 function diet_password_error($problem, $dietId)
 {
     if ($problem === null || $problem["kind"] !== "password" || (string) $problem["id"] !== (string) $dietId) {

@@ -20,6 +20,7 @@ require_once "../includes/account_checks.php";    // Reads & checks the new name
 require_once "../includes/food_read.php";         // Reads every diet for the Diets filter.
 require_once "../includes/popup.php";             // Builds the refused popup.
 require_once "../includes/recipe_filters.php";    // Reads the Time & Foods filters sent.
+require_once "../includes/flash_messages.php";    // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");   // Sends a Visitor to Log In: returns the logged-in account's id, name, & role (Admins pass too).
@@ -30,7 +31,7 @@ $profile = $profileId > 0 ? read_profile($connect, $profileId) : null;          
 
 // An Admin who asks for an account that does not exist goes back to the Users list with a message.
 if ($profile === null) {
-    $_SESSION["message"] = ["type" => "error", "text" => "This user does not exist."];   // The message the Users list shows once.
+    keep_message("error", "This user does not exist.");                                   // The message the Users list shows once.
     header("Location: dashboard.php");                                                    // Sends the browser to the Users list.
     exit;                                                                                 // Stops the page, so nothing below runs.
 }
@@ -65,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
         $isGone = $saveResult === "gone";   // True when the account was deleted since the page loaded: nothing is saved or said as saved.
 
         if ($saveResult === "saved") {
-            $_SESSION["message"] = ["type" => "success", "text" => $isAdminView ? "✓ The details are saved." : "✓ Your details are saved."];   // The message the page shows once, without "Your" on another person's page.
+            keep_message("success", $isAdminView ? "✓ The details are saved." : "✓ Your details are saved.");   // The message the page shows once, without "Your" on another person's page.
             header("Location: " . $formAction);                                                      // Shows the saved details, & a reload sends nothing again.
             exit;                                                                                    // Stops the page, so nothing below runs.
         }
@@ -93,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["change_password"]) &&
 
         if (!$isGone) {
             session_regenerate_id(true);   // Gives the logged-in user a new session id once the password changes.
-            $_SESSION["message"] = ["type" => "success", "text" => "✓ Your password is changed."];   // The message the page shows once.
+            keep_message("success", "✓ Your password is changed.");                                   // The message the page shows once.
             header("Location: profile.php");                                                          // A reload sends nothing again.
             exit;                                                                                     // Stops the page, so nothing below runs.
         }
@@ -107,7 +108,7 @@ if ($isGone) {
         session_destroy();     // Deletes the session, so the login ends for good.
         session_start();       // Opens an emptied session to carry the message.
     }
-    $_SESSION["message"] = ["type" => "error", "text" => "This user does not exist."];   // The message shown once on the page that follows.
+    keep_message("error", "This user does not exist.");                                  // The message shown once on the page that follows.
     header("Location: " . ($isAdminView ? "dashboard.php" : "login.php"));               // Sends an Admin to the Users list & the own account to Log In.
     exit;                                                                                // Stops the page, so nothing below runs.
 }
@@ -133,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["confirm"]) && !$isAdm
             session_unset();                                                                       // Empties the session, so nobody stays logged in.
             session_destroy();                                                                     // Deletes the session, so the login ends for good.
             session_start();                                                                       // Opens an emptied session to carry the message.
-            $_SESSION["message"] = ["type" => "success", "text" => "✓ Your account is deleted."];  // The message Log In shows once.
+            keep_message("success", "✓ Your account is deleted.");                                 // The message Log In shows once.
             header("Location: login.php");                                                         // Sends the browser to Log In.
             exit;                                                                                  // Stops the page, so nothing below runs.
         }

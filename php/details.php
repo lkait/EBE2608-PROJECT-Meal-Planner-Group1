@@ -23,6 +23,7 @@ require_once "../includes/escape.php";          // Loads esc_html(), which makes
 require_once "../includes/date_filter.php";     // Reads & builds the Date filter of the dates table.
 require_once "../includes/meal_change.php";     // Reads a meal's recipes & the row id sent.
 require_once "../includes/dates.php";           // Finds a week's Monday, counts days, & writes a date as "14 Dec 2026".
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 
@@ -58,11 +59,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "remov
     $mealId = read_record_id($_POST["meal_id"] ?? null);                       // The meal's id from the form, or null when it is not a whole number.
     $result = $mealId === null ? "failed" : remove_recipe_from_meal($connect, (int) $account["id"], $mealId, (int) $recipe["id"]);
     if ($result === "removed") {
-        $_SESSION["message"] = ["type" => "success", "text" => "The recipe was removed from the meal."];
+        keep_message("success", "The recipe was removed from the meal.");
     } elseif ($result === "last") {
-        $_SESSION["message"] = ["type" => "danger", "text" => "This is the last recipe of the meal. Please open the meal to delete it."];
+        keep_message("danger", "This is the last recipe of the meal. Please open the meal to delete it.");
     } else {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was removed. Please try again."];
+        keep_message("danger", "Nothing was removed. Please try again.");
     }
     header("Location: " . recipe_dates_address($recipe["id"], $dayFilter, $mealTimeFilter, $dateFilter, 0, $servesFilter));
     exit;
@@ -73,11 +74,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "set_s
     $mealId = read_record_id($_POST["meal_id"] ?? null);                                                 // The meal's id from the form, or null when it is not a whole number.
     $newServings = $mealId === null ? null : read_servings($_POST["row_servings_" . $mealId] ?? "");   // The row's servings, 1 to 255, or null.
     if ($newServings === null) {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . "."];
+        keep_message("danger", "Nothing was saved. Please enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . ".");
     } elseif (set_meal_servings($connect, (int) $account["id"], $mealId, (int) $recipe["id"], $newServings)) {
-        $_SESSION["message"] = ["type" => "success", "text" => "The servings of the meal were saved."];
+        keep_message("success", "The servings of the meal were saved.");
     } else {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please try again."];
+        keep_message("danger", "Nothing was saved. Please try again.");
     }
     header("Location: " . recipe_dates_address($recipe["id"], $dayFilter, $mealTimeFilter, $dateFilter, (int) $mealId, $servesFilter));   // The table opens on the meal that was saved.
     exit;
@@ -96,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "add_t
     $addBack = "details.php?id=" . urlencode((string) $recipe["id"]) . "#add-to-planner";   // Where the page comes back to after a message.
 
     if ($addDate === null || $addTime === null || $addServings === null) {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please choose a date and a meal time, and enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . "."];
+        keep_message("danger", "Nothing was saved. Please choose a date and a meal time, and enter servings from " . SERVINGS_MIN . " to " . SERVINGS_MAX . ".");
         header("Location: " . $addBack);
         exit;
     }
@@ -118,10 +119,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "add_t
         $picked = [(int) $recipe["id"] => $addServings];   // The recipe with its adjusted servings.
         $isSaved = $addMealId === null ? save_meal($connect, (int) $account["id"], $addDate, $addTime, $picked) : join_meal($connect, (int) $account["id"], $addMealId, $picked);
         if ($isSaved) {
-            $_SESSION["message"] = ["type" => "success", "text" => $recipe["title"] . " is added to " . date("D d M Y", strtotime($addDate)) . ", " . $addTime . ". Serves " . $addServings . "."];
+            keep_message("success", $recipe["title"] . " is added to " . date("D d M Y", strtotime($addDate)) . ", " . $addTime . ". Serves " . $addServings . ".");
             $addBack = "details.php?id=" . urlencode((string) $recipe["id"]) . "&week=" . urlencode(find_monday($addDate)) . "#add-to-planner";
         } else {
-            $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was saved. Please try again."];
+            keep_message("danger", "Nothing was saved. Please try again.");
         }
         header("Location: " . $addBack);
         exit;

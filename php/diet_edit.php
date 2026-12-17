@@ -11,18 +11,19 @@ require_once "../includes/diet_checks.php";    // Reads the values sent, & build
 require_once "../includes/diet_save.php";      // Adds & saves a diet with its foods.
 require_once "../includes/diet_form.php";      // Builds the foods table of the form.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
 
 $filter = read_diet_filter($_GET);                                        // The filter of the list the page came from, so Save & Cancel go back to it.
-$problem = take_diet_delete_problem();                                    // The wrong password that diet_delete.php kept, or null: shown once, in this page's popup.
+$problem = take_flash("diet_delete_problem");                                    // The wrong password that diet_delete.php kept, or null: shown once, in this page's popup.
 $hasId = array_key_exists("id", $_GET);                                   // True for Edit Diet, false for Add Diet.
 $diet = $hasId ? read_diet($connect, read_diet_id($_GET["id"])) : null;   // The diet the id points to, or null for Add Diet, no id, a wrong id, or a deleted diet.
 
 // A diet that is not there (a wrong address, or deleted since the list was opened): the message is kept, & the admin goes back to the list.
 if ($hasId && $diet === null) {
-    $_SESSION["message"] = ["type" => "error", "text" => diet_missing_message()];
+    keep_message("error", diet_missing_message());
     header("Location: " . diets_list_address($filter));
     exit;
 }
@@ -40,12 +41,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $answer = $diet === null ? add_diet($connect, $name, $sentDescription, $sentFoods) : save_diet($connect, $diet, $name, $sentDescription, $sentFoods);
 
     if ($answer["type"] === "success") {
-        $_SESSION["message"] = ["type" => "success", "text" => $answer["text"]];
+        keep_message("success", $answer["text"]);
         header("Location: " . diets_list_address($filter));
         exit;
     }
 
-    $_SESSION["message"] = ["type" => "error", "text" => $answer["text"]];   // Shown under the title on this page load.
+    keep_message("error", $answer["text"]);   // Shown under the title on this page load.
     $errors = $answer["errors"];
     $description = $sentDescription ?? "";
     $tickedIds = $sentFoods ?? [];

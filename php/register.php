@@ -7,6 +7,7 @@ require_once "../includes/layout.php";            // The header & footer of ever
 require_once "../includes/form_field.php";        // Builds one form row: label, field, server message, & hint.
 require_once "../includes/account_checks.php";    // Reads & checks the values sent.
 require_once "../includes/account_save.php";      // Saves the account & logs it in.
+require_once "../includes/flash_messages.php";    // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 check_access($connect, "../", "visitor");   // Sends a logged-in person to their first page, & lets a Visitor stay.

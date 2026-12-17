@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/flash_messages.php";   // Loads keep_message(), which keeps the message Log In shows once.
+
 // On page load, verifies logged-in, status, & role against the database: Sends Visitors to Log In with a message, Blocked accounts to Log In with a message, Users on Admin pages to Recipes, & logged-in people on Log In or Sign Up to their first page.
 // Note for the type checker: a Visitors-only page gets nothing back, & every other page gets the account's details.
 /** @return ($access is "visitor" ? null : array<string, mixed>) */
@@ -41,7 +43,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
             session_unset();                                                                     // Empties the session, so nobody stays logged in.
             session_destroy();                                                                   // Deletes the session, so the login ends for good.
             session_start();                                                                     // Opens an emptied session to carry the message.
-            $_SESSION["message"] = ["type" => "error", "text" => "⚠ This account is blocked."];  // The message Log In shows once.
+            keep_message("error", "⚠ This account is blocked.");                                 // The message Log In shows once.
             header("Location: " . $root . "php/login.php");                                      // Sends the browser to Log In.
             exit;                                                                                // Stops the page, so nothing below runs.
         }
@@ -61,7 +63,7 @@ function check_access(mysqli $connect, string $root, string $access): ?array
     if (!$isLoggedIn && $access !== "visitor") {
 
         // The message Log In shows once.
-        $_SESSION["message"] = ["type" => "error", "text" => "⚠ Please log in to see this page."];
+        keep_message("error", "⚠ Please log in to see this page.");
         header("Location: " . $root . "php/login.php");   // Sends the browser to Log In.
         exit;                                             // Stops the page, so nothing below runs.
     }

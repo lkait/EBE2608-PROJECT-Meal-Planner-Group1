@@ -13,6 +13,7 @@ require_once "../includes/diet_checks.php";    // Reads the filter sent, builds 
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -22,7 +23,7 @@ $diets = read_diet_list($connect, $filter);   // The diets that match the filter
 $allCount = count_all_diets($connect);        // Every diet, for the count line.
 $dietNames = distinct_names(array_column(read_diet_list($connect, array_merge($filter, ["name" => ""])), "name"));                  // The diets the Description filter leaves.
 $descriptions = distinct_names(array_column(read_diet_list($connect, array_merge($filter, ["description" => ""])), "description"));   // The descriptions the Diet filter leaves.
-$problem = take_diet_delete_problem();        // The refused delete or wrong password that diet_delete.php kept, or null: shown once.
+$problem = take_flash("diet_delete_problem");        // The refused delete or wrong password that diet_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);        // The counts of the summary boxes.
 
 $message = take_message();   // The message after a change, shown in the list's message place instead of the hint.

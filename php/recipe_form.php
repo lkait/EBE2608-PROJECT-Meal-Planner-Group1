@@ -11,6 +11,7 @@ require_once "../includes/recipe_save.php";     // Saves the image & the whole r
 require_once "../includes/recipe_rows.php";     // Reads & shows the ingredient rows & the steps.
 require_once "../includes/recipe_read.php";     // Reads the recipe to edit, its ingredient rows, & its steps.
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");                                 // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
@@ -26,14 +27,14 @@ if ($isEdit) {
 
     // A wrong or deleted recipe address: back to Recipes with the message, & nothing else runs.
     if ($recipe === null) {
-        $_SESSION["message"] = ["type" => "error", "text" => "This recipe doesn't exist."];
+        keep_message("error", "This recipe doesn't exist.");
         header("Location: recipes.php");
         exit;
     }
 
     // Someone else's recipe, for a user who is not an admin: back to the recipe page with the message, & nothing changes.
     if (!can_change_recipe($account, $recipe)) {
-        $_SESSION["message"] = ["type" => "error", "text" => "You can only edit your own recipes."];
+        keep_message("error", "You can only edit your own recipes.");
         header("Location: details.php?id=" . $recipe["id"]);
         exit;
     }
@@ -44,7 +45,7 @@ $mealCount = 0;
 $passwordProblem = null;
 if ($isEdit) {
     $mealCount = (int) read_planned_meal_count($connect, $recipe["id"]);   // How many planned meals hold the recipe.
-    $passwordProblem = take_recipe_delete_problem();                       // The kept problem, or null: taken once, so it shows once.
+    $passwordProblem = take_flash("recipe_delete_problem");                       // The kept problem, or null: taken once, so it shows once.
 }
 
 // The name shown as the recipe's creator: the logged-in account for a new recipe, the saved creator for Edit Recipe, or "Creator removed" once that account is deleted.
@@ -104,9 +105,9 @@ $instructionMessages = [];    // The message of each wrong step, by the step's p
 // PHP drops a whole send over its own size limit, so a send that arrives empty held an image far over the limit.
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $_POST === []) {
     if ($isEdit) {
-        $_SESSION["message"] = ["type" => "error", "text" => "The image was too large to send, so nothing was saved. Please choose an image up to " . IMAGE_MAX_MB . " MB."];
+        keep_message("error", "The image was too large to send, so nothing was saved. Please choose an image up to " . IMAGE_MAX_MB . " MB.");
     } else {
-        $_SESSION["message"] = ["type" => "error", "text" => "The image was too large to send, so the form is empty again. Please fill in the form again and choose an image up to " . IMAGE_MAX_MB . " MB."];
+        keep_message("error", "The image was too large to send, so the form is empty again. Please fill in the form again and choose an image up to " . IMAGE_MAX_MB . " MB.");
     }
 }
 
@@ -128,7 +129,7 @@ if (isset($_POST["save"])) {
             $messages["image"] = "Please choose the image again.";
         }
         // The message at the top, since a wrong row can sit far below (W6's errors state).
-        $_SESSION["message"] = ["type" => "error", "text" => "Nothing was saved. Please correct the values marked below. Every value stays in the form."];
+        keep_message("error", "Nothing was saved. Please correct the values marked below. Every value stays in the form.");
     }
 
     // A new recipe: saves the image & the recipe in one go, with the logged-in account as its creator (never a value from the form).
@@ -137,11 +138,11 @@ if (isset($_POST["save"])) {
         $recipeId = save_new_recipe($connect, $account["id"], $basics, $ingredients, $instructions, $image);
 
         if ($recipeId !== false) {
-            $_SESSION["message"] = ["type" => "success", "text" => "The recipe \"" . $title . "\" has been saved."];
+            keep_message("success", "The recipe \"" . $title . "\" has been saved.");
             header("Location: recipes.php");
             exit;
         }
-        $_SESSION["message"] = ["type" => "error", "text" => "The recipe could not be saved. Please try again."];
+        keep_message("error", "The recipe could not be saved. Please try again.");
         if ($image["error"] === UPLOAD_ERR_OK) {
             $messages["image"] = "Please choose the image again.";
         }
@@ -167,7 +168,7 @@ if (isset($_POST["save"])) {
             if ($imageName !== $recipe["image"]) {
                 delete_image($recipe["image"]);
             }
-            $_SESSION["message"] = ["type" => "success", "text" => "The recipe \"" . $title . "\" has been saved."];
+            keep_message("success", "The recipe \"" . $title . "\" has been saved.");
             header("Location: details.php?id=" . $recipe["id"]);
             exit;
         }
@@ -176,7 +177,7 @@ if (isset($_POST["save"])) {
         if ($newImage !== false) {
             delete_image($newImage);
         }
-        $_SESSION["message"] = ["type" => "error", "text" => "The recipe could not be saved. Please try again."];
+        keep_message("error", "The recipe could not be saved. Please try again.");
         if ($image["error"] === UPLOAD_ERR_OK) {
             $messages["image"] = "Please choose the image again.";
         }

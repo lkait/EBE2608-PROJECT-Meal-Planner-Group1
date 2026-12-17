@@ -13,6 +13,7 @@ require_once "../includes/food_read.php";          // Reads every diet for the D
 require_once "../includes/user_checks.php";        // Reads the typed text of a filter.
 require_once "../includes/recipe_filters.php";     // Reads the Time & Foods filters sent.
 require_once "../includes/recipe_checks.php";      // Reads the recipe id sent, & the delete's kept problem.
+require_once "../includes/flash_messages.php";     // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -37,7 +38,7 @@ $count = recipe_list_is_filtered($filters) ? count($recipes) . " of " . $counts[
 
 // After a wrong password, the delete action sends the admin back with ?reopen=the recipe's id: that recipe's popup opens again with the kept message.
 $reopenId = read_recipe_id($_GET["reopen"] ?? "");                                                       // The id to reopen, or null.
-$passwordError = $reopenId !== null ? recipe_problem_text(take_recipe_delete_problem(), "password") : "";   // The kept message, or an empty text.
+$passwordError = $reopenId !== null ? recipe_problem_text(take_flash("recipe_delete_problem"), "password") : "";   // The kept message, or an empty text.
 
 $tickedNames = ticked_diet_names($allDiets, $filters["diets"]);   // The ticked diets' names, to say what was checked.
 

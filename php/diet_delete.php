@@ -7,6 +7,7 @@ require_once "../includes/diet_read.php";      // Reads the diet an id points to
 require_once "../includes/diet_checks.php";    // Reads the id sent & the filter, & checks the password.
 require_once "../includes/diet_save.php";      // Deletes the diet.
 require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -17,7 +18,7 @@ $from = read_diet_delete_from($_GET);   // The page the popup was opened on: "ed
 // On call with a kind of problem, a diet's id (or null), the text, & the page to go back to, keeps the problem for that page & goes back there: Nothing else runs.
 function go_back_with_problem($kind, $dietId, $text, $page)
 {
-    keep_diet_delete_problem($kind, $dietId, $text);
+    keep_flash("diet_delete_problem", ["kind" => $kind, "id" => $dietId, "text" => $text]);
     header("Location: " . $page);
     exit;
 }
@@ -44,6 +45,7 @@ if ($passwordProblem !== "") {
 }
 
 // Delete Diet was pressed (POST) with the right password: deletes the diet & its foods_diets rows (the foods stay), keeps the message for the next page load, & goes back to Diets.
-$_SESSION["message"] = delete_diet($connect, $diet);
+$result = delete_diet($connect, $diet);   // The message to show, with its type.
+keep_message($result["type"], $result["text"]);
 header("Location: " . diets_list_address($filter));
 exit;

@@ -281,22 +281,7 @@ function recipe_delete_text($recipe, $mealCount)
 
 /* ========== A problem with a delete, kept for the page it goes back to ========== */
 
-// On call with the kind of problem ("refused" or "password") & the text, keeps them in the session: the recipe page shows them once, after the delete goes back to it.
-function keep_recipe_delete_problem($kind, $text)
-{
-    $_SESSION["recipe_delete_problem"] = ["kind" => $kind, "text" => $text];
-}
-
-// On call, takes the problem kept by keep_recipe_delete_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_recipe_delete_problem()
-{
-    $problem = $_SESSION["recipe_delete_problem"] ?? null;   // The kept problem, or null when there is none.
-    unset($_SESSION["recipe_delete_problem"]);               // Removes the problem, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
-
-// On call with the problem taken by take_recipe_delete_problem() (or null) & the kind to look for, picks the text: Returns it when the problem is of that kind, or an empty text.
+// On call with the delete problem taken by take_flash() (or null) & the kind to look for, picks the text: Returns it when the problem is of that kind, or an empty text.
 function recipe_problem_text($problem, $kind)
 {
     if ($problem === null || $problem["kind"] !== $kind) {

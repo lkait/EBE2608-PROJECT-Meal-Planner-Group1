@@ -97,39 +97,9 @@ function check_unit_unused($unit)
 
 /* ========== A refused add or rename, kept for the row it goes back to ========== */
 
-// On call with the unit's id ("add" for the empty Add row), the name sent, & the message, keeps them in the session: Units opens the row again with them, once.
-function keep_unit_row_problem($unitId, $name, $text)
-{
-    $_SESSION["unit_row_problem"] = ["id" => $unitId, "name" => $name, "text" => $text];
-}
-
-// On call, takes the refused rename kept by keep_unit_row_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_unit_row_problem()
-{
-    $problem = $_SESSION["unit_row_problem"] ?? null;   // The kept rename, or null when there is none.
-    unset($_SESSION["unit_row_problem"]);               // Removes the rename, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
-
 /* ========== A problem with a delete, kept for the page it goes back to ========== */
 
-// On call with the kind of problem ("refused" or "password"), the unit's id, & the text, keeps them in the session: Units shows them once, after the delete goes back to it.
-function keep_unit_delete_problem($kind, $unitId, $text)
-{
-    $_SESSION["unit_delete_problem"] = ["kind" => $kind, "id" => $unitId, "text" => $text];
-}
-
-// On call, takes the problem kept by keep_unit_delete_problem(): Returns it, or null when none was kept, & removes it so the next page load doesn't show it again.
-function take_unit_delete_problem()
-{
-    $problem = $_SESSION["unit_delete_problem"] ?? null;   // The kept problem, or null when there is none.
-    unset($_SESSION["unit_delete_problem"]);               // Removes the problem, so it shows once.
-
-    return is_array($problem) ? $problem : null;
-}
-
-// On call with the problem taken by take_unit_delete_problem() (or null) & a unit's id, picks the password message for that unit's popup: Returns it for a wrong password sent from this unit's popup, or an empty text for any other unit.
+// On call with the delete problem taken by take_flash() (or null) & a unit's id, picks the password message for that unit's popup: Returns it for a wrong password sent from this unit's popup, or an empty text for any other unit.
 function unit_password_error($problem, $unitId)
 {
     if ($problem === null || $problem["kind"] !== "password" || (string) $problem["id"] !== (string) $unitId) {

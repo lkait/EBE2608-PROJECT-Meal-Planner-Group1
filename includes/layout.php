@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes the page title, the name, and the message safe to print.
+require_once __DIR__ . "/escape.php";           // Loads esc_html(), which makes the page title, the name, and the message safe to print.
+require_once __DIR__ . "/flash_messages.php";   // Loads take_message(), which takes the message kept for this page load.
 
 /* ========== Top of every page ========== */
 
@@ -127,16 +128,6 @@ function show_header($root, $pageTitle, $activePage, $isLoggedIn, $isAdmin, $fir
     } else {
         show_message(take_message());
     }
-}
-
-// On every page load, takes the message a page saved after its action: returns the message once, or null when there is none.
-// A page that prints the message in its own message place calls this before show_header(), so the header finds none left to print.
-function take_message()
-{
-    $message = $_SESSION["message"] ?? null;   // The saved message, or null when there is none.
-    unset($_SESSION["message"]);               // Removes the message, so the next page load doesn't show it again.
-
-    return is_array($message) && isset($message["text"]) ? $message : null;
 }
 
 // On call with a message from take_message(), prints it with a bar on its left: green for a success, red for anything else, and nothing for null.

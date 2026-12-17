@@ -18,6 +18,7 @@ require_once "../includes/escape.php";          // Loads esc_html(), which makes
 require_once "../includes/account_checks.php";   // Reads & checks the values of the Add User form.
 require_once "../includes/popup.php";           // Builds the phone's full-screen Filters & the refused popup.
 require_once "../includes/password_checks.php";   // Checks the admin's own password typed in a popup.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -26,7 +27,7 @@ $ownId = (int) $account["id"];                       // The logged-in admin's id
 // On call with a message type & its text, goes back to the Users list & shows the message once.
 function go_to_users($type, $text)
 {
-    $_SESSION["message"] = ["type" => $type, "text" => $text];   // The message the list shows once.
+    keep_message($type, $text);                                  // The message the list shows once.
     header("Location: dashboard.php");                           // Sends the browser to the Users list.
     exit;                                                        // Stops the page, so nothing below runs.
 }

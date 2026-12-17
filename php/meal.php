@@ -20,6 +20,7 @@ require_once "../includes/user_checks.php";     // Reads the typed text of a fil
 require_once "../includes/recipe_filters.php";   // Reads the Time & Foods filters sent.
 require_once "../includes/recipe_checks.php";    // Loads SERVINGS_MIN & SERVINGS_MAX, the servings limits of the messages.
 require_once "../includes/dates.php";           // Finds a week's Monday & counts days.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 date_default_timezone_set("Europe/Vienna");   // Makes "today" the day in Austria, whatever the server's clock zone is.
 
@@ -67,10 +68,10 @@ $mealId = $isEdit ? (int) $meal["id"] : null;   // The meal's id in edit mode.
 // The popup's form was sent. The meal was loaded above only because it is the user's own, & delete_meal() checks the owner again.
 if ($isEdit && $isPost && isset($_POST["confirm"])) {
     if (delete_meal($connect, $userId, $mealId)) {
-        $_SESSION["message"] = ["type" => "success", "text" => "The meal was deleted."];   // Shown once on the Planner.
+        keep_message("success", "The meal was deleted.");   // Shown once on the Planner.
         header("Location: planner.php?week=" . urlencode(find_monday($meal["meal_date"])));
     } else {
-        $_SESSION["message"] = ["type" => "danger", "text" => "Nothing was deleted. Please try again."];
+        keep_message("danger", "Nothing was deleted. Please try again.");
         header("Location: meal.php?id=" . $mealId);
     }
     exit;
@@ -250,7 +251,7 @@ if ($action === "save" && $date !== null && $mealTime !== null) {
             $saved = save_meal($connect, $userId, $date, $mealTime, $toSave);
         }
         if ($saved) {
-            $_SESSION["message"] = ["type" => "success", "text" => $savedText];   // Shown once on the Planner.
+            keep_message("success", $savedText);   // Shown once on the Planner.
             header("Location: planner.php?week=" . urlencode(find_monday($date)));
             exit;
         }

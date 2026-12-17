@@ -8,6 +8,7 @@ require_once "../includes/food_checks.php";    // Reads the id sent, checks that
 require_once "../includes/food_save.php";      // Deletes the food.
 require_once "../includes/food_filter.php";    // Reads the Excluded By filter of the list the popup came from.
 require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -18,7 +19,7 @@ $filter = read_food_filter($_GET, read_diets($connect));   // The Excluded By fi
 // On call with a kind of problem, a food's id (or null), & the text, keeps them for Foods & goes back there: Nothing else runs.
 function go_back_with_problem($kind, $foodId, $text, $search, $filter)
 {
-    keep_food_delete_problem($kind, $foodId, $text);
+    keep_flash("food_delete_problem", ["kind" => $kind, "id" => $foodId, "text" => $text]);
     header("Location: " . foods_list_address($search, $filter));
     exit;
 }
@@ -51,6 +52,7 @@ if ($passwordProblem !== "") {
 
 // Delete Food was pressed (POST): deletes the food, keeps the message for the next page load, & goes back to Foods.
 // delete_food() checks again, for a recipe that began to use the food after Foods was read.
-$_SESSION["message"] = delete_food($connect, $food);
+$result = delete_food($connect, $food);   // The message to show, with its type.
+keep_message($result["type"], $result["text"]);
 header("Location: " . foods_list_address($search, $filter));
 exit;

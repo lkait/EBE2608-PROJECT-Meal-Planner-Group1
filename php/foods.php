@@ -18,6 +18,7 @@ require_once "../includes/food_labels.php";    // Reads the diets that exclude e
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -53,22 +54,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // A refused add goes back to the Add row, with the values sent & the message under the name.
         if ($result["type"] !== "success") {
-            keep_food_row_problem("add", $name, $category, $dietIds, $result["text"]);
+            keep_flash("food_row_problem", ["id" => "add", "name" => $name, "category" => $category, "diets" => $dietIds ?? [], "text" => $result["text"]]);
             header("Location: " . food_add_address($search, $filter));
             exit;
         }
-        $_SESSION["message"] = $result;
+        keep_message($result["type"], $result["text"]);
     } elseif ($action === "save") {
         $dietIds = read_diet_ids_sent($_POST["diets"] ?? null);                        // The ticked diets, an empty list for none, or null for a wrong value.
         $result = save_food_with_diets($connect, $food, $name, $category, $dietIds);   // The message to show, with its type.
 
         // A refused save goes back to its row in edit mode, with the values sent & the message under the name.
         if ($result["type"] !== "success" && $food !== null) {
-            keep_food_row_problem($food["id"], $name, $category, $dietIds, $result["text"]);
+            keep_flash("food_row_problem", ["id" => $food["id"], "name" => $name, "category" => $category, "diets" => $dietIds ?? [], "text" => $result["text"]]);
             header("Location: " . food_edit_address($food["id"], $search, $filter));
             exit;
         }
-        $_SESSION["message"] = $result;
+        keep_message($result["type"], $result["text"]);
     }
 
     header("Location: " . foods_list_address($search, $filter));
@@ -79,13 +80,13 @@ $isAdding = read_food_add($_GET["add"] ?? null);                        // True 
 
 // The id of the food whose row shows in edit mode, or null for none (the Add row is the only row in edit mode while it is open).
 $editId = $isAdding ? null : read_food_id($_GET["edit"] ?? "");
-$rowProblem = take_food_row_problem();                                  // The refused add or save that the row shows again, or null: shown once.
+$rowProblem = take_flash("food_row_problem");                                  // The refused add or save that the row shows again, or null: shown once.
 
 $foodNames = distinct_names(array_column(read_foods($connect, "", $filter), "name"));   // The foods the Category & Excluded By filters leave, for the Food menu.
 $allFoods = read_foods($connect, "", FOOD_NO_FILTER);   // Every food with no filter, for the number of foods of each category in the Category menu.
 $foods = read_foods($connect, $search, $filter);                                        // Every food the search & the filter find, with their counts, on one page.
 $dietNames = read_food_diet_names($connect, array_map("intval", array_column($foods, "id")));   // The names of the diets that exclude each food of the list.
-$problem = take_food_delete_problem();                                                    // The refused delete or wrong password that food_delete.php kept, or null: shown once.
+$problem = take_flash("food_delete_problem");                                                    // The refused delete or wrong password that food_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);                                                    // The counts of the summary boxes.
 $isFiltered = $search !== "" || $filter !== FOOD_NO_FILTER;                               // True when the search or the filter holds a value.
 

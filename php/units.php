@@ -15,6 +15,7 @@ require_once "../includes/unit_save.php";       // Adds & renames a unit.
 require_once "../includes/admin_names.php";      // Builds the lists of names for the text filters.
 require_once "../includes/name_menu.php";         // Builds the text filters with their menus of names.
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -32,21 +33,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // A refused add goes back to the Add row, with the name sent & the message under it.
         if ($result["type"] !== "success") {
-            keep_unit_row_problem("add", $name, $result["text"]);
+            keep_flash("unit_row_problem", ["id" => "add", "name" => $name, "text" => $result["text"]]);
             header("Location: " . unit_add_address($search));
             exit;
         }
-        $_SESSION["message"] = $result;
+        keep_message($result["type"], $result["text"]);
     } elseif ($action === "rename") {
         $result = rename_unit($connect, $unit, $name);   // The message to show, with its type.
 
         // A refused rename goes back to its row in edit mode, with the name sent & the message under it.
         if ($result["type"] !== "success" && $unit !== null) {
-            keep_unit_row_problem($unit["id"], $name, $result["text"]);
+            keep_flash("unit_row_problem", ["id" => $unit["id"], "name" => $name, "text" => $result["text"]]);
             header("Location: " . unit_edit_address($unit["id"], $search));
             exit;
         }
-        $_SESSION["message"] = $result;
+        keep_message($result["type"], $result["text"]);
     }
 
     header("Location: " . units_list_address($search));
@@ -59,8 +60,8 @@ $isAdding = read_unit_add($_GET["add"] ?? null);                                
 
 // The id of the unit whose row shows in edit mode, or null for none (the Add row is the only row in edit mode while it is open).
 $editId = $isAdding ? null : read_unit_id($_GET["edit"] ?? "");
-$rowProblem = take_unit_row_problem();          // The refused add or rename that the row shows again, or null: shown once.
-$problem = take_unit_delete_problem();  // The refused delete or wrong password that unit_delete.php kept, or null: shown once.
+$rowProblem = take_flash("unit_row_problem");          // The refused add or rename that the row shows again, or null: shown once.
+$problem = take_flash("unit_delete_problem");  // The refused delete or wrong password that unit_delete.php kept, or null: shown once.
 $counts = read_admin_counts($connect);  // The counts of the summary boxes.
 $message = take_message();              // The message after a change, shown in the list's message place instead of the hint.
 

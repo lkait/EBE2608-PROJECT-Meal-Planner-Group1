@@ -7,6 +7,7 @@ require_once "../includes/unit_read.php";       // Reads the unit an id points t
 require_once "../includes/unit_checks.php";     // Reads the id sent, checks that no recipe uses the unit, & checks the password.
 require_once "../includes/unit_save.php";       // Deletes the unit.
 require_once "../includes/password_checks.php";   // Checks the own password typed in the delete popup.
+require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "admin");   // Sends a Visitor to Log In & a User to Recipes: returns the logged-in admin's id, name, & role.
@@ -16,7 +17,7 @@ $search = read_unit_search($_GET["search"] ?? "");   // The search text of the l
 // On call with a kind of problem, a unit's id (or null), the text, & the search text, keeps them for Units & goes back there: Nothing else runs.
 function go_back_with_problem($kind, $unitId, $text, $search)
 {
-    keep_unit_delete_problem($kind, $unitId, $text);
+    keep_flash("unit_delete_problem", ["kind" => $kind, "id" => $unitId, "text" => $text]);
     header("Location: " . units_list_address($search));
     exit;
 }
@@ -49,6 +50,7 @@ if ($passwordProblem !== "") {
 
 // Delete Unit was pressed (POST): deletes the unit, keeps the message for the next page load, & goes back to Units.
 // delete_unit() checks again, for a recipe that began to use the unit after Units was read.
-$_SESSION["message"] = delete_unit($connect, $unit);
+$result = delete_unit($connect, $unit);   // The message to show, with its type.
+keep_message($result["type"], $result["text"]);
 header("Location: " . units_list_address($search));
 exit;
