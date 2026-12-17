@@ -3827,3 +3827,25 @@ UPDATE users SET status = 'active' WHERE id = 3;
 
 -- On the Admin Panel, deletes user 9999 (no such user, so nothing is deleted).
 DELETE FROM users WHERE id = 9999;
+
+-- Gives 17 more recipes their own picture in place of the default one, each file stored under a random name as an upload names it.
+UPDATE recipes SET image = 'cc9cf0d635fe5fec92e86b005ff97e38.jpg' WHERE id = 36 AND image = 'default.jpg';
+UPDATE recipes SET image = '629acb99d8c38b054d507ba39c60c871.jpg' WHERE id = 43 AND image = 'default.jpg';
+UPDATE recipes SET image = '41b2d65700635f4ad4560ba0c4b30178.jpg' WHERE id = 55 AND image = 'default.jpg';
+UPDATE recipes SET image = '71eb20b247ffcae1d31f8884aa6b74dd.jpg' WHERE id = 57 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c84846cc05a7b0af2e53eb605fcfe60b.jpg' WHERE id = 63 AND image = 'default.jpg';
+UPDATE recipes SET image = '12c04258e8b427b1391c8016d7d4c325.jpg' WHERE id = 64 AND image = 'default.jpg';
+UPDATE recipes SET image = 'dd39d9337013026ebbed2c644a0b8f5f.jpg' WHERE id = 67 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c2b6955f2817ec271907aa89a5bd4f51.jpg' WHERE id = 68 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c199c32f7a73566fba08aa741f24efb5.jpg' WHERE id = 69 AND image = 'default.jpg';
+UPDATE recipes SET image = '72225901f61c4fd067397e05ada64f03.jpg' WHERE id = 70 AND image = 'default.jpg';
+UPDATE recipes SET image = '0ddd4a03fb5f9fbb73c91553c762a331.jpg' WHERE id = 32 AND image = 'default.jpg';
+UPDATE recipes SET image = '1b96e1cac151b3368c3fb39cbd63d8b9.jpg' WHERE id = 34 AND image = 'default.jpg';
+UPDATE recipes SET image = '9eeff76444129edd8b414907a6ea405e.jpg' WHERE id = 39 AND image = 'default.jpg';
+UPDATE recipes SET image = '60ee0235f31ff2b07963bda53e1930b5.jpg' WHERE id = 7 AND image = 'default.jpg';
+UPDATE recipes SET image = 'c0d125476baf567ba63b7e7c5cb14ba7.jpg' WHERE id = 9 AND image = 'default.jpg';
+UPDATE recipes SET image = '22cc9209c658c8014aa24468bba37a4a.jpg' WHERE id = 58 AND image = 'default.jpg';
+UPDATE recipes SET image = '155ceb620e497d9c8b385cb7533ef17f.jpg' WHERE id = 27 AND image = 'default.jpg';
+
+-- Gives recipe 76 a new picture in place of the one it had.
+UPDATE recipes SET image = '8096f2352460f48ad3b8e416e6d1a52c.jpg' WHERE id = 76 AND image = '05c88eaef483733049c8dabe054465a8.jpg';
