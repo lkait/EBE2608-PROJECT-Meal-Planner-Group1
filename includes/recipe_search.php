@@ -1,33 +1,16 @@
 <?php
 /* ========== Recipe search: the search, the Creator & Serves filters, the Diets filter, & the Time & Foods filters ========== */
 
-require_once __DIR__ . "/user_checks.php";      // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+require_once __DIR__ . "/user_checks.php";        // Loads like_pattern(), which turns a typed filter into a pattern for LIKE.
+require_once __DIR__ . "/food_read.php";        // Loads read_diets(), which reads every diet for the tick boxes.
 require_once __DIR__ . "/recipe_filters.php";   // Loads time_choice_limits(), which turns the Time choice into minutes.
-
-/* ========== The values sent in the address ========== */
-
-// On call with a value sent in the address, checks it: returns the text without spaces around it, or an empty text when none or no text was sent.
-function read_filter_text($sent)
-{
-    return is_string($sent) ? trim($sent) : "";   // A list or other value counts as no text.
-}
-
-/* ========== The diets ========== */
-
-// On call with a connection, reads every diet for the tick boxes: returns a list of rows with the id & name, A to Z.
-function read_diets($connect)
-{
-    $stmt = mysqli_prepare($connect, "SELECT id, name FROM diets ORDER BY name");   // Prepares the query.
-    mysqli_stmt_execute($stmt);                                                   // Runs the query.
-    return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);         // Every diet, as a list of rows.
-}
 
 /* ========== The foods ========== */
 
-// On call with a connection, reads every food for the Foods filter: returns a list of rows with the id & name, A to Z.
+// On call with a connection, reads every food for the Foods filter: returns a list of rows with the id, name, & category, A to Z.
 function read_filter_foods($connect)
 {
-    $stmt = mysqli_prepare($connect, "SELECT id, name FROM foods ORDER BY name");   // Prepares the query.
+    $stmt = mysqli_prepare($connect, "SELECT id, name, category FROM foods ORDER BY name");   // Prepares the query.
     mysqli_stmt_execute($stmt);                                                   // Runs the query.
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);         // Every food, as a list of rows.
 }
@@ -47,16 +30,17 @@ function ticked_diet_names($allDiets, $tickedIds)
     return $names;
 }
 
-// On call with the ticked diets' names, builds the line that says what was checked: returns "Every ingredient fits Vegan & Gluten-free.", or an empty text when no diet is ticked.
-function diets_checked_sentence($dietNames)
+// On call with the ticked diets' names & the mode, builds the line that says what was checked: returns "Every ingredient fits Vegan & Gluten-free." (Every Diet) or "Every ingredient fits Vegan or Gluten-free." (Any Diet), or an empty text when no diet is ticked.
+function diets_checked_sentence($dietNames, $mode)
 {
     if (count($dietNames) === 0) {
         return "";   // No diet ticked, so nothing was checked.
     }
+    $joiner = $mode === "any" ? "or" : "&";   // Any Diet joins the names with "or", Every Diet with "&".
     if (count($dietNames) <= 2) {
-        $names = implode(" & ", $dietNames);   // 1 name alone, or 2 names with "&".
+        $names = implode(" " . $joiner . " ", $dietNames);   // 1 name alone, or 2 names with the joiner.
     } else {
-        $names = implode(", ", array_slice($dietNames, 0, -1)) . ", & " . end($dietNames);   // 3 or more: commas, then "&" before the last.
+        $names = implode(", ", array_slice($dietNames, 0, -1)) . ", " . $joiner . " " . end($dietNames);   // 3 or more: commas, then the joiner before the last.
     }
     return "Every ingredient fits " . $names . ".";
 }
@@ -83,9 +67,10 @@ function read_recipe_search($connect, $filters, $allDiets, $allFoods, $userId)
     $includedIds = implode(",", $filters["food_in"]);                        // The included foods' ids as one text, empty when none is ticked.
     $excludedIds = implode(",", $filters["food_out"]);                       // The excluded foods' ids as one text, empty when none is crossed.
     $neededCount = $filters["food_mode"] === "every" ? count($filters["food_in"]) : 1;   // Every Food needs all included foods, Any Food 1 of them.
+    $neededDiets = $filters["diet_mode"] === "any" ? 1 : count($filters["diets"]);   // Every Diet needs every ticked diet to fit, Any Diet 1 of them.
 
     // Every recipe that fits all filters, with its creator's name (empty once that user is deleted), the higher id first for 2 saved in the same second.
-    // A diet filter keeps a recipe only when it has ingredients & none of its foods is excluded by any ticked diet (FIND_IN_SET looks for the diet's id in the text of ticked ids).
+    // A diet filter keeps a recipe only when it has ingredients & enough ticked diets fit it (a diet fits when none of its foods is excluded by it, the number needed is 1 for Any Diet & every ticked diet for Every Diet, FIND_IN_SET looks for the diet's id in the text of ticked ids).
     // The Foods filter counts the included foods a recipe holds against the number needed, & drops a recipe that holds an excluded food.
     $sql = "SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
             FROM recipes
@@ -96,11 +81,15 @@ function read_recipe_search($connect, $filters, $allDiets, $allFoods, $userId)
             AND (? = 0 OR recipes.user_id = ?)
             AND (? = '' OR (
                 EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
-                AND NOT EXISTS (
-                    SELECT 1 FROM ingredients
-                    JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
-                    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(foods_diets.diet_id, ?) > 0
-                )
+                AND (
+                    SELECT COUNT(*) FROM diets
+                    WHERE FIND_IN_SET(diets.id, ?) > 0
+                    AND NOT EXISTS (
+                        SELECT 1 FROM ingredients
+                        JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+                        WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+                    )
+                ) >= ?
             ))
             AND (? = 0 OR recipes.minutes <= ?)
             AND (? = 0 OR recipes.minutes > ?)
@@ -115,8 +104,8 @@ function read_recipe_search($connect, $filters, $allDiets, $allFoods, $userId)
             ORDER BY recipes.created_at DESC, recipes.id DESC";
     $stmt = mysqli_prepare($connect, $sql);   // Prepares the query, with a placeholder (?) for each value.
 
-    // Puts the values into the placeholders: 2 patterns, the number twice, the user id twice, the diet ids twice, the 2 time limits twice each, the included ids twice & the number needed, & the excluded ids.
-    mysqli_stmt_bind_param($stmt, "ssiiiissiiiissis", $titlePattern, $creatorPattern, $serves, $serves, $userId, $userId, $dietIds, $dietIds, $limits["max"], $limits["max"], $limits["over"], $limits["over"], $includedIds, $includedIds, $neededCount, $excludedIds);
+    // Puts the values into the placeholders: 2 patterns, the number twice, the user id twice, the diet ids twice & the number needed, the 2 time limits twice each, the included ids twice & the number needed, & the excluded ids.
+    mysqli_stmt_bind_param($stmt, "ssiiiissiiiiissis", $titlePattern, $creatorPattern, $serves, $serves, $userId, $userId, $dietIds, $dietIds, $neededDiets, $limits["max"], $limits["max"], $limits["over"], $limits["over"], $includedIds, $includedIds, $neededCount, $excludedIds);
     mysqli_stmt_execute($stmt);                                                 // Runs the query.
     $recipes = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // The recipes found, as a list of rows.
 
@@ -137,6 +126,32 @@ function read_recipe_search($connect, $filters, $allDiets, $allFoods, $userId)
         ]);   // A new row with the diets & foods added.
     }
     return $rows;
+}
+
+// On call with a connection, the filters, every diet, every food, & a user id (0 for every user), returns the titles & creators of the recipes that fit every other filter for the name menus, each once, A to Z.
+/**
+ * @param array<string, mixed> $filters
+ * @param list<array<string, mixed>> $allDiets
+ * @param list<array<string, mixed>> $allFoods
+ * @return array{titles: list<string>, creators: list<string>}
+ */
+function read_filter_names(mysqli $connect, array $filters, array $allDiets, array $allFoods, int $userId): array
+{
+    $titleRows = read_recipe_search($connect, array_merge($filters, ["search" => ""]), $allDiets, $allFoods, $userId);       // The recipes that fit every filter but the Recipe Name.
+    $creatorRows = read_recipe_search($connect, array_merge($filters, ["creator" => ""]), $allDiets, $allFoods, $userId);   // The recipes that fit every filter but the Creator.
+
+    $titles = array_values(array_unique(array_column($titleRows, "title")));   // Every title once.
+    $creators = [];                                                              // The creators' full names, filled below.
+    foreach ($creatorRows as $recipe) {
+        if ($recipe["first_name"] !== null) {
+            $creators[] = trim($recipe["first_name"] . " " . ($recipe["last_name"] ?? ""));   // The same words that the Creator filter looks in.
+        }
+    }
+    $creators = array_values(array_unique($creators));
+
+    sort($titles, SORT_STRING | SORT_FLAG_CASE);     // A to Z, capitals ignored.
+    sort($creators, SORT_STRING | SORT_FLAG_CASE);
+    return ["titles" => $titles, "creators" => $creators];
 }
 
 // On call with a connection, reads the diets each recipe fits: returns their names A to Z, by recipe id.

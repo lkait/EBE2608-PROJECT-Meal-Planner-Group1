@@ -21,10 +21,47 @@
     min-width: 19.625rem;
 }
 
-/* The list of foods scrolls after the height of every menu. */
-.foods-menu-list {
-    max-height: var(--menu-scroll-height);
-    overflow-y: auto;
+/* The Foods half keeps the width the whole menu had before the Category half came to its left. */
+.foods-half {
+    min-width: 17.625rem;
+}
+
+/* The Foods menu is as tall as the most height of every menu. Its Category half & its Foods half take the same height & each scrolls on its own, so the Category half is as long as the foods list. */
+@media (min-width: 992px) {
+    .foods-menu.show {
+        display: flex;
+        flex-direction: column;
+        overflow-y: hidden;
+    }
+
+    .foods-menu-body {
+        min-height: 0;
+    }
+
+    .foods-categories {
+        overflow-y: auto;
+    }
+
+    .foods-half {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .foods-menu-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+/* On a phone the 2 halves sit above each other, each list scrolls after the height of a small menu, & the whole menu scrolls when it is taller than the most height. */
+@media (max-width: 991.98px) {
+    .foods-categories,
+    .foods-menu-list {
+        max-height: var(--menu-scroll-height);
+        overflow-y: auto;
+    }
 }
 
 /* A crossed food's box shows a white cross on the Delete color, so it reads as "left out", not as a tick. */
@@ -32,4 +69,24 @@
     background-color: var(--color-error);
     border-color: var(--color-error);
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='%23fff' stroke-width='2.5' stroke-linecap='round' d='M4 4l8 8M12 4l-8 8'/%3e%3c/svg%3e");
+}
+
+/* ========== The Diets menu ========== */
+
+/* The Diets menu keeps its Any Diet & Every Diet switch at the top, & only the list of diets scrolls under it, like the Foods menu. */
+.diets-menu.show {
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+.diets-menu [data-diets-menu] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.diets-list {
+    overflow-y: auto;
+    min-height: 0;
 }

@@ -1,0 +1,5 @@
+/* The Date filter's menu without scripts: the menu can't open, so it stays open under its closed field. */
+.date-filter .dropdown-menu {
+    display: block;
+    position: static;
+}

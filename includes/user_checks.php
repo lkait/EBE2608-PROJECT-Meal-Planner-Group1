@@ -26,6 +26,12 @@ function read_user_filters($get)
     return $filters;
 }
 
+// On call with a value sent in the address, checks it: returns the text without spaces around it, cut to 100 characters, or an empty text when none or no text was sent.
+function read_filter_text($sent)
+{
+    return is_string($sent) ? mb_substr(trim($sent), 0, 100) : "";   // A list or other value counts as no text.
+}
+
 // On call with a typed filter text, builds the pattern for LIKE: Returns the text with "%" & "_" made plain letters, "*" turned into any letters, "?" into one letter, & a "%" at both ends.
 function like_pattern($text)
 {

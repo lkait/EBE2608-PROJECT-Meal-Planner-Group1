@@ -36,7 +36,7 @@ function read_food_ids($sent, $allFoods)
     return recipe_list_read_diet_ids($sent, $allFoods);   // The diets' check works for any rows with an id, so the foods use it too.
 }
 
-// On call with the address's values ($_GET) & every food, reads the Time & Foods filters: Returns the time choice, the included & excluded food ids, & the mode ("any" or "every"). A food sent both ways counts as excluded only.
+// On call with the address's values ($_GET) & every food, reads the Time, Foods, & Diets mode filters: Returns the time choice, the included & excluded food ids, the Foods mode ("any" or "every"), & the Diets mode ("any" or "every"). A food sent both ways counts as excluded only.
 function read_time_and_food_filters($sent, $allFoods)
 {
     $excluded = read_food_ids($sent["food_out"] ?? [], $allFoods);                                       // The crossed foods.
@@ -45,7 +45,8 @@ function read_time_and_food_filters($sent, $allFoods)
         "time" => read_time_choice($sent["time"] ?? ""),                       // The Time choice, or "" for Any Time.
         "food_in" => $included,                                                // The foods a recipe holds.
         "food_out" => $excluded,                                               // The foods a recipe leaves out.
-        "food_mode" => ($sent["food_mode"] ?? "") === "every" && count($included) >= 2 ? "every" : "any",   // Any Food, unless Every Food was sent with 2 or more included foods.
+        "food_mode" => ($sent["food_mode"] ?? "") === "every" ? "every" : "any",   // Any Food, unless Every Food was sent: it only changes the result from 2 included foods on.
+        "diet_mode" => ($sent["diet_mode"] ?? "") === "any" ? "any" : "every",     // Every Diet, unless Any Diet was sent: it only changes the result from 2 ticked diets on.
     ];
 }
 
@@ -57,8 +58,8 @@ function time_filter_label($choice)
     return $choice === "" ? TIME_ANY_WORD : TIME_CHOICES[$choice]["closed"];
 }
 
-// On call with the included & excluded food ids, words the closed Foods field: Returns "Foods" when none is set, else the counts like "2 In, 1 Out".
-function foods_filter_label($included, $excluded)
+// On call with the included & excluded food ids & the mode, words the closed Foods field: Returns "Foods" when none is set, else the counts like "2 In, 1 Out", with "Any: " or "Every: " in front from 2 included foods on (below that the mode changes nothing).
+function foods_filter_label($included, $excluded, $mode)
 {
     $parts = [];   // The words of the counts that are not 0.
     if (count($included) > 0) {
@@ -67,7 +68,18 @@ function foods_filter_label($included, $excluded)
     if (count($excluded) > 0) {
         $parts[] = count($excluded) . " Out";
     }
-    return count($parts) === 0 ? "Foods" : implode(", ", $parts);
+    $modeWords = count($included) >= 2 ? ($mode === "every" ? "Every: " : "Any: ") : "";   // The mode in front, only where it matters.
+    return count($parts) === 0 ? "Foods" : $modeWords . implode(", ", $parts);
+}
+
+// On call with the number of ticked diets & the mode, words the closed Diets field: Returns "Diets" when none is ticked, else "Diets (2)", with "Any: " or "Every: " in front from 2 ticked diets on (below that the mode changes nothing).
+function diets_filter_label($count, $mode)
+{
+    if ($count === 0) {
+        return "Diets";
+    }
+    $modeWords = $count >= 2 ? ($mode === "any" ? "Any: " : "Every: ") : "";   // The mode in front, only where it matters.
+    return $modeWords . "Diets (" . $count . ")";
 }
 
 /* ========== The Time menu ========== */
@@ -107,30 +119,89 @@ function time_filter_phone($choice)
 
 /* ========== The Foods menu ========== */
 
-// On call with the filters, every food, the id of the filter form ("" inside it), & a text that starts each id, builds the Foods filter: Returns a field that opens the menu (Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking.
+// On call with the filters, every food, the id of the filter form ("" inside it), & a text that starts each id, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking.
 function foods_filter_menu($filters, $allFoods, $formId, $idStart)
 {
     $html = '<div class="dropdown" data-foods-dropdown>';
-    $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-expanded="false" aria-label="Filter by foods" data-foods-label>' . esc_html(foods_filter_label($filters["food_in"], $filters["food_out"])) . '</button>';
+    $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}" aria-expanded="false" aria-label="Filter by foods" data-foods-label>' . esc_html(foods_filter_label($filters["food_in"], $filters["food_out"], $filters["food_mode"])) . '</button>';
     $html .= '<div class="dropdown-menu p-3 fw-normal foods-menu" data-foods-menu>';
-    $html .= foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart);
+    $html .= '<div class="d-flex flex-column flex-lg-row gap-3 foods-menu-body">';   // The Category half at the left (above on a phone), the Foods half at the right.
+    $html .= foods_filter_categories($allFoods, $idStart);
+    $html .= '<div class="foods-half">' . foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart);
     $html .= '<input type="search" class="form-control form-control-sm mb-2" placeholder="Search Foods" aria-label="Search Foods" data-menu-search>';
     $html .= '<div class="d-flex justify-content-between small text-body-secondary"><span>In</span><span>Out</span></div>';   // The titles of the 2 box columns.
     $html .= foods_filter_rows($filters, $allFoods, $formId, $idStart);
+    return $html . '</div></div></div></div>';
+}
+
+// On call with every food, a text that starts each id, & how the boxes are sent, builds the checklist of the categories: Returns an All box that ticks or unticks every category, then a tick box for each category that has foods, A to Z, with its number of foods like "Legumes (32)".
+// $send is null for the Foods menu of the recipe lists (all ticked, not sent: the boxes only show or hide the foods, so the half stays hidden until the script runs).
+// $send is ["form", "categories" (the ticked ones, empty for all), "none" (true when no box is ticked)] for a filter that sends the ticked boxes with that form as category[], & category_none while none is ticked.
+/**
+ * @param list<array<string, mixed>> $allFoods
+ * @param array{form: string, categories: list<string>, none: bool}|null $send
+ */
+function foods_filter_categories($allFoods, $idStart, ?array $send = null)
+{
+    $counts = [];   // The number of foods of each category.
+    foreach ($allFoods as $food) {
+        $counts[$food["category"]] = ($counts[$food["category"]] ?? 0) + 1;
+    }
+    ksort($counts);
+
+    $html = $send === null ? '<div class="foods-categories d-none" data-food-categories><p class="fw-semibold mb-2">Category</p>' : '<div data-food-categories>';
+    $form = $send === null ? "" : ' form="' . esc_html($send["form"]) . '"';   // Sends the boxes with the filter form.
+    $allId = $idStart . "CategoryAll";   // The id of the All box, so its label points to it.
+    $allChecked = $send === null || ($send["categories"] === [] && !$send["none"]);   // The All box starts ticked when every category is.
+    $html .= '<div class="form-check"><input class="form-check-input" type="checkbox" id="' . esc_html($allId) . '" data-category-all' . ($allChecked ? " checked" : "") . '>';
+    $html .= '<label class="form-check-label fw-semibold" for="' . esc_html($allId) . '">All</label></div>';   // Ticks or unticks every category at once.
+    $number = 0;   // The box's number, so its label points to it.
+    foreach ($counts as $category => $count) {
+        $boxId = $idStart . "Category" . $number++;
+        $isChecked = $allChecked || in_array($category, $send["categories"], true);   // Every category is ticked unless the filter ticked some or none.
+        $sent = $send === null ? "" : ' name="category[]"' . $form;   // The box is sent only for a filter.
+        $html .= '<div class="form-check"><input class="form-check-input" type="checkbox" id="' . esc_html($boxId) . '" value="' . esc_html($category) . '"' . $sent . ' data-category-box' . ($isChecked ? " checked" : "") . '>';
+        $html .= '<label class="form-check-label text-nowrap" for="' . esc_html($boxId) . '">' . esc_html($category) . ' (' . esc_html($count) . ')</label></div>';
+    }
+    if ($send !== null) {
+        $html .= '<input type="hidden" name="category_none" value="1"' . $form . ' data-category-none' . ($send["none"] ? "" : " disabled") . '>';   // Sent only while no category is ticked.
+    }
+    return $html . '</div>';
+}
+
+// On call with the field's name ("food_mode" or "diet_mode"), the mode, the id of the filter form, a text that starts each id, & the words ("any", "every", & "label" for a screen reader), builds the Any & Every switch: Returns 2 radio buttons with the mode chosen, always free to choose.
+function filter_mode_buttons($field, $mode, $formId, $idStart, $words)
+{
+    $form = $formId !== "" ? ' form="' . esc_html($formId) . '"' : "";   // Sends the button with a form it does not sit inside.
+
+    $html = '<div class="mb-3" data-mode-group="' . esc_html($field) . '">';
+    $html .= '<div class="btn-group w-100" role="group" aria-label="' . esc_html($words["label"]) . '">';
+    foreach (["any", "every"] as $value) {
+        $buttonId = $idStart . ucfirst($value);                    // The button's id, so its label points to it.
+        $checked = $mode === $value ? " checked" : "";             // Marks the chosen mode.
+        $html .= '<input type="radio" class="btn-check" name="' . esc_html($field) . '" id="' . esc_html($buttonId) . '" value="' . $value . '"' . $checked . $form . '><label class="btn btn-outline-secondary" for="' . esc_html($buttonId) . '">' . esc_html($words[$value]) . '</label>';
+    }
     return $html . '</div></div>';
 }
 
-// On call with the mode, the id of the filter form, & a text that starts each id, builds the Any Food & Every Food buttons: Returns a button group of 2 radio buttons, the mode chosen.
+// On call with the mode, the id of the filter form, & a text that starts each id, builds the Any Food & Every Food switch of the Foods menu.
 function foods_filter_mode_buttons($mode, $formId, $idStart)
 {
-    $form = $formId !== "" ? ' form="' . esc_html($formId) . '"' : "";   // Sends the button with a form it does not sit inside.
-    $anyChecked = $mode === "any" ? " checked" : "";                     // Marks Any Food as the mode.
-    $everyChecked = $mode === "every" ? " checked" : "";                 // Marks Every Food as the mode.
+    return filter_mode_buttons("food_mode", $mode, $formId, $idStart . "Food", [
+        "any" => "Any Food",
+        "every" => "Every Food",
+        "label" => "Match any included food or every included food",
+    ]);
+}
 
-    $html = '<div class="btn-group w-100 mb-3" role="group" aria-label="Match any included food or every included food">';
-    $html .= '<input type="radio" class="btn-check" name="food_mode" id="' . esc_html($idStart) . 'FoodAny" value="any"' . $anyChecked . $form . '><label class="btn btn-outline-secondary" for="' . esc_html($idStart) . 'FoodAny">Any Food</label>';
-    $html .= '<input type="radio" class="btn-check" name="food_mode" id="' . esc_html($idStart) . 'FoodEvery" value="every"' . $everyChecked . $form . '><label class="btn btn-outline-secondary" for="' . esc_html($idStart) . 'FoodEvery">Every Food</label>';
-    return $html . '</div>';
+// On call with the mode, the id of the filter form, & a text that starts each id, builds the Any Diet & Every Diet switch of the Diets menu.
+function diets_filter_mode_buttons($mode, $formId, $idStart)
+{
+    return filter_mode_buttons("diet_mode", $mode, $formId, $idStart . "Diet", [
+        "any" => "Any Diet",
+        "every" => "Every Diet",
+        "label" => "Match any ticked diet or every ticked diet",
+    ]);
 }
 
 // On call with a text that starts each id, builds the Show buttons: Returns the row with the Included, Excluded, & Unchecked toggle buttons, all on, which the script uses to show or hide the foods of the menu. The Show buttons are not sent with the form.
@@ -154,7 +225,7 @@ function foods_filter_rows($filters, $allFoods, $formId, $idStart)
         $inChecked = in_array($id, $filters["food_in"], true) ? " checked" : "";        // Marks an included food.
         $outChecked = in_array($id, $filters["food_out"], true) ? " checked" : "";      // Marks an excluded food.
         $inId = $idStart . "FoodIn" . $id;                                              // The tick box's id, so the name's label points to it.
-        $html .= '<div class="d-flex align-items-center gap-2 py-1" data-food-row>';
+        $html .= '<div class="d-flex align-items-center gap-2 py-1" data-food-row data-category="' . esc_html($food["category"]) . '">';
         $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0" id="' . esc_html($inId) . '" name="food_in[]" value="' . esc_html($id) . '"' . $inChecked . $form . '>';
         $html .= '<label class="form-check-label flex-grow-1 text-nowrap" for="' . esc_html($inId) . '">' . esc_html($food["name"]) . '</label>';
         $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0 exclude-box" name="food_out[]" value="' . esc_html($id) . '" aria-label="Exclude ' . esc_html($food["name"]) . '"' . $outChecked . $form . '>';

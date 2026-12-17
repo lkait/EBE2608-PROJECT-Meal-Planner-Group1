@@ -1,50 +1,15 @@
 <?php
-require_once __DIR__ . "/escape.php";   // Loads esc_html(), which makes every typed filter value safe to print.
+require_once __DIR__ . "/escape.php";        // Loads esc_html(), which makes every typed filter value safe to print.
+require_once __DIR__ . "/date_filter.php";   // Loads the Date filter: reading it from the address & its first & last day.
+require_once __DIR__ . "/meal_checks.php";   // Loads read_servings(), which checks the Servings filter.
+require_once __DIR__ . "/user_checks.php";   // Loads read_filter_text(), which reads one typed filter text.
 
 /* ========== Reading the filters from the address ========== */
 
-// On every Meal Plans load, reads one typed filter text: returns the text without spaces at both ends, cut to 100 characters, or an empty text when the value is not plain text (like ?user_name[]=1).
-function read_filter_text($value)
-{
-    if (!is_string($value)) {
-        return "";
-    }
-
-    return mb_substr(trim($value), 0, 100);
-}
-
-// On every Meal Plans load, checks one typed date: returns the date as "2026-12-14" when it is a real day, or null for anything else.
-function read_filter_date($value)
-{
-    // A date from the date field always has the shape year-month-day.
-    if (!is_string($value) || preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $parts) !== 1) {
-        return null;
-    }
-
-    // Refuses days that do not exist, like 2026-02-31.
-    if (!checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
-        return null;
-    }
-
-    return $value;
-}
-
-// On every Meal Plans load, finds the Monday of a date's week: returns that Monday as "2026-12-07". A Sunday belongs to the week that ends on it.
-function find_week_monday($date)
-{
-    return date("Y-m-d", strtotime("monday this week", strtotime($date)));
-}
-
-// On every Meal Plans load, moves a date by whole days (a negative number goes back): returns the new date as "2026-12-14".
-function move_days($date, $days)
-{
-    return date("Y-m-d", strtotime($date . " " . $days . " days"));
-}
-
-// On every Meal Plans load, turns the address (GET) into the filters the page and the query use: returns an array with the typed values and the week's first and last day.
+// On every Meal Plans load, turns the address (GET) into the filters the page and the query use: returns an array with the typed values and the Date filter.
 function read_meal_plan_filters($get)
 {
-    $today = date("Y-m-d");   // Today's date, which picks the default week.
+    $today = date("Y-m-d");   // Today's date, which the Date filter starts from.
 
     $filters = [];
     $filters["user_name"] = read_filter_text($get["user_name"] ?? "");       // Part of "First Last", or empty for every user.
@@ -54,45 +19,42 @@ function read_meal_plan_filters($get)
     $mealTime = $get["meal_time"] ?? "";
     $filters["meal_time"] = in_array($mealTime, ["Breakfast", "Lunch", "Dinner"], true) ? $mealTime : "";
 
-    // The week from the address (?week=2026-12-07): any real date picks its week, and no or a wrong date shows the current week.
-    $weekDate = read_filter_date($get["week"] ?? "") ?? $today;
-    $filters["week_start"] = find_week_monday($weekDate);          // The Monday of the week.
-    $filters["week_end"] = move_days($filters["week_start"], 6);   // The Sunday of the week.
+    $filters["serves"] = read_serves_filter($get["serves"] ?? "");   // A whole number 1 to 255, or 0 for every servings.
+
+    // The Date filter from the address: it starts on "From" today, as no or a wrong date gives the start filter.
+    $filters["date"] = read_date_filter($get, ["mode" => "from", "date" => $today, "date_to" => ""]);
 
     return $filters;
 }
 
-// On every Meal Plans load, builds the address of the page for one week: returns "meal_plans.php?week=...", with the typed filters kept when $keepFilters is true.
-function meal_plan_link($filters, $monday, $keepFilters)
-{
-    $query = ["week" => $monday];
-    if ($keepFilters) {
-        // Only the filters that hold a value go into the address.
-        foreach (["user_name", "recipe_name", "meal_time"] as $name) {
-            if ($filters[$name] !== "") {
-                $query[$name] = $filters[$name];
-            }
-        }
-    }
-
-    return "meal_plans.php?" . http_build_query($query);
-}
-
 /* ========== The filter fields, printed on the desktop table and on the phone ========== */
 
-// On the Meal Plans page, prints the Meal Time filter: a choice list, with the chosen value marked. $id makes the field id different on the table and on the phone.
-function show_meal_time_field($filters, $id)
+// On the Meal Plans page & the Recipe page, builds the Meal Time filter: returns a choice list as HTML, with the chosen value marked. $id makes the field id different on the table and on the phone.
+/** @param array<string, mixed> $filters */
+function meal_time_field(array $filters, string $id, string $formId = "", string $allLabel = "Any Meal Time"): string
 {
-    $choices = ["" => "Any Meal Time", "Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"];   // Value => label.
+    $choices = ["" => $allLabel, "Breakfast" => "Breakfast", "Lunch" => "Lunch", "Dinner" => "Dinner"];   // Value => label.
 
-    echo '<select class="form-select filter-menu-wide" id="' . esc_html($id) . '_time" name="meal_time" aria-label="Meal Time">';
+    $html = '<select class="form-select filter-menu-wide" id="' . esc_html($id) . '_time" name="meal_time" aria-label="Meal Time"' . ($formId === "" ? "" : ' form="' . esc_html($formId) . '"') . '>';
     foreach ($choices as $value => $label) {
         // The saved choice gets the word "selected".
         if ($value === $filters["meal_time"]) {
-            echo '<option value="' . esc_html($value) . '" selected>' . esc_html($label) . '</option>';
+            $html .= '<option value="' . esc_html($value) . '" selected>' . esc_html($label) . '</option>';
         } else {
-            echo '<option value="' . esc_html($value) . '">' . esc_html($label) . '</option>';
+            $html .= '<option value="' . esc_html($value) . '">' . esc_html($label) . '</option>';
         }
     }
-    echo '</select>';
+    return $html . '</select>';
+}
+
+// On call with a value sent as the Servings filter, checks it: returns a whole number from 1 to 255, or 0 for every servings, which is also what anything else means (no warning).
+function read_serves_filter(mixed $sent): int
+{
+    return read_servings($sent) ?? 0;
+}
+
+// On call with the Servings filter (0 for none), the id of its form, & the field's id, builds the Servings filter of a table's header: a number field, "Any" while empty, sent with that form.
+function serves_filter_field(int $value, string $formId, string $id): string
+{
+    return '<input type="text" inputmode="numeric" class="form-control" id="' . esc_html($id) . '" name="serves" form="' . esc_html($formId) . '" maxlength="3" placeholder="Any" value="' . ($value === 0 ? "" : esc_html($value)) . '" aria-label="Filter by servings">';
 }

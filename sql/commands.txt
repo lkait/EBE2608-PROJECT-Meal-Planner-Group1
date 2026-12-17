@@ -3545,3 +3545,194 @@ ALTER TABLE meals_recipes ADD COLUMN `position` SMALLINT UNSIGNED NOT NULL DEFAU
 
 -- Numbers the recipes already in each meal 1, 2, 3, by title and then id.
 UPDATE meals_recipes JOIN (SELECT meals_recipes.meal_id, meals_recipes.recipe_id, ROW_NUMBER() OVER (PARTITION BY meals_recipes.meal_id ORDER BY recipes.title, recipes.id) AS number FROM meals_recipes JOIN recipes ON recipes.id = meals_recipes.recipe_id) AS numbered ON numbered.meal_id = meals_recipes.meal_id AND numbered.recipe_id = meals_recipes.recipe_id SET meals_recipes.`position` = numbered.number;
+
+-- On the Recipe page, reads the meals of user 3 that hold recipe 25, oldest first, with the servings & the recipes in each meal (no Day, Meal Time, Servings, or Date filter set).
+SELECT meals.id AS meal_id, meals.meal_date, meals.meal_time, meals_recipes.servings,
+       (SELECT COUNT(*) FROM meals_recipes AS in_meal WHERE in_meal.meal_id = meals.id) AS recipe_count
+FROM meals_recipes
+INNER JOIN meals ON meals.id = meals_recipes.meal_id
+WHERE meals.user_id = 3
+AND meals_recipes.recipe_id = 25
+AND (0 = 0 OR WEEKDAY(meals.meal_date) + 1 = 0)
+AND ('' = '' OR meals.meal_time = '')
+AND (0 = 0 OR meals_recipes.servings = 0)
+AND meals.meal_date BETWEEN '1000-01-01' AND '9999-12-31'
+ORDER BY meals.meal_date, FIELD(meals.meal_time, 'Breakfast', 'Lunch', 'Dinner');
+
+-- On Search Recipes, with the Every Diet filter, reads the recipes that fit both Vegetarian (1) & Vegan (2): a recipe needs 2 of the 2 ticked diets to fit (no other filter set).
+SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
+FROM recipes
+LEFT JOIN users ON users.id = recipes.user_id
+WHERE recipes.title LIKE '%'
+AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE '%'
+AND (0 = 0 OR recipes.servings = 0)
+AND (0 = 0 OR recipes.user_id = 0)
+AND ('1,2' = '' OR (
+    EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
+    AND (
+        SELECT COUNT(*) FROM diets
+        WHERE FIND_IN_SET(diets.id, '1,2') > 0
+        AND NOT EXISTS (
+            SELECT 1 FROM ingredients
+            JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+            WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+        )
+    ) >= 2
+))
+AND (0 = 0 OR recipes.minutes <= 0)
+AND (0 = 0 OR recipes.minutes > 0)
+AND ('' = '' OR (
+    SELECT COUNT(DISTINCT ingredients.food_id) FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+) >= 1)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+)
+ORDER BY recipes.created_at DESC, recipes.id DESC;
+
+-- On Search Recipes, with the Any Diet filter, reads the recipes that fit Vegetarian (1) or Vegan (2): a recipe needs 1 of the 2 ticked diets to fit (no other filter set).
+SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
+FROM recipes
+LEFT JOIN users ON users.id = recipes.user_id
+WHERE recipes.title LIKE '%'
+AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE '%'
+AND (0 = 0 OR recipes.servings = 0)
+AND (0 = 0 OR recipes.user_id = 0)
+AND ('1,2' = '' OR (
+    EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
+    AND (
+        SELECT COUNT(*) FROM diets
+        WHERE FIND_IN_SET(diets.id, '1,2') > 0
+        AND NOT EXISTS (
+            SELECT 1 FROM ingredients
+            JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+            WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+        )
+    ) >= 1
+))
+AND (0 = 0 OR recipes.minutes <= 0)
+AND (0 = 0 OR recipes.minutes > 0)
+AND ('' = '' OR (
+    SELECT COUNT(DISTINCT ingredients.food_id) FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+) >= 1)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+)
+ORDER BY recipes.created_at DESC, recipes.id DESC;
+
+-- On Search Recipes, with the Every Food filter, reads the recipes that hold both Onion (55) & Garlic (36): a recipe needs 2 of the 2 included foods (no other filter set).
+SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
+FROM recipes
+LEFT JOIN users ON users.id = recipes.user_id
+WHERE recipes.title LIKE '%'
+AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE '%'
+AND (0 = 0 OR recipes.servings = 0)
+AND (0 = 0 OR recipes.user_id = 0)
+AND ('' = '' OR (
+    EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
+    AND (
+        SELECT COUNT(*) FROM diets
+        WHERE FIND_IN_SET(diets.id, '') > 0
+        AND NOT EXISTS (
+            SELECT 1 FROM ingredients
+            JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+            WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+        )
+    ) >= 0
+))
+AND (0 = 0 OR recipes.minutes <= 0)
+AND (0 = 0 OR recipes.minutes > 0)
+AND ('55,36' = '' OR (
+    SELECT COUNT(DISTINCT ingredients.food_id) FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '55,36') > 0
+) >= 2)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+)
+ORDER BY recipes.created_at DESC, recipes.id DESC;
+
+-- On Search Recipes, with the Any Food filter, reads the recipes that hold Onion (55) or Garlic (36): a recipe needs 1 of the 2 included foods (no other filter set).
+SELECT recipes.id, recipes.title, recipes.servings, recipes.minutes, recipes.image, users.first_name, users.last_name
+FROM recipes
+LEFT JOIN users ON users.id = recipes.user_id
+WHERE recipes.title LIKE '%'
+AND CONCAT_WS(' ', users.first_name, users.last_name) LIKE '%'
+AND (0 = 0 OR recipes.servings = 0)
+AND (0 = 0 OR recipes.user_id = 0)
+AND ('' = '' OR (
+    EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
+    AND (
+        SELECT COUNT(*) FROM diets
+        WHERE FIND_IN_SET(diets.id, '') > 0
+        AND NOT EXISTS (
+            SELECT 1 FROM ingredients
+            JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+            WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+        )
+    ) >= 0
+))
+AND (0 = 0 OR recipes.minutes <= 0)
+AND (0 = 0 OR recipes.minutes > 0)
+AND ('55,36' = '' OR (
+    SELECT COUNT(DISTINCT ingredients.food_id) FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '55,36') > 0
+) >= 1)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    WHERE ingredients.recipe_id = recipes.id AND FIND_IN_SET(ingredients.food_id, '') > 0
+)
+ORDER BY recipes.created_at DESC, recipes.id DESC;
+
+-- On Meal Plans, reads the meal plans from 14.12.2026 to 20.12.2026 (the Date filter's days), every user, recipe, & meal time, with no Servings filter set.
+SELECT users.first_name, users.last_name, recipes.title, meals.meal_date, meals.meal_time, meals_recipes.servings
+FROM meals_recipes
+INNER JOIN meals ON meals_recipes.meal_id = meals.id
+INNER JOIN users ON meals.user_id = users.id
+INNER JOIN recipes ON meals_recipes.recipe_id = recipes.id
+WHERE CONCAT(users.first_name, ' ', users.last_name) LIKE '%%'
+AND recipes.title LIKE '%%'
+AND meals.meal_date BETWEEN '2026-12-14' AND '2026-12-20'
+AND meals.meal_time LIKE '%'
+AND (0 = 0 OR meals_recipes.servings = 0)
+ORDER BY meals.meal_date, meals.meal_time, recipes.title, users.last_name, users.first_name, meals_recipes.position;
+
+-- On Meal Plans, counts every meal plan row from 14.12.2026 to 20.12.2026 with no other filter, for the "of" count of the list.
+SELECT COUNT(*) AS total FROM meals_recipes INNER JOIN meals ON meals_recipes.meal_id = meals.id WHERE meals.meal_date BETWEEN '2026-12-14' AND '2026-12-20';
+
+-- On Search Recipes, Profile, Admin Recipes, & the Meal page, reads every food with its category, A to Z, for the Foods filter.
+SELECT id, name, category FROM foods ORDER BY name;
+
+-- On the Admin Panel, counts the meals planned this week, for the Meal Plans box.
+SELECT COUNT(*) AS total FROM meals WHERE YEARWEEK(meal_date, 3) = YEARWEEK(CURDATE(), 3);
+
+-- On the Admin Panel, counts the users who planned a meal this week, for the Meal Plans box.
+SELECT COUNT(DISTINCT user_id) AS total FROM meals WHERE YEARWEEK(meal_date, 3) = YEARWEEK(CURDATE(), 3);
+
+-- On Admin Recipes, counts the meals each recipe is planned in.
+SELECT recipe_id, COUNT(*) AS meals FROM meals_recipes GROUP BY recipe_id;
+
+-- On Foods & Search Recipes, reads every diet, A to Z, for the diet menus & the tick boxes.
+SELECT id, name FROM diets ORDER BY name;
+
+-- On Search Recipes, Profile, Admin Recipes, & the Meal page, reads the diets each recipe fits, A to Z.
+SELECT recipes.id AS recipe_id, diets.name
+FROM recipes
+CROSS JOIN diets
+WHERE EXISTS (SELECT 1 FROM ingredients WHERE ingredients.recipe_id = recipes.id)
+AND NOT EXISTS (
+    SELECT 1 FROM ingredients
+    JOIN foods_diets ON foods_diets.food_id = ingredients.food_id
+    WHERE ingredients.recipe_id = recipes.id AND foods_diets.diet_id = diets.id
+)
+ORDER BY diets.name;
+
+-- On Search Recipes, Profile, Admin Recipes, & the Meal page, reads the foods of each recipe in the recipe's order.
+SELECT ingredients.recipe_id, foods.name
+FROM ingredients
+JOIN foods ON foods.id = ingredients.food_id
+GROUP BY ingredients.recipe_id, foods.id, foods.name
+ORDER BY ingredients.recipe_id, MIN(ingredients.id);

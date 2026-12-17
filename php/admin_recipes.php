@@ -22,7 +22,7 @@ $filters = array_merge([
     "creator" => read_filter_text($_GET["creator"] ?? ""),                     // Text typed in Creator.
     "serves" => read_filter_text($_GET["serves"] ?? ""),                       // Text typed in Serves.
     "diets" => recipe_list_read_diet_ids($_GET["diet"] ?? [], $allDiets),      // The ticked diets' ids.
-], read_time_and_food_filters($_GET, $allFoods));                              // The Time choice, the included & excluded foods, & Any or Every Food.
+], read_time_and_food_filters($_GET, $allFoods));   // The Time choice, the included & excluded foods, & Any or Every Food & Diet.
 
 $recipes = read_recipe_search($connect, $filters, $allDiets, $allFoods, 0);   // The recipes of every user that fit every filter, newest first.
 $counts = read_admin_counts($connect);                                        // The counts of the summary boxes.
@@ -38,9 +38,9 @@ $passwordError = $reopenId !== null ? recipe_problem_text(take_recipe_delete_pro
 $tickedNames = ticked_diet_names($allDiets, $filters["diets"]);   // The ticked diets' names, to say what was checked.
 
 // The hint beside the count: what was checked when a diet is ticked, otherwise the wildcards of the typed filters.
-$hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames) : "* matches any letters, ? matches one letter.";
+$hint = count($tickedNames) > 0 ? diets_checked_sentence($tickedNames, $filters["diet_mode"]) : "* matches any letters, ? matches one letter.";
 
-$listOptions = ["bin" => true];   // The list's last column holds each recipe's bin, & the creators show their full names.
+$listOptions = ["bin" => true, "names" => read_filter_names($connect, $filters, $allDiets, $allFoods, 0)];   // The list's last column holds each recipe's bin, & the creators show their full names. The names fill the Recipe Name & Creator menus.
 
 show_header("../", "Admin Recipes", "dashboard", true, $account["is_admin"], $account["first_name"]);
 
@@ -53,6 +53,7 @@ echo admin_boxes($counts, "recipes", "", "recipe_form.php");   // The summary bo
 <?= recipe_list_rows("../", $recipes, "admin_recipes.php", $filters, false, $listOptions) ?>
 <?= admin_recipe_popups($recipes, $mealCounts, $reopenId, $passwordError) ?>
 <script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Time & Foods menus. -->
+<script src="../js/name_menu.js" defer></script>   <!-- Runs the menus of the Recipe Name & Creator fields. -->
 
 <?php
 show_footer();
