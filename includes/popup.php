@@ -109,6 +109,43 @@ function label_popup($root)
     return $html;
 }
 
+/* ========== Phone filters popup ========== */
+
+// On every list's phone view, opens the full screen that the Filters button opens: returns the popup's start, with "← $backLabel" at the top, & the arrow closes the popup like the ✕.
+// The page puts the filters after the start & closes the popup with phone_filters_end(). The popup sits inside the form of the filters, & is full screen below 992 px (modal-fullscreen-lg-down).
+// A button opens it with data-bs-toggle="modal" & data-bs-target="#$id".
+function phone_filters_start($id, $backLabel)
+{
+    $html = '<div class="modal fade" id="' . esc_html($id) . '" tabindex="-1" aria-labelledby="' . esc_html($id) . '_title" aria-hidden="true">';
+    $html .= '<div class="modal-dialog modal-fullscreen-lg-down modal-dialog-scrollable">';
+    $html .= '<div class="modal-content">';
+    $html .= '<div class="modal-header">';
+    $html .= '<h2 class="modal-title h5" id="' . esc_html($id) . '_title"><button type="button" class="btn btn-link text-body text-decoration-none p-0 fw-semibold" data-bs-dismiss="modal">&larr; ' . esc_html($backLabel) . '</button></h2>';
+    $html .= '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancel"></button>';
+    $html .= '</div>';
+    $html .= '<div class="modal-body">';
+
+    return $html;
+}
+
+// On every list's phone view, closes what phone_filters_start() opened: returns the end of the filters, then Apply above Clear, each full width ($buttons is the pair from table_filter_buttons()).
+function phone_filters_end($buttons)
+{
+    $html = '</div>';
+    $html .= '<div class="modal-footer filters-footer">' . $buttons["apply"] . $buttons["clear"] . '</div>';
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '</div>';
+
+    return $html;
+}
+
+// On every list's phone view, builds the Filters button: returns the button that opens the popup $id.
+function phone_filters_button($id)
+{
+    return '<button type="button" class="btn btn-outline-secondary flex-shrink-0 px-3 text-nowrap" data-bs-toggle="modal" data-bs-target="#' . esc_html($id) . '">Filters</button>';
+}
+
 /* ========== Parts of every popup ========== */
 
 // On every popup, builds the top line: returns the title and the ✕, which closes the popup like Cancel.
