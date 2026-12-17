@@ -4109,3 +4109,38 @@ AND id NOT IN (SELECT meal_id FROM meals_recipes WHERE recipe_id <> 9999);
 
 -- On Delete Recipe, deletes recipe 9999 (no such recipe, so nothing is deleted).
 DELETE FROM recipes WHERE id = 9999;
+
+-- ========== Page queries of the pages built before this record kept them (test data: user 1 an admin, user 3 a user, recipe 25, diet 1, unit 1, food 55; a delete with id 9999 deletes nothing) ==========
+
+-- On Log In, Sign Up, & Profile, reads the account of an email address, to check the password & the status or to find an email that exists.
+SELECT id, password, role, status FROM users WHERE email = 'daniel.huber@example.com';
+
+-- On Sign Up, adds a user with the role user & the status active, with the hash of the test password.
+INSERT INTO users (first_name, last_name, email, password, role, status) VALUES ('Test', 'User', 'test.user@example.com', '$2y$12$ZkZbKiH66YlXEKEwK0AAc.WBe6.biAaI2h3mv/HKUBJ0XE4rhRqOa', 'user', 'active');
+
+-- On Delete Diet, deletes diet 9999 (no such diet, so nothing is deleted).
+DELETE FROM diets WHERE id = 9999;
+
+-- On Add Food & Edit Food, looks for a food with the typed name, to refuse a name that exists.
+SELECT id, name FROM foods WHERE name = 'Onion';
+
+-- On Add Food, adds a food with a name & a category (here a test food).
+INSERT INTO foods (name, category) VALUES ('Test food', 'Vegetables');
+
+-- On Edit Food, saves the name & the category of food 55 (here its own values).
+UPDATE foods SET name = 'Onion', category = 'Vegetables' WHERE id = 55;
+
+-- On Delete Food, deletes food 9999 (no such food, so nothing is deleted).
+DELETE FROM foods WHERE id = 9999;
+
+-- On Profile, saves the new password hash of user 3 (here the hash of the test password).
+UPDATE users SET password = '$2y$12$ZkZbKiH66YlXEKEwK0AAc.WBe6.biAaI2h3mv/HKUBJ0XE4rhRqOa' WHERE id = 3;
+
+-- On Profile, reads user 3 with the role & the status.
+SELECT id, first_name, last_name, email, role, status FROM users WHERE id = 3;
+
+-- On Profile, saves the first name, last name, & email of user 3 (here their own values).
+UPDATE users SET first_name = 'Daniel', last_name = 'Huber', email = 'daniel.huber@example.com' WHERE id = 3;
+
+-- On every popup that asks for the user's own password, reads the password hash of the logged-in user 1, to check the typed password.
+SELECT password FROM users WHERE id = 1;
