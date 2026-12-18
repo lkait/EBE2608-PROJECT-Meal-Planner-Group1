@@ -1,28 +1,20 @@
-/* ========== Edit Diet: filters the foods table by Category, Food, & Show, & keeps the counts of the ticks ========== */
+/* ========== Edit Diet: filters the foods table by Category, the Foods menu, & Show, & keeps the counts of the ticks ========== */
 
 const SHOW_CHECKED = "checked";       // The Show choice that lists the ticked foods.
 const SHOW_UNCHECKED = "unchecked";   // The Show choice that lists the foods not ticked.
 
 /* ========== The rules ========== */
 
-// On call with a text, returns the text without accents (an e with an accent becomes a plain e): The database ignores accents when it finds a food, so the Food box compares both sides without them.
-function foldAccents(text) {
-  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
-// On call with a typed filter text, builds the pattern the Food box finds: Returns a pattern where * is any text & ? is one character, & every other character (also % & _) is a plain letter, as on the Foods list, with accents ignored.
-function foodPattern(text) {
-  const plain = foldAccents(text).replace(/[.+^${}()|[\]\\]/g, "\\$&");   // Each character that means something in a pattern becomes a plain letter, except * & ?.
-  return new RegExp(plain.replace(/\*/g, ".*").replace(/\?/g, "."), "i");
-}
-
-// On call with a food row's values (category, lower case name, ticked) & the filters (category, text, show), returns true when the row shows: Every filter that is set must hold.
+// On call with a food row's values (category, food id, ticked) & the filters (category, the Foods menu's In & Out ids, show), returns true when the row shows: Every filter that is set must hold.
 function rowMatches(row, filters) {
   if (filters.category !== "" && row.category !== filters.category) {
     return false;
   }
-  if (filters.text !== "" && !foodPattern(filters.text).test(foldAccents(row.name))) {
-    return false;
+  if (filters.foodsIn.length > 0 && !filters.foodsIn.includes(row.id)) {
+    return false;   // With foods ticked In, only those foods show.
+  }
+  if (filters.foodsOut.includes(row.id)) {
+    return false;   // A food ticked Out is hidden.
   }
   if (filters.show === SHOW_CHECKED) {
     return row.ticked;
@@ -59,7 +51,7 @@ function countRows(rows) {
 function connectDietForm(form) {
   const rowElements = Array.prototype.slice.call(form.querySelectorAll("[data-diet-row]"));   // The food rows.
   const categoryMenu = form.querySelector("[data-diet-category]");
-  const foodBox = form.querySelector("[data-diet-food]");
+  const foodsMenu = form.querySelector("[data-foods-dropdown]");   // The Foods menu of the Food column.
   const showMenu = form.querySelector("[data-diet-show]");
   const total = document.querySelector("[data-diet-total]");
   const line = form.querySelector("[data-diet-category-line]");
@@ -70,15 +62,20 @@ function connectDietForm(form) {
     return rowElements.map(function (element) {
       return {
         category: element.getAttribute("data-category"),
-        name: element.getAttribute("data-name"),
+        id: element.querySelector("input").value,
         ticked: element.querySelector("input").checked
       };
     });
   }
 
+  // Returns the ids of the foods ticked in one column of the Foods menu ("food_in[]" or "food_out[]").
+  function menuIds(name) {
+    return Array.prototype.map.call(foodsMenu.querySelectorAll('[name="' + name + '"]:checked'), function (box) { return box.value; });
+  }
+
   // Shows the rows that match the 3 filters, & the "No food found." row when none does.
   function applyFilters() {
-    const filters = { category: categoryMenu.value, text: foodBox.value.trim().toLowerCase(), show: showMenu.value };
+    const filters = { category: categoryMenu.value, foodsIn: menuIds("food_in[]"), foodsOut: menuIds("food_out[]"), show: showMenu.value };
     const rows = readRows();
     let shown = 0;   // The number of rows that match.
     rows.forEach(function (row, index) {
@@ -97,11 +94,7 @@ function connectDietForm(form) {
   }
 
   categoryMenu.addEventListener("change", function () { applyFilters(); showCounts(); });
-  foodBox.addEventListener("input", applyFilters);
-  // Enter in the Food box only filters (the rows already follow each letter), so it never sends the form.
-  foodBox.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") { event.preventDefault(); }
-  });
+  foodsMenu.addEventListener("change", applyFilters);   // A tick In or Out in the Foods menu.
   showMenu.addEventListener("change", applyFilters);
   rowElements.forEach(function (element) { element.querySelector("input").addEventListener("change", showCounts); });
 }

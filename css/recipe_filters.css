@@ -26,6 +26,11 @@
     min-width: 17.625rem;
 }
 
+/* The food rows keep a space on their right, so no box sits under the list's scrollbar & a click on a box always lands on it. */
+.foods-menu-list {
+    padding-right: 1rem;
+}
+
 /* The Foods menu is as tall as the most height of every menu. Its Category half & its Foods half take the same height & each scrolls on its own, so the Category half is as long as the foods list. */
 @media (min-width: 992px) {
     .foods-menu.show {

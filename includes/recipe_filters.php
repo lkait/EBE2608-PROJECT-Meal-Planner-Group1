@@ -138,14 +138,14 @@ function time_filter_phone($choice)
 
 /* ========== The Foods menu ========== */
 
-// On call with the filters, every food, the id of the filter form ("" inside it), a text that starts each id, & $pickOne, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking, or with $pickOne true the one Foods menu of the ingredient rows alone, with a round button for each food & none of the cross boxes, Any & Every, & Show buttons.
-function foods_filter_menu($filters, $allFoods, $formId, $idStart, $pickOne = false)
+// On call with the filters, every food, the id of the filter form ("" inside it), a text that starts each id, & $pickOne, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking, or with $pickOne true the one Foods menu of the ingredient rows alone, with a round button for each food & none of the cross boxes, Any & Every, & Show buttons, & with $withMode false the same filter without Any & Every.
+function foods_filter_menu($filters, $allFoods, $formId, $idStart, $pickOne = false, $withMode = true)
 {
     $offset = $idStart === "wide" ? ' data-bs-offset="84,2"' : "";   // In the table, moves the menu 84 px right (the Apply column's width) to the table's edge, & 2 px below the field.
     $menu = '<div class="dropdown-menu dropdown-menu-end p-3 fw-normal foods-menu" data-foods-menu' . ($pickOne ? ' data-foods-pick' : '') . '>';   // The menu's right edge lines up with the field's, so the menu opens to the left & stays inside the table.
     $menu .= '<div class="d-flex flex-column flex-lg-row gap-3 foods-menu-body">';   // The Category half at the left (above on a phone), the Foods half at the right.
     $menu .= foods_filter_categories($allFoods, $idStart);
-    $menu .= '<div class="foods-half">' . ($pickOne ? '' : foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart));
+    $menu .= '<div class="foods-half">' . ($pickOne || !$withMode ? '' : foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart)) . ($pickOne ? '' : foods_filter_show_buttons($idStart));
     $menu .= '<input type="search" class="form-control form-control-sm mb-2" placeholder="Search Foods" aria-label="Search Foods" data-menu-search>';
     if (!$pickOne) {
         $menu .= '<div class="d-flex justify-content-between small text-body-secondary"><span>In</span><span>Out</span></div>';   // The titles of the 2 box columns.

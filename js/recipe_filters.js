@@ -74,7 +74,7 @@ function connectCategoryFilter(dropdown) {
 
 /* ========== The Foods menu ========== */
 
-// On call with the counts of included & excluded foods & the mode, words the closed Foods field: Returns "Foods" when none is set, else the counts like "2 In, 1 Out", with "Any: " or "Every: " in front from 2 included foods on.
+// On call with the counts of included & excluded foods & the mode ("" for a menu with no Any & Every), words the closed Foods field: Returns "Foods" when none is set, else the counts like "2 In, 1 Out", with "Any: " or "Every: " in front from 2 included foods on.
 function foodsLabelText(includedCount, excludedCount, mode) {
   const parts = [];   // The words of the counts that are not 0.
   if (includedCount > 0) {
@@ -83,7 +83,7 @@ function foodsLabelText(includedCount, excludedCount, mode) {
   if (excludedCount > 0) {
     parts.push(excludedCount + " Out");
   }
-  const modeWords = includedCount >= 2 ? (mode === "every" ? "Every: " : "Any: ") : "";   // The mode in front, only where it matters.
+  const modeWords = includedCount >= 2 && mode !== "" ? (mode === "every" ? "Every: " : "Any: ") : "";   // The mode in front, only where it matters.
   return parts.length === 0 ? "Foods" : modeWords + parts.join(", ");
 }
 
@@ -126,7 +126,7 @@ function connectFoodsMenu(dropdown) {
       excludedCount += isExcluded ? 1 : 0;
     });
     if (field !== null) {
-      const mode = chosenMode(dropdown);   // The mode chosen: it counts from 2 included foods on.
+      const mode = dropdown.querySelector("[data-mode-group]") === null ? "" : chosenMode(dropdown);   // The mode chosen, or "" with no switch: it counts from 2 included foods on.
       field.textContent = foodsLabelText(includedCount, excludedCount, mode);
     }
   }

@@ -10,6 +10,7 @@ require_once "../includes/diet_read.php";      // Reads the diet an id points to
 require_once "../includes/diet_checks.php";    // Reads the values sent, & builds the addresses.
 require_once "../includes/diet_save.php";      // Adds & saves a diet with its foods.
 require_once "../includes/diet_form.php";      // Builds the foods table of the form.
+require_once "../includes/recipe_search.php";  // Reads every food by name, for the Foods menu.
 require_once "../includes/escape.php";         // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
 
@@ -53,12 +54,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $foods = read_diet_foods($connect);                   // Every food, with its category.
+$foodsByName = read_filter_foods($connect);           // The same foods by name, for the Foods menu.
 $title = $diet === null ? "Add Diet" : "Edit Diet";   // The page's title & its heading.
 $message = take_message();                            // The message of a refused save, shown under the title only when there is one.
 
 show_header("../", $title, "dashboard", true, $account["is_admin"], $account["first_name"]);
 ?>
-<link href="../css/diets.css" rel="stylesheet">   <!-- The style of the foods table & the Save line. -->
+<link href="../css/diets.css" rel="stylesheet">            <!-- The style of the foods table & the Save line. -->
+<link href="../css/recipe_filters.css" rel="stylesheet">   <!-- The look of the Foods menu. -->
 
 <!-- The heading line: the way back on the left, the page's name in the middle, & the total on the right (on its own line on a phone). -->
 <div class="diet-heading page-first-line">
@@ -70,6 +73,9 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 <!-- The message of a refused save: shown only when there is one. -->
 <?php show_message($message); ?>
 
+<!-- The Foods menu's own form: empty & never sent, so its In & Out boxes don't change the diet. -->
+<form id="dietFoodsFilter"></form>
+
 <form method="POST" action="<?= esc_html(diet_edit_address($diet === null ? null : $diet["id"], $filter)) ?>" class="needs-validation" novalidate data-diet-form>
     <div class="row">
         <div class="col-lg-4">
@@ -80,7 +86,7 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
         </div>
     </div>
 
-    <?= diet_foods_field($foods, $tickedIds, $errors["foods"] ?? "") ?>
+    <?= diet_foods_field($foods, $foodsByName, $tickedIds, $errors["foods"] ?? "") ?>
 
     <!-- The Save line of every form: Save Diet on the left, Cancel in the middle, & the bin on the right, which opens the delete popup (switched off on Add Diet). -->
     <div class="diet-save-line mt-4">
@@ -101,7 +107,8 @@ show_header("../", $title, "dashboard", true, $account["is_admin"], $account["fi
 <?php endif; ?>
 
 <script src="../js/form_checks.js"></script>   <!-- Checks the name in the browser & shows its message. -->
-<script src="../js/diet_edit.js" defer></script>   <!-- Filters the foods table & keeps the counts. -->
+<script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Foods menu: categories, search, Show, & the closed field's words. -->
+<script src="../js/diet_edit.js" defer></script>        <!-- Filters the foods table & keeps the counts. -->
 
 <?php
 show_footer();
