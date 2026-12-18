@@ -285,7 +285,7 @@ if ($isEdit) {
             <p class="fw-semibold">It is my responsibility to ensure that the image is my own or free to use.</p>
 
             <!-- The hints of the ingredient rows & the steps, shown once for both lists. -->
-            <p class="small text-body-secondary mb-1">Type 2 letters of a food & pick it from the list. Ask an admin if a food is missing. State is optional, like chopped or melted.</p>
+            <p class="small text-body-secondary mb-1">Please pick each food from the Foods menu. Ask an admin if a food is missing. State is optional, like chopped or melted.</p>
             <p class="small text-body-secondary mb-0">&uarr; and &darr; move a row. Dragging comes later.</p>
         </div>
 
