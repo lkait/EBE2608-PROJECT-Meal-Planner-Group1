@@ -28,7 +28,7 @@ function formatDay(day) {
   return day.slice(8, 10) + " " + MONTH_SHORT[Number(day.slice(5, 7)) - 1] + " " + day.slice(0, 4);
 }
 
-// On call with a Date filter's box, connects its switch, its fields, & its 2 calendars: The End Date column shows for Between only, a click on a day fills its field, typing in a field moves its calendar to that day, & in Between the days that would put the end before the start are greyed & a typed wrong order gets a message.
+// On call with a Date filter's box, connects its switch, its fields, & its 2 calendars: The End Date column shows for Between only, a click on a day fills its field, typing moves the field's calendar to the day, in Between the days that would put the end before the start are greyed, a wrong order, an unreadable day, & an empty Between field get a message, & the filter is not sent while any message shows.
 function connectDateFilter(box) {
   const dateField = box.querySelector('[name="date"]');
   const endField = box.querySelector('[name="date_to"]');
@@ -45,17 +45,21 @@ function connectDateFilter(box) {
     end: (parseDay(endField.value) || parseDay(dateField.value) || today).slice(0, 7),
   };
   let lastTyped = "end";   // The field typed in last, which gets the message for days the wrong way round.
+  const lastRead = {start: parseDay(dateField.value), end: parseDay(endField.value)};   // The last day each field could be read as, which greys the other calendar while a day is being typed.
+  let isPressingCalendar = false;   // True from a press on a calendar until its click, so leaving a field for a day never shows a message that would move the day away.
+  const isChecked = {start: false, end: false};   // True once a field was left or the filter was sent, so an unreadable or empty field gets its message only then.
 
   // On call, returns the chosen way of the switch: "on", "until", "from", or "between".
   function chosenMode() {
     return box.querySelector('[name="date_mode"]:checked').value;
   }
 
-  // On call with "start" or "end", draws that calendar: the arrows & the month's name, the weekdays, & the days. The chosen day is marked, & in Between the days that would put the end before the start are greyed & can't be pressed.
+  // On call with "start" or "end", draws that calendar: the arrows & the month's name, the weekdays, & the days. The chosen day is marked, & in Between the days that would put the end before the start are greyed & can't be pressed, except the field's own chosen day.
   function drawCalendar(kind) {
     const calendar = calendars[kind];
-    const startDay = parseDay(dateField.value);
-    const endDay = parseDay(endField.value);
+    const startDay = lastRead.start;   // The day the other calendar's greying starts from: the Start Date's last readable day.
+    const endDay = lastRead.end;       // The End Date's last readable day.
+    const chosenDay = parseDay(fields[kind].value);   // This field's own day, or "" while it is not a real day.
     const isBetween = chosenMode() === "between";
     calendar.replaceChildren();
 
@@ -97,10 +101,10 @@ function connectDateFilter(box) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "date-day" + (day.slice(0, 7) === shownMonths[kind] ? "" : " date-day-other");
-      if (day === parseDay(fields[kind].value)) {
+      if (day === chosenDay) {
         button.classList.add("date-day-chosen");
       }
-      const isOff = isBetween && ((kind === "start" && endDay !== "" && day > endDay) || (kind === "end" && startDay !== "" && day < startDay));   // True for a day that would put the end before the start.
+      const isOff = isBetween && day !== chosenDay && ((kind === "start" && endDay !== "" && day > endDay) || (kind === "end" && startDay !== "" && day < startDay));   // True for a day that would put the end before the start.
       if (isOff) {
         button.disabled = true;
         button.classList.add("date-day-off");
@@ -112,24 +116,45 @@ function connectDateFilter(box) {
     calendar.append(grid);
   }
 
-  // On call, shows a message under the field typed last when the days of Between are the wrong way round, & takes the messages away otherwise.
-  function showOrder() {
+  // On call, returns the message of one field, or "": A day that can't be read (once checked), an empty field in Between (once checked), or, under the field typed last, Between days the wrong way round.
+  function fieldMessage(kind) {
+    const isBetween = chosenMode() === "between";
+    const text = fields[kind].value.trim();
+    const day = parseDay(fields[kind].value);
+    const isUsed = kind === "start" || isBetween;   // The End Date counts only in Between.
+    if (isUsed && isChecked[kind] && text !== "" && day === "") {
+      return "⚠ Please enter a date, like 19 Dec 2026.";
+    }
+    if (isBetween && isChecked[kind] && text === "") {
+      return kind === "start" ? "⚠ Please enter a Start Date." : "⚠ Please enter an End Date.";
+    }
     const startDay = parseDay(dateField.value);
     const endDay = parseDay(endField.value);
-    const isWrong = chosenMode() === "between" && startDay !== "" && endDay !== "" && startDay > endDay;   // True when the start is after the end.
-    for (const kind of ["start", "end"]) {
-      const isHere = isWrong && kind === lastTyped;
-      fields[kind].classList.toggle("is-invalid", isHere);
-      errors[kind].classList.toggle("d-block", isHere);
-      errors[kind].textContent = isHere ? (kind === "start" ? "⚠ Please enter a Start Date on or before the End Date." : "⚠ Please enter an End Date on or after the Start Date.") : "";
+    const isWrong = isBetween && startDay !== "" && endDay !== "" && startDay > endDay;   // True when the start is after the end.
+    if (isWrong && kind === lastTyped) {
+      return kind === "start" ? "⚠ Please enter a Start Date on or before the End Date." : "⚠ Please enter an End Date on or after the Start Date.";
     }
+    return "";
   }
 
-  // On call, draws both calendars again, checks the order of the days, & lets the open menu find its place again, since its size can change.
+  // On call, shows each field's message under it & marks the field, or takes the message away: Returns true while any message shows.
+  function showMessages() {
+    let hasMessage = false;
+    for (const kind of ["start", "end"]) {
+      const message = fieldMessage(kind);
+      fields[kind].classList.toggle("is-invalid", message !== "");
+      errors[kind].classList.toggle("d-block", message !== "");
+      errors[kind].textContent = message;
+      hasMessage = hasMessage || message !== "";
+    }
+    return hasMessage;
+  }
+
+  // On call, draws both calendars again, shows the fields' messages, & lets the open menu find its place again, since its size can change.
   function drawBoth() {
     drawCalendar("start");
     drawCalendar("end");
-    showOrder();
+    showMessages();
     const dropdown = bootstrap.Dropdown.getInstance(box.querySelector("[data-bs-toggle='dropdown']"));   // Bootstrap's dropdown of the menu, once it was opened.
     if (dropdown !== null) {
       dropdown.update();
@@ -155,6 +180,7 @@ function connectDateFilter(box) {
       }
       fields[kind].value = formatDay(button.dataset.day);
       shownMonths[kind] = button.dataset.day.slice(0, 7);
+      lastRead[kind] = button.dataset.day;
       lastTyped = kind;
       drawBoth();
     });
@@ -166,11 +192,45 @@ function connectDateFilter(box) {
       const typed = parseDay(fields[kind].value);   // The typed day, or "" while it is not a real day yet.
       if (typed !== "") {
         shownMonths[kind] = typed.slice(0, 7);
+        lastRead[kind] = typed;
+        isChecked[kind] = false;   // A field that reads again gets its next unreadable or empty message only when it is left again.
+      }
+      if (fields[kind].value.trim() === "") {
+        lastRead[kind] = "";   // An emptied field holds no day, so the other calendar is free again.
       }
       lastTyped = kind;
       drawBoth();
     });
+
+    // On leaving a field, checks it: An unreadable day, or an empty field in Between, gets its message, except when a calendar of the filter was pressed, since its click fills a field.
+    fields[kind].addEventListener("focusout", function () {
+      if (isPressingCalendar) {
+        return;
+      }
+      isChecked[kind] = true;
+      showMessages();
+    });
   }
+
+  // On a press in the filter, notes whether it is on a calendar, & on the click that ends it, clears the note.
+  box.addEventListener("pointerdown", function (event) {
+    isPressingCalendar = event.target.closest("[data-date-calendar]") !== null;
+  });
+  box.addEventListener("click", function () {
+    isPressingCalendar = false;
+  });
+
+  // On a send of the filter (Apply, or Enter in a field), checks both fields: While a message shows, stops the send, opens the menu, & puts the cursor in the first field with a message. Without scripts the server turns a wrong order round instead.
+  dateField.form.addEventListener("submit", function (event) {
+    isChecked.start = true;
+    isChecked.end = true;
+    if (!showMessages()) {
+      return;
+    }
+    event.preventDefault();
+    bootstrap.Dropdown.getOrCreateInstance(box.querySelector("[data-bs-toggle='dropdown']")).show();
+    (fields.start.classList.contains("is-invalid") ? fields.start : fields.end).focus();
+  });
 
   for (const input of modeInputs) {
     input.addEventListener("change", showMode);
