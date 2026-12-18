@@ -27,7 +27,7 @@ function totalText(ticked, total) {
   return "Excludes " + ticked + " of " + total + (total === 1 ? " food" : " foods");
 }
 
-// On call with a category ("" for All), the number ticked, & the number of foods, returns the line above the table: The total for All, else "Grains & pasta: Excludes 30 of 64 foods".
+// On call with a category ("" for All), the number ticked, & the number of foods, returns the count of the table box's title line: The total for All, else "Grains & pasta: Excludes 30 of 64 foods".
 function categoryLineText(category, ticked, total) {
   return category === "" ? totalText(ticked, total) : category + ": " + totalText(ticked, total);
 }
@@ -54,7 +54,7 @@ function connectDietForm(form) {
   const foodsMenu = form.querySelector("[data-foods-dropdown]");   // The Foods menu of the Food column.
   const showMenu = form.querySelector("[data-diet-show]");
   const total = document.querySelector("[data-diet-total]");
-  const line = form.querySelector("[data-diet-category-line]");
+  const line = form.querySelector(".title-count");   // The count at the right of the table box's title line.
   const noFoodRow = form.querySelector("[data-diet-empty]");   // The row that says no food matches.
 
   // Reads each row's values from the page.
@@ -86,7 +86,7 @@ function connectDietForm(form) {
     noFoodRow.hidden = shown !== 0;
   }
 
-  // Writes the counts after a tick: the total & the line above the table.
+  // Writes the counts after a tick: the total & the count of the table box's title line.
   function showCounts() {
     const counts = countRows(readRows());
     if (total) { total.textContent = totalText(counts[""].ticked, counts[""].total); }

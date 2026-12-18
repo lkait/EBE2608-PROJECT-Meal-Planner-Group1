@@ -33,14 +33,14 @@
     max-width: 48rem;
 }
 
-/* The foods table of Edit Diet scrolls under its header at every width. */
-.diet-foods-scroll {
+/* The foods table of Edit Diet keeps a fixed height & scrolls under its header at every width, so the Save line stays under the table. */
+.diet-foods .table-scroll {
     max-height: var(--table-scroll-height);
     overflow-y: auto;
 }
 
-/* A wrong foods table gets the red edge of a wrong field. */
-.diet-foods-scroll.is-invalid {
+/* A wrong foods table gets the red edge of a wrong field around its box. */
+.diet-foods.is-invalid {
     border: var(--field-border-width-error) solid var(--color-error);
 }
 
@@ -74,15 +74,15 @@
     transform: translateX(-50%);
 }
 
-/* The note under the header when no food matches the filters. */
-.diet-empty {
-    padding: 0.75rem 0.5rem;
-}
-
-/* On a wide screen, the Category column is as wide as its longest choice ("Category: Bread & baked goods"), so the Food column gets the rest. */
-@media (min-width: 768px) {
-    .diet-category-column {
+/* On a wide screen, the Category column is as wide as its longest choice ("Category: Bread & baked goods"), the Excludes column has its title centered over the ticks, & the Food column gets the rest. */
+@media (min-width: 992px) {
+    .diet-foods th:nth-child(2) {
         width: 19rem;
+    }
+
+    .diet-foods th:nth-child(3) {
+        width: 10rem;
+        text-align: center;
     }
 }
 
@@ -128,34 +128,50 @@
     }
 }
 
-/* On a phone, the table becomes a grid: the 3 filters wrap into 2 lines (Category on the first, Food with Excludes on the second), & each row keeps its 3 values in a line. */
-@media (max-width: 575.98px) {
-    .diet-foods,
-    .diet-foods thead,
-    .diet-foods tbody {
+/* On a phone, each food is a box of the shared table, & the 3 filters stay at the top of the scroll box while the boxes scroll: Food on the first line, Category & Excludes on the second, so more boxes show under them. */
+@media (max-width: 991.98px) {
+    .diet-foods .table-boxes thead {
         display: block;
+        position: sticky;
+        top: 0;
+        z-index: 6;
     }
 
-    .diet-foods thead tr {
+    .diet-foods .table-boxes thead tr {
         display: grid;
-        grid-template-columns: 1fr 9rem;
+        grid-template-columns: 1fr 1fr;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        margin-bottom: 0.75rem;
     }
 
-    .diet-foods thead th:first-child {
+    .diet-foods .table-boxes thead th {
+        position: static;
+        border-bottom: 0;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .diet-foods .table-boxes thead th:first-child {
         grid-column: 1 / -1;
-    }
-
-    .diet-foods tbody tr {
-        display: grid;
-        grid-template-columns: 1fr 1fr 2.5rem;   /* Category & Food share the width, so a category name fits on fewer lines. */
-        align-items: center;
     }
 
     .diet-foods .diet-tick-column {
         width: auto;
+        text-align: left;
     }
 
-    .diet-foods .diet-empty {
-        grid-column: 1 / -1;
+    /* The tick sits after its "Excludes:" label, & its hit area is a touch size high & wide around the box. */
+    .diet-foods .diet-tick-hit {
+        display: inline-flex;
+        position: relative;
+        vertical-align: middle;
+    }
+
+    .diet-foods .diet-tick-hit::after {
+        top: 50%;
+        bottom: auto;
+        height: var(--touch-size);
+        transform: translate(-50%, -50%);
     }
 }

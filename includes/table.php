@@ -73,7 +73,7 @@ function admin_total_text(int $shown, int $all, string $singular, string $plural
 }
 
 // On every admin table, opens the shaded box of the table: returns the box with its title line (the hint in the middle, the total at the right) & the table from table_start().
-// $options: "emptyNames" & "clear" as in table_start(), "class" (more classes for the box, like "food-list"), & "wide" (true where a phone has its own list: the box shows from 992 px up only).
+// $options: "emptyNames", "clear", & "fillWindow" (true when missing) as in table_start(), "class" (more classes for the box, like "food-list"), & "wide" (true where a phone has its own list: the box shows from 992 px up only).
 // The hint shows from 992 px up (a phone has its own hint with its search box). The total shows on every screen.
 /**
  * @param list<string> $headers
@@ -93,7 +93,7 @@ function admin_table_start(string $hint, string $total, array $headers, array $f
     $html .= '<span class="text-end title-count">' . esc_html($total) . '</span>';
     $html .= '</div>';
 
-    return $html . table_start($headers, $filters, true, $options["emptyNames"] ?? [], $options["clear"] ?? "");
+    return $html . table_start($headers, $filters, $options["fillWindow"] ?? true, $options["emptyNames"] ?? [], $options["clear"] ?? "");
 }
 
 // On every admin table, closes what admin_table_start() opened: returns the end of the rows, the table, its scrolling box, & the shaded box.
