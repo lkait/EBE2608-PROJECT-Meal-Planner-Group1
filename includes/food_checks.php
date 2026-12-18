@@ -6,8 +6,7 @@ require_once __DIR__ . "/food_filter.php";   // Loads food_filter_query_parts(),
 
 // The server checks every value again, because a browser check can be switched off.
 
-const FOOD_NAME_MAX_LENGTH = 100;    // The most characters in a food's name, as the database column allows.
-const FOOD_LOOKUP_MIN_LETTERS = 2;   // The lookup answers from 2 typed letters on.
+const FOOD_NAME_MAX_LENGTH = 100;   // The most characters in a food's name, as the database column allows.
 
 // The 14 categories a food can be in, in the order of the list. The database holds the same 14 in its column.
 const FOOD_CATEGORIES = ["Vegetables", "Fruits", "Herbs & spices", "Grains & pasta", "Fish & seafood", "Meat", "Dairy & eggs", "Fats & oils", "Bread & baked goods", "Legumes", "Nuts & seeds", "Sauces & soups", "Sweets", "Drinks"];
@@ -21,18 +20,6 @@ function food_categories_a_to_z()
 }
 
 /* ========== The values sent ========== */
-
-// On call with the value sent as the lookup's text, reads it: Returns the text without spaces at both ends, or an empty text for a text below 2 letters, above the longest name, or not a text (so the lookup answers with no foods).
-function read_food_lookup_text($sent)
-{
-    $text = is_string($sent) ? trim($sent) : "";   // A list sent as the text (name[]=x) gives an empty text.
-    $length = mb_strlen($text);                    // The letters, counted as the person sees them.
-
-    if ($length < FOOD_LOOKUP_MIN_LETTERS || $length > FOOD_NAME_MAX_LENGTH) {
-        return "";   // No food has a shorter or a longer name to find.
-    }
-    return $text;
-}
 
 // On call with a food's name, makes its first letter a capital: Returns the name with a capital first letter (also an accented one), the rest as typed, or an empty text for an empty name.
 function capitalize_food_name($name)

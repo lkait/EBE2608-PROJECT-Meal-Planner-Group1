@@ -165,10 +165,8 @@ function check_ingredient($ingredient, $units, $foodIds)
 {
     $messages = [];
 
-    // The food: typed & picked from the list, which fills the hidden food id with the id of a food that exists (a changed id or a food deleted meanwhile is refused).
-    if ($ingredient["food_name"] === "") {
-        $messages["food_name"] = "Please enter the food.";
-    } elseif (preg_match("/^[1-9]\d*$/", $ingredient["food_id"]) !== 1 || !isset($foodIds[(int) $ingredient["food_id"]])) {
+    // The food: picked from the Foods menu, which fills the hidden name & the hidden food id with the id of a food that exists (no pick, a changed id, or a food deleted meanwhile is refused).
+    if ($ingredient["food_name"] === "" || preg_match("/^[1-9]\d*$/", $ingredient["food_id"]) !== 1 || !isset($foodIds[(int) $ingredient["food_id"]])) {
         $messages["food_name"] = "Please pick a food from the list.";
     }
 

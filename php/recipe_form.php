@@ -12,6 +12,8 @@ require_once "../includes/recipe_rows.php";     // Reads & shows the ingredient 
 require_once "../includes/recipe_read.php";     // Reads the recipe to edit, its ingredient rows, & its steps.
 require_once "../includes/escape.php";          // Loads esc_html(), which makes every printed value safe.
 require_once "../includes/flash_messages.php";   // Keeps & takes the messages shown once on the next page load.
+require_once "../includes/recipe_filters.php";   // Builds the Foods menu of the ingredient rows.
+require_once "../includes/recipe_search.php";    // Reads every food with its category for the Foods menu.
 
 $connect = connect_database();
 $account = check_access($connect, "../", "user");                                 // Sends a Visitor to Log In: returns the logged-in account's id, name, & role.
@@ -84,6 +86,8 @@ $image = read_sent_file("image");
 $ingredients = read_ingredient_rows();          // The ingredient rows, in the form's order.
 $instructions = read_instruction_rows();        // The steps' texts, in the form's order.
 $units = load_units($connect);                  // The choices of every unit list, by id.
+$allFoods = read_filter_foods($connect);        // Every food with its category, for the Foods menu.
+$foodNames = array_column($allFoods, "name", "id");   // Every food's name by id, so a row shows the food its id points to.
 $removeImage = isset($_POST["remove_image"]);   // True when Remove Image is ticked in Edit Recipe.
 
 // Edit Recipe before a send with Save Recipe: the saved values, ingredient rows, & steps fill the form.
@@ -210,6 +214,8 @@ if ($isEdit) {
 }
 ?>
 
+<link href="../css/recipe_filters.css" rel="stylesheet">   <!-- The look of the Foods menu. -->
+
 <!-- Edit Recipe's way back to the recipe page, with the page's name on the same line: the Navbar names Add Recipe only. -->
 <?php if ($isEdit) { ?>
     <div class="d-flex justify-content-between align-items-center gap-3 page-first-line">
@@ -299,7 +305,7 @@ if ($isEdit) {
     <h2 class="h4 border-top pt-3 mt-3">2 Ingredients</h2>
     <div id="ingredient_rows" data-rows data-max-rows="<?= INGREDIENTS_MAX ?>" data-row-name="ingredients">
         <?php foreach ($shownIngredients as $index => $ingredient) {
-            show_ingredient_row($index + 1, $ingredient, $ingredientMessages[$index] ?? [], $units);
+            show_ingredient_row($index + 1, $ingredient, $ingredientMessages[$index] ?? [], $units, $foodNames);
         } ?>
     </div>
     <?php show_list_message("ingredient_rows_message", $listMessages["ingredients"] ?? ""); ?>
@@ -334,16 +340,18 @@ if ($isEdit) {
     </div></div>
 </form>
 
+<!-- The one Foods menu of the ingredient rows: it waits here, outside the form, & opens under the Food field that is pressed. -->
+<div><?= foods_filter_menu(["food_in" => [], "food_out" => []], $allFoods, "", "pick", true) ?></div>
+
 <!-- Edit Recipe: the Delete popup, outside the form since a form can't hold a form. It says how many planned meals hold the recipe & asks for the password. -->
 <?php if ($isEdit) {
     echo confirm_popup("deleteRecipe", "Confirmation: Delete This Recipe?", recipe_delete_text($recipe, $mealCount), "Delete Recipe", "delete", "recipe_delete.php?id=" . $recipe["id"], true, recipe_problem_text($passwordProblem, "password"));
 } ?>
 
-<script type="application/json" id="all_foods"><?= json_encode(array_map(fn($food) => ["id" => (int) $food["id"], "name" => $food["name"]], load_foods($connect)), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>   <!-- Every food as id & name, A to Z, for the menu of the Food fields. -->
 <script src="../js/form_checks.js"></script>     <!-- Checks each field in the browser & shows its message. -->
 <script src="../js/image_preview.js"></script>   <!-- Shows the chosen image before saving, & empties the image field. -->
 <script src="../js/form_rows.js"></script>       <!-- Adds, moves, & removes the ingredient rows & the steps. -->
-<script src="../js/food_search.js"></script>     <!-- Finds the foods while typing & checks that each food was picked. -->
+<script src="../js/recipe_filters.js" defer></script>   <!-- Runs the Foods menu, fills the row of a picked food, & checks that each row has a food. -->
 
 <?php
 show_footer();

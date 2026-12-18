@@ -76,14 +76,6 @@ function load_food_ids($connect)
     return $foodIds;
 }
 
-// On call with a connection, reads every food for the menu of the Food fields: Returns a list of rows with the id & name, A to Z.
-/** @return list<array<string, mixed>> */
-function load_foods(mysqli $connect): array
-{
-    $result = mysqli_query($connect, "SELECT id, name FROM foods ORDER BY name");
-    return mysqli_fetch_all($result, MYSQLI_ASSOC);
-}
-
 /* ========== Showing the rows ========== */
 
 // On call with a field's message, returns " is-invalid" for a field with a message, or an empty text, to add to the field's classes.
@@ -129,9 +121,10 @@ function show_row_bin()
     <?php
 }
 
-// On call with a row's number, its values, its messages, & the units, prints one ingredient row: quantity, unit, food, & state.
-function show_ingredient_row($number, $row, $messages, $units)
+// On call with a row's number, its values, its messages, the units, & every food's name by id, prints one ingredient row: quantity, unit, food, & state.
+function show_ingredient_row($number, $row, $messages, $units, $foodNames)
 {
+    $foodName = $foodNames[(int) $row["food_id"]] ?? "";   // The name of the food the id points to, or an empty text for no food.
     $foodMessage = $messages["food_name"] ?? "";
     $quantityMessage = $messages["quantity"] ?? "";
     $unitMessage = $messages["unit_id"] ?? "";
@@ -161,15 +154,15 @@ function show_ingredient_row($number, $row, $messages, $units)
             <?php show_row_message($unitMessage); ?>
         </div>
 
-        <!-- The food: typed or picked from the menu under the field (every food, narrowed as typed), which fills the hidden food id. -->
+        <!-- The food: a field like the Unit field that opens the Foods menu of the page under it, where a pick fills the hidden name & food id. -->
         <div class="col-12 col-md-5">
             <label for="food_name_<?= esc_html($number) ?>" class="form-label">Food *</label>
-            <div class="position-relative">
-                <input type="text" class="form-control<?= esc_html(invalid_class($foodMessage)) ?>" id="food_name_<?= esc_html($number) ?>" name="food_name[]" value="<?= esc_html($row["food_name"]) ?>" required data-name="food" autocomplete="off" data-food-search="food_search.php">
+            <div class="dropdown">
+                <button type="button" class="form-select text-start text-truncate<?= esc_html(invalid_class($foodMessage)) ?>" id="food_name_<?= esc_html($number) ?>" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" data-empty-text="Choose…" data-food-pick><?= esc_html($foodName === "" ? "Choose…" : $foodName) ?></button>
                 <?php show_row_message($foodMessage); ?>
-                <div class="dropdown-menu fw-normal suggest-menu w-100" data-bs-popper="static" data-food-matches></div>   <!-- The menu element of the name menus, under the field. -->
+                <input type="hidden" name="food_name[]" value="<?= esc_html($foodName) ?>" data-pick-name>
+                <input type="hidden" id="food_id_<?= esc_html($number) ?>" name="food_id[]" value="<?= esc_html($row["food_id"]) ?>" data-pick-id>
             </div>
-            <input type="hidden" id="food_id_<?= esc_html($number) ?>" name="food_id[]" value="<?= esc_html($row["food_id"]) ?>">
         </div>
 
         <!-- The state, optional: how the food is used, like chopped. -->

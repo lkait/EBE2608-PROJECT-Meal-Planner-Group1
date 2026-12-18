@@ -64,6 +64,14 @@
     }
 }
 
+/* On a phone, the Foods menu of an ingredient row is as wide as the Food field it opens under. */
+@media (max-width: 767.98px) {
+    [data-foods-pick] {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
 /* A crossed food's box shows a white cross on the Delete color, so it reads as "left out", not as a tick. */
 .exclude-box:checked {
     background-color: var(--color-error);

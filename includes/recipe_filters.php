@@ -138,20 +138,27 @@ function time_filter_phone($choice)
 
 /* ========== The Foods menu ========== */
 
-// On call with the filters, every food, the id of the filter form ("" inside it), & a text that starts each id, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking.
-function foods_filter_menu($filters, $allFoods, $formId, $idStart)
+// On call with the filters, every food, the id of the filter form ("" inside it), a text that starts each id, & $pickOne, builds the Foods filter: Returns a field that opens the menu (a Category half, then Any Food or Every Food, Show Included, Excluded, & Unchecked, a search that is not sent, & a tick box & a cross box for each food), which stays open while ticking, or with $pickOne true the one Foods menu of the ingredient rows alone, with a round button for each food & none of the cross boxes, Any & Every, & Show buttons.
+function foods_filter_menu($filters, $allFoods, $formId, $idStart, $pickOne = false)
 {
     $offset = $idStart === "wide" ? ' data-bs-offset="84,2"' : "";   // In the table, moves the menu 84 px right (the Apply column's width) to the table's edge, & 2 px below the field.
+    $menu = '<div class="dropdown-menu dropdown-menu-end p-3 fw-normal foods-menu" data-foods-menu' . ($pickOne ? ' data-foods-pick' : '') . '>';   // The menu's right edge lines up with the field's, so the menu opens to the left & stays inside the table.
+    $menu .= '<div class="d-flex flex-column flex-lg-row gap-3 foods-menu-body">';   // The Category half at the left (above on a phone), the Foods half at the right.
+    $menu .= foods_filter_categories($allFoods, $idStart);
+    $menu .= '<div class="foods-half">' . ($pickOne ? '' : foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart));
+    $menu .= '<input type="search" class="form-control form-control-sm mb-2" placeholder="Search Foods" aria-label="Search Foods" data-menu-search>';
+    if (!$pickOne) {
+        $menu .= '<div class="d-flex justify-content-between small text-body-secondary"><span>In</span><span>Out</span></div>';   // The titles of the 2 box columns.
+    }
+    $menu .= foods_filter_rows($filters, $allFoods, $formId, $idStart, $pickOne);
+    $menu .= '</div></div></div>';
+    if ($pickOne) {
+        return $menu;
+    }
+
     $html = '<div class="dropdown" data-foods-dropdown>';
     $html .= '<button type="button" class="form-select text-start text-truncate" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config="{&quot;strategy&quot;:&quot;fixed&quot;}"' . $offset . ' aria-expanded="false" aria-label="Filter by foods" data-foods-label>' . esc_html(foods_filter_label($filters["food_in"], $filters["food_out"], $filters["food_mode"])) . '</button>';
-    $html .= '<div class="dropdown-menu dropdown-menu-end p-3 fw-normal foods-menu" data-foods-menu>';   // The menu's right edge lines up with the field's, so the menu opens to the left & stays inside the table.
-    $html .= '<div class="d-flex flex-column flex-lg-row gap-3 foods-menu-body">';   // The Category half at the left (above on a phone), the Foods half at the right.
-    $html .= foods_filter_categories($allFoods, $idStart);
-    $html .= '<div class="foods-half">' . foods_filter_mode_buttons($filters["food_mode"], $formId, $idStart) . foods_filter_show_buttons($idStart);
-    $html .= '<input type="search" class="form-control form-control-sm mb-2" placeholder="Search Foods" aria-label="Search Foods" data-menu-search>';
-    $html .= '<div class="d-flex justify-content-between small text-body-secondary"><span>In</span><span>Out</span></div>';   // The titles of the 2 box columns.
-    $html .= foods_filter_rows($filters, $allFoods, $formId, $idStart);
-    return $html . '</div></div></div></div>';
+    return $html . $menu . '</div>';
 }
 
 // On call with every food, a text that starts each id, & how the boxes are sent, builds the checklist of the categories: Returns an All box that ticks or unticks every category, then a tick box for each category that has foods, A to Z, with its number of foods like "Legumes (32)".
@@ -235,8 +242,8 @@ function foods_filter_show_buttons($idStart)
     return $html . '</div>';
 }
 
-// On call with the filters, every food, the id of the filter form, & a text that starts each id, builds the food rows: Returns a list that scrolls, each row a tick box (include) on the left, the name, & a cross box (exclude) on the right, the set ones checked.
-function foods_filter_rows($filters, $allFoods, $formId, $idStart)
+// On call with the filters, every food, the id of the filter form, a text that starts each id, & $pickOne, builds the food rows: Returns a list that scrolls, each row a tick box (include) on the left, the name, & a cross box (exclude) on the right, the set ones checked, or with $pickOne true a round button that is not sent, then the name.
+function foods_filter_rows($filters, $allFoods, $formId, $idStart, $pickOne = false)
 {
     $form = $formId !== "" ? ' form="' . esc_html($formId) . '"' : "";   // Sends the boxes with a form they do not sit inside.
     $html = '<div class="foods-menu-list">';
@@ -246,9 +253,15 @@ function foods_filter_rows($filters, $allFoods, $formId, $idStart)
         $outChecked = in_array($id, $filters["food_out"], true) ? " checked" : "";      // Marks an excluded food.
         $inId = $idStart . "FoodIn" . $id;                                              // The tick box's id, so the name's label points to it.
         $html .= '<div class="d-flex align-items-center gap-2 py-1" data-food-row data-category="' . esc_html($food["category"]) . '">';
-        $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0" id="' . esc_html($inId) . '" name="food_in[]" value="' . esc_html($id) . '"' . $inChecked . $form . '>';
+        if ($pickOne) {
+            $html .= '<input type="radio" class="form-check-input mt-0 flex-shrink-0" id="' . esc_html($inId) . '" value="' . esc_html($id) . '">';
+        } else {
+            $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0" id="' . esc_html($inId) . '" name="food_in[]" value="' . esc_html($id) . '"' . $inChecked . $form . '>';
+        }
         $html .= '<label class="form-check-label flex-grow-1 text-nowrap" for="' . esc_html($inId) . '">' . esc_html($food["name"]) . '</label>';
-        $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0 exclude-box" name="food_out[]" value="' . esc_html($id) . '" aria-label="Exclude ' . esc_html($food["name"]) . '"' . $outChecked . $form . '>';
+        if (!$pickOne) {
+            $html .= '<input type="checkbox" class="form-check-input mt-0 flex-shrink-0 exclude-box" name="food_out[]" value="' . esc_html($id) . '" aria-label="Exclude ' . esc_html($food["name"]) . '"' . $outChecked . $form . '>';
+        }
         $html .= '</div>';
     }
     return $html . '</div>';

@@ -1,28 +1,8 @@
 <?php
-/* ========== Food read: the foods the lookup & the Foods page show, the food a name or an id points to, & the diets a delete would empty ========== */
+/* ========== Food read: the foods the Foods page shows, the food a name or an id points to, & the diets a delete would empty ========== */
 
 require_once __DIR__ . "/food_filter.php";      // Puts the Excluded By filter into the list's queries.
-require_once __DIR__ . "/search_pattern.php";   // Loads escape_like() & like_pattern(), which make the typed text a pattern for LIKE.
-
-/* ========== The lookup ========== */
-
-// On call with a connection & a typed text, finds the foods the ingredient row offers: Returns every matching row with the id & the name, the names that start with the text first, then the names that hold it, each from A to Z.
-function find_foods($connect, $text)
-{
-    $plain = escape_like($text);   // The text with no character LIKE would read as "any text".
-    $holds = "%" . $plain . "%";   // A name that holds the text.
-    $starts = $plain . "%";        // A name that starts with the text.
-
-    // A name that starts with the text sorts as 0 in the first ORDER BY part, so it comes first.
-    $sql = "SELECT id, name
-            FROM foods
-            WHERE name LIKE ? ESCAPE '|'
-            ORDER BY name NOT LIKE ? ESCAPE '|', name";
-    $stmt = mysqli_prepare($connect, $sql);                                 // Prepares the query, with placeholders (?) for the 2 patterns.
-    mysqli_stmt_bind_param($stmt, "ss", $holds, $starts);                   // Puts the patterns in as text.
-    mysqli_stmt_execute($stmt);                                             // Runs the query.
-    return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);   // The foods, as a list of rows.
-}
+require_once __DIR__ . "/search_pattern.php";   // Loads like_pattern(), which makes the typed text a pattern for LIKE.
 
 /* ========== The Foods page ========== */
 

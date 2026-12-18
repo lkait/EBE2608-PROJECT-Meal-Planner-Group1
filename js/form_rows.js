@@ -65,8 +65,12 @@ function updateRows(list) {
 
 /* ========== Changing the rows ========== */
 
-// On call with a copied row, empties its fields & its messages: Sets every list back to its first option, & empties every other field.
+// On call with a copied row, empties its fields & its messages: Sets every list back to its first option, empties every other field, & gives a field that is a button its empty words back, like "Choose…".
 function clearRow(row) {
+  for (const button of row.querySelectorAll("[data-empty-text]")) {
+    button.textContent = button.dataset.emptyText;
+    button.classList.remove("is-invalid");
+  }
   for (const field of row.querySelectorAll("input, select, textarea")) {
     if (field.tagName === "SELECT") {
       field.selectedIndex = 0;
