@@ -4,7 +4,7 @@
 /* ========== Settings ========== */
 
 const RECIPE_IMAGE_FOLDER = __DIR__ . "/../images/recipes/";    // The folder for uploaded recipe images, from any page.
-const SHARED_IMAGE = "default.jpg";                             // The picture many recipes share: never deleted (Lio's decision, 10.12).
+const SHARED_IMAGE = "default.jpg";                             // The picture many recipes share: never deleted, since other recipes still show it.
 const IMAGE_NAME_BYTES = 16;                                    // Random bytes in a new image name: 32 hex characters.
 
 /* ========== The image ========== */

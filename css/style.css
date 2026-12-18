@@ -67,7 +67,7 @@
     --filter-menu-wide-width: 10rem;  /* The smallest width of a long filter menu in a table's header, so "Any Meal Time" shows in full. */
     --message-place-height: 4.5rem;  /* The room kept at the top of a form for its message, so nothing jumps when one shows. */
     --summary-line-size-phone: 0.625rem;  /* The small line of an admin summary box on a phone, so it fits 3 boxes in a row on one line. */
-    --focus-outline-width: 3px;      /* The thickness of the outline round a control that the keyboard has reached (wireframe rule 9). */
+    --focus-outline-width: 3px;      /* The thickness of the outline round a control that the keyboard has reached. */
     --focus-outline-gap: 2px;        /* The gap between that outline & the control's edge. */
     --check-label-gap: 0.5rem;       /* The space between a tick box & its label on a phone. */
     --check-size-phone: 1.5rem;      /* The width & height of a tick box on a phone, so it is easy to hit. */

@@ -108,7 +108,7 @@ function drag_icon()
     return '<svg class="drag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="6" cy="3.5" r="1.2"/><circle cx="10" cy="3.5" r="1.2"/><circle cx="6" cy="8" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="6" cy="12.5" r="1.2"/><circle cx="10" cy="12.5" r="1.2"/></svg>';
 }
 
-// On call, prints a row's move control at its left end (W6): ↑, the drag part that does nothing yet, & ↓, joined in one line. form_rows.js turns off the ↑ & ↓ a row can't use.
+// On call, prints a row's move control at its left end: ↑, the drag part that does nothing yet, & ↓, joined in one line. form_rows.js turns off the ↑ & ↓ a row can't use.
 function show_move_control()
 {
     ?>
@@ -121,7 +121,7 @@ function show_move_control()
     <?php
 }
 
-// On call, prints a row's bin at its right end (W6): the bin of every delete button, off when only 1 row is left.
+// On call, prints a row's bin at its right end: the bin of every delete button, off when only 1 row is left.
 function show_row_bin()
 {
     ?>

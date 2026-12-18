@@ -128,7 +128,7 @@ if (isset($_POST["save"])) {
         if ($image["error"] === UPLOAD_ERR_OK && !isset($messages["image"])) {
             $messages["image"] = "Please choose the image again.";
         }
-        // The message at the top, since a wrong row can sit far below (W6's errors state).
+        // The message at the top, since a wrong row can sit far below.
         keep_message("error", "Nothing was saved. Please correct the values marked below. Every value stays in the form.");
     }
 

@@ -45,7 +45,7 @@ function updateCount(list) {
   const maxRows = Number(list.getAttribute("data-max-rows"));
   const rowName = list.getAttribute("data-row-name");
   const isFull = rowCount >= maxRows;
-  const note = isFull ? ". A recipe can have up to " + maxRows + " " + rowName + "." : "";   // W5, State: limit reached.
+  const note = isFull ? ". A recipe can have up to " + maxRows + " " + rowName + "." : "";   // Names the limit once the list is full.
   document.querySelector('[data-row-action="add"][data-list="' + list.id + '"]').disabled = isFull;
   document.querySelector('[data-row-count="' + list.id + '"]').textContent = rowCount + " of " + maxRows + " " + rowName + note;
 }
