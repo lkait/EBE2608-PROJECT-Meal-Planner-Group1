@@ -11,7 +11,7 @@ Every page of the Meal Planner, who can open it, & where it leads.
 - **3 areas:** Visitor (not logged in), User (every admin too), & Admin only.
 - **A line** shows where a page leads. Every logged-in page also reaches every Navbar link: Search Recipes, Planner, + Add Meal, + Add Recipe, Profile, Log Out, & Admin Panel for admins.
 - **A dashed line** shows a step that happens on its own: after Log In an admin lands on the Admin Panel.
-- **Each page's wireframe** is named under its title (W1 to W15, in `../8_wireframes/`).
+- **Each page's wireframe** is named under its title (W1 to W15, in `../5_wireframes/`).
 
 ## What was decided, & why
 

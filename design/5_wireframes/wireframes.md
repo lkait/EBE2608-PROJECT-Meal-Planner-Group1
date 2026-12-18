@@ -1,6 +1,6 @@
 # Wireframes
 
-The layout of every Must page, on a desktop (1280 px) & a phone (375 px), in gray. Colors, the font, & sizes come from the Styleguide (`../9_styleguide/`).
+The layout of every Must page, on a desktop (1280 px) & a phone (375 px), in gray. Colors, the font, & sizes come from the Styleguide (`../6_styleguide/`).
 
 ## How to read them
 
@@ -11,7 +11,7 @@ The layout of every Must page, on a desktop (1280 px) & a phone (375 px), in gra
 - **Dashed outline = Should or Could.** Every mouse drag is a dashed Could. A whole view that is a Could, such as the Cards view of Search Recipes, has a dashed frame.
 - **Dates** read `14 Dec 2026`, times `45 min`.
 - **Sample data** comes from the personas & from the test data in `../../sql/commands.txt`: 22 diets, 14 categories, 9 units, & 631 foods.
-- **The Sitemap** (`../7_sitemap/`) shows how the pages link.
+- **The Sitemap** (`../4_sitemap/`) shows how the pages link.
 
 ## Rules for every page
 
